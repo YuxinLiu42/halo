@@ -1,0 +1,54 @@
+# VoiceChat-11B's LLM (nemotron_h, dense: 56 Mamba-2, attention and MLP layers, 8.9B parameters, no routed
+# experts) taken out of the VoiceChat checkpoint into a Hugging Face folder: LoRA SFT smoke test on one GPU.
+# Attention and Mamba adapters via PEFT. Pass the folder as --model_name_or_path.
+# Launch: torchrun --standalone --nproc_per_node=1 scripts/training/sft.py <this config> --model_name_or_path=<folder>
+
+# --- Dataset ---
+dataset:
+- HuggingFaceH4/ultrachat_200k@train_sft
+conversation_field: messages
+test_size: 0.01
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+# --- Attention & sequence ---
+packing: true
+max_length: 4096
+
+# --- Training schedule ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 1.0
+
+# --- Optimizer & LR schedule ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 4
+
+# --- Checkpointing & evaluation ---
+eval_strategy: "no"
+save_total_limit: 1
+save_only_model: true
+output_dir: checkpoints/voicechat-llm-9b-lora-smoke
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+
+# --- Tokens & chat template ---
+# Nano-9B-v2's template opens every assistant turn with this marker (and the last one with "<think>\n" after it).
+assistant_message_template: "<SPECIAL_11>Assistant\n"
