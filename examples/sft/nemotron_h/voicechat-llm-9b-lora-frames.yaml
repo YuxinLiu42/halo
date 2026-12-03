@@ -1,0 +1,46 @@
+# VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on
+# frame inputs, the form the LLM sees inside VoiceChat. adapters/voicechat/build_frames.py writes the frames.
+# Launch: torchrun --standalone --nproc_per_node=1 adapters/voicechat/train_frames.py <this config> \
+#             --model_name_or_path=<folder>
+# data/voicechat-frames is a link to the folder build_frames.py wrote (not in the repository).
+
+# --- Dataset ---
+dataset: ./data/voicechat-frames/index.jsonl
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+# --- Attention & sequence ---
+packing: false
+
+# --- Training schedule ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 5.0
+
+# --- Optimizer & LR schedule ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Checkpointing & evaluation ---
+eval_strategy: "no"
+save_total_limit: 1
+save_only_model: true
+output_dir: checkpoints/voicechat-llm-9b-lora-frames
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2

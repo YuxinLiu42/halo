@@ -1,0 +1,10 @@
+{#- Text rows for VoiceChat's LLM: Nano-9B-v2's turn markers, no <think> block, and a tool result in the
+    form VoiceChat gets it on its function channel. -#}
+{%- for m in messages -%}
+{%- if m['role'] == 'system' -%}{{- '<SPECIAL_10>System\n' + m['content'] + '\n' -}}
+{%- elif m['role'] == 'user' -%}{{- '<SPECIAL_11>User\n' + m['content'] + '\n' -}}
+{%- elif m['role'] == 'tool' -%}{{- '<SPECIAL_11>User\n<TOOL_RESPONSE>[' + m['content'] + ']</TOOL_RESPONSE>\n' -}}
+{%- elif m['role'] == 'assistant' -%}{{- '<SPECIAL_11>Assistant\n' + m['content'] + '\n<SPECIAL_12>\n' -}}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}{{- '<SPECIAL_11>Assistant\n' -}}{%- endif -%}

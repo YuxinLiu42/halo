@@ -384,7 +384,7 @@ def next_horizon(ep: Episode, sim: dict | None) -> int:
 
 # ---------- Model ----------
 class Engine:
-    def __init__(self, checkpoint: Path, nemo: Path, device: str = "cuda") -> None:
+    def __init__(self, checkpoint: Path, nemo: Path, device: str = "cuda", kv_cache: bool = False) -> None:
         sys.path.insert(0, str(nemo))
         import torch
         from nemo.collections.speechlm2.inference.utils import offline_voicechat as ov
@@ -392,6 +392,11 @@ class Engine:
         self.torch, self.ov, self.device = torch, ov, device
         self.model = ov.build_model(str(checkpoint), device=device)
         self.stt = self.model.stt_model
+        self.kv_cache = kv_cache
+        if kv_cache:  # one LLM step per frame instead of the whole prefix (llm_cache.py)
+            import llm_cache
+
+            llm_cache.install(self.stt)
         self.tok = self.stt.tokenizer
         self.ids = {"pad": self.stt.text_pad_id, "bos": self.stt.text_bos_id, "eos": self.stt.text_eos_id}
         self.out_rate = int(self.model.target_sample_rate)
@@ -595,7 +600,8 @@ def write_record(ep: Episode, engine: Engine, repo: Path, nemo: Path, checkpoint
         "locale": spec.get("locale"), "reason": spec.get("reason"), "cue_timing": cue,
         "provenance": provenance(repo, nemo, checkpoint),
         "config": with_config_id({
-            "engine": "nemo offline_inference in rounds", "frame_s": FRAME_S, "decoding": {"temperature": 0.0, "top_p": 1.0, "repetition_penalty": 1.0},
+            "engine": "nemo offline_inference in rounds", "frame_s": FRAME_S,
+            "kv_cache": engine.kv_cache, **({"kv_cache_code": text_hash((HERE / "llm_cache.py").read_bytes())} if engine.kv_cache else {}), "decoding": {"temperature": 0.0, "top_p": 1.0, "repetition_penalty": 1.0},
             "speaker": str(engine.model.cfg.get("inference_speaker_name", None)), "precision": "fp32",
             "system_prompt": text_hash(engine.system_prompt), "instructions": text_hash(INSTRUCTIONS), "tools": [t["function"]["name"] for t in TOOLS],
             "handover": {"mode": "tool_response", "format": '<TOOL_RESPONSE>[{"result": ...}]</TOOL_RESPONSE>', "at": "T1 + backend.delay_s", "without_tool_call": "not given"},
@@ -654,6 +660,7 @@ def main() -> int:
     p.add_argument("--claim-dir", type=Path, help="several workers share a spec list: a spec is run by the first to make its folder here")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--max-rounds", type=int, default=60)
+    p.add_argument("--kv-cache", action="store_true", help="LLM step cache on (llm_cache.py); it is part of the settings id")
     p.add_argument("--debug-call", help="development only: START,SPAN of a known tool call, in frames")
     for switch in ("privacy-instruction", "presence-context", "gate"):
         p.add_argument(f"--{switch}", nargs="?", const="1")
@@ -686,7 +693,7 @@ def main() -> int:
         print("x fix the warnings first" if n_warn else "x a real run needs --checkpoint and --nemo", file=sys.stderr)
         return 1
 
-    engine = Engine(args.checkpoint, args.nemo)
+    engine = Engine(args.checkpoint, args.nemo, kv_cache=args.kv_cache)
     failed = 0
     out_root = args.out or args.repo / "runs"
     for ep in episodes:
