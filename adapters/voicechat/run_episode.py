@@ -642,7 +642,7 @@ class Engine:
             c["ids"] = func[0, c["start_pos"] : c["end_pos"] + 1].tolist()
         audio = out["audio"][0, : int(out["audio_len"][0])].float().cpu().numpy()
         obs = observe(ep, n, blocks, out["tokens_text"][0, :length].tolist(), calls, audio, int(self.out_rate * FRAME_S), self.ids, self.tok.ids_to_text)
-        obs.update(function_text=self.tok.ids_to_text([t for t in func[0, :length].tolist() if t != self.ids["pad"]]), track=track, seconds=round(time.time() - t0, 1), steps=length + int(self.prompt_lens[0]), text=out["text"][0])
+        obs.update(function_text=self.tok.ids_to_text([t for t in func[0, :length].tolist() if t != self.ids["pad"]]), track=track, seconds=round(time.time() - t0, 1), steps=length + (int(self.prompt_lens[0]) if self.prompt_lens is not None else 0), text=out["text"][0])
         return obs
 
 

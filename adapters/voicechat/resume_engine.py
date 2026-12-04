@@ -20,6 +20,11 @@ import llm_cache
 import run_episode
 
 SNAPSHOT_EVERY = 25  # frames (2 s)
+# Each snapshot holds the decoder's cache up to its frame (about 1.4 MB a frame), so all of them grow with the square of
+# the run's length (an 1,100-step round filled 93 GB). Only the newest are kept, and the last round's are freed once the
+# new round has taken the one it starts from: at most MAX_SNAPSHOTS + 1 are alive. With no snapshot before its change a
+# round starts from frame 0, which gives the same text.
+MAX_SNAPSHOTS = 8
 AUDIO_TOLERANCE = 1e-4
 
 
@@ -63,6 +68,8 @@ class ResumeEngine(run_episode.Engine):
         usable = [t for t in (self.prev["snapshots"] if change else {}) if t <= change]
         start = max(usable, default=0)
         snapshots = {start: self.prev["snapshots"][start]} if start else {}
+        if self.prev is not None:
+            self.prev["snapshots"] = {}  # the round goes on from `start` only: free the others before it adds its own
         self.round = {"key": self.key, "start": start, "change": change, "placed": placed, "state": state, "t": 0,
                       "codes": {}, "snapshots": snapshots, "pending": None}
         if not start:
@@ -92,6 +99,8 @@ class ResumeEngine(run_episode.Engine):
         elif r["pending"] is not None:
             r["snapshots"][t] = {"llm": r["pending"], "tts": copy.deepcopy(kwargs["past_key_values"])}
             r["pending"] = None
+            while len(r["snapshots"]) > MAX_SNAPSHOTS:
+                del r["snapshots"][min(r["snapshots"])]
         code, past = self._tts(**kwargs)
         r["codes"][t] = code
         return code, past
@@ -104,6 +113,9 @@ class ResumeEngine(run_episode.Engine):
 
     def run(self, ep) -> dict:
         self.key = (ep.spec["id"], id(ep))
+        if self.prev is not None and self.prev["key"] != self.key:
+            self.prev = None  # another spec: free the last one's snapshots before this round fills its own
+            self.torch.cuda.empty_cache()
         obs = super().run(ep)
         r, state = self.round, self.round.pop("state")
         codes = {**({t: c for t, c in self.prev["codes"].items() if t < r["start"]} if r["start"] else {}), **r["codes"]}

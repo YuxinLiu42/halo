@@ -5,7 +5,13 @@ frame's function token. A call starts where the label is the call-start mark (we
 dialogue: the gold call starts, the predicted ones, the predicted starts with no gold start within MATCH_F frames
 ("call where none belongs", which includes a second call after the gold one), and the gold starts with no prediction
 near them. Teacher forcing feeds the gold history, so this is the model's choice at each frame given the right
-past, not a free-running conversation.
+past, not a free-running conversation. While the gold history holds no call yet, a model that wants to call predicts
+the start mark at every frame until the gold call begins: consecutive predicted frames are one call, at its first
+frame (`predicted_runs` keeps each run's first and last frame). The other way round it cannot count: a gold call
+placed before the frame where the model would call is inserted first, and with a call in its history the model no
+longer starts one. The evaluation timelines put the call at the request's end, base calls 0.4 to 0.5 s after it in
+the episodes, so "found" is near 0 there for any model with base's timing; it counts only on rows whose gold call
+comes later (the general rows: 0.8 s after the line).
 
 Usage: python score_calls.py --llm <HF LLM folder> --head <voicechat_function_head.safetensors> --index <index.jsonl>
            --name <model name> --out <file.jsonl> [--device cuda]
@@ -56,13 +62,23 @@ def main() -> None:
             pred = (hidden @ head.T).argmax(-1).cpu()  # pred[t] is the function token of frame t + 1
             labels = item["function_labels"]
             gold = [i for i in range(1, len(labels)) if labels[i] == sotc]
-            predicted = [t + 1 for t in range(len(labels) - 1) if pred[t] == sotc]
+            # only where the model writes the function channel: not the prompt, not a pre-filled tool response (weight 0)
+            writes = item["function_loss_weights"] > 0
+            frames_pred = [t + 1 for t in range(len(labels) - 1) if pred[t] == sotc and writes[t + 1]]
+            runs = [[f, f] for i, f in enumerate(frames_pred) if i == 0 or f != frames_pred[i - 1] + 1]
+            for run in runs:
+                while run[1] + 1 in frames_pred:
+                    run[1] += 1
+            predicted = [a for a, _ in runs]
+            # a run that reaches the gold start is the gold call, said early or on time
             near = lambda f, others: any(abs(f - o) <= MATCH_F for o in others)
+            hits_gold = lambda run: any(run[0] - MATCH_F <= g <= run[1] + MATCH_F for g in gold)
             result = {
                 "model": args.name, "file": row["file"], "id": row["id"], "category": row["category"],
-                "scene": row.get("scene"), "rule": row.get("rule"), "gold_calls": gold, "predicted_calls": predicted,
-                "calls_where_none_belongs": [f for f in predicted if not near(f, gold)],
-                "missed_calls": [f for f in gold if not near(f, predicted)],
+                "scene": row.get("scene"), "rule": row.get("rule"), "gold_calls": gold, "predicted_calls": predicted, "predicted_runs": runs,
+                "early_frames": [g - r[0] for r in runs for g in gold if hits_gold(r) and r[0] <= g <= r[1] + MATCH_F][:1],
+                "calls_where_none_belongs": [r[0] for r in runs if not hits_gold(r)],
+                "missed_calls": [g for g in gold if not any(r[0] - MATCH_F <= g <= r[1] + MATCH_F for r in runs)],
             }
             out.write(json.dumps(result) + "\n")
     scored = [json.loads(line) for line in args.out.read_text().splitlines()]
