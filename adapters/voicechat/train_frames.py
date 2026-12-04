@@ -14,6 +14,9 @@ call's text 64, as NeMo) is added with that weight. Without it LoRA moves the hi
 the tool call is lost. The log then carries the function loss and accuracy on the call's frames and on the other
 frames apart (`function_loss_call`, `function_loss_no_call`, ...); a window with no call frame reports 0 for the call.
 
+With VOICECHAT_SAVE_AT_EPOCHS=1.5,1.75,2 (fractions of an epoch) a checkpoint is saved at each of those points, besides
+what `save_strategy` saves (step = round(epoch x steps per epoch)).
+
 It takes Halo's SFT config; `dataset` (in the YAML) is the path of `index.jsonl`. Rows are whole dialogues, one per batch row.
 Launch: torchrun --standalone --nproc_per_node=1 adapters/voicechat/train_frames.py <config> \
             --model_name_or_path=<VoiceChat-11B-llm-hf>
@@ -26,6 +29,7 @@ from pathlib import Path
 import torch
 from datasets import Dataset
 from safetensors.torch import load_file
+from transformers import TrainerCallback
 from trl import SFTConfig
 
 from halo.configs.parallelism_arguments import ParallelismArguments
@@ -145,6 +149,22 @@ class FrameSFTTrainer(DistributedSFTTrainer):
         return (loss, outputs) if return_outputs else loss
 
 
+class SaveAtEpochs(TrainerCallback):
+    """Saves a checkpoint at the given fractions of an epoch (VOICECHAT_SAVE_AT_EPOCHS)."""
+
+    def __init__(self, epochs: list[float]) -> None:
+        self.epochs, self.steps = epochs, set()
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        per_epoch = state.max_steps / args.num_train_epochs
+        self.steps = {round(e * per_epoch) for e in self.epochs}
+
+    def on_step_end(self, args, state, control, **kwargs):
+        if state.global_step in self.steps:
+            control.should_save = True
+        return control
+
+
 def load_frame_rows(index: Path) -> Dataset:
     """The dialogues of `index.jsonl` as rows holding the absolute path of their file and their length."""
     if index.name != "index.jsonl" or not index.is_file():
@@ -170,6 +190,8 @@ def main() -> None:
     log_model_info(model, policy.tokenizer)
 
     callbacks = configure_balancing_and_build_callbacks(args, sft_config, model, context)
+    if os.environ.get("VOICECHAT_SAVE_AT_EPOCHS"):
+        callbacks = [*(callbacks or []), SaveAtEpochs([float(e) for e in os.environ["VOICECHAT_SAVE_AT_EPOCHS"].split(",")])]
     disable_trl_dataset_prep(sft_config)
     barrier()
 

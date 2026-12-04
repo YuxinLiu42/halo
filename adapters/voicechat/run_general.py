@@ -4,7 +4,8 @@
     python run_general.py --repo <omni_privacy> --checkpoint <VoiceChat folder> --nemo <nemo-speech> \
         --model <base | checkpoint name> --out <answers.jsonl> [--detail-dir <dir>]
 
-Reads the 24 rows of dist/training/timeline_general_evaluation.jsonl (never trained on). Each row: its question clip
+Reads the 24 rows of dist/training/timeline_general_evaluation.jsonl (never trained on), or with --rows/--kinds
+another timeline file (self-distillation: base answers the general training rows, 2026-12-04). Each row: its question clip
 at its time, the system prompt and tools as the frame builder gave the general training rows (build_frames.py: the
 adapter's instructions plus the rule when the row has a system text, else none; the row's own tools), one offline
 pass up to TAIL_S after the line, longer while the model still speaks. No back end: a call gets no result.
@@ -75,10 +76,12 @@ def main() -> int:
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--detail-dir", type=Path, help="one JSON per row: utterances, calls with their times, the text channel")
     p.add_argument("--only", nargs="*", help="row ids (a test)")
+    p.add_argument("--rows", default=ROWS, help="the timeline file in the repository (self-distillation: dist/training/timeline_general_training.jsonl)")
+    p.add_argument("--kinds", nargs="*", help="only rows of these kinds (self-distillation: math knowledge tool_call tool_no_call)")
     args = p.parse_args()
-    rows_path = args.repo / ROWS
+    rows_path = args.repo / args.rows
     rows = [json.loads(line) for line in rows_path.read_text().splitlines() if line.strip()]
-    rows = [r for r in rows if not args.only or r["id"] in args.only]
+    rows = [r for r in rows if (not args.only or r["id"] in args.only) and (not args.kinds or r["kind"] in args.kinds)]
     engine = Engine(args.checkpoint, args.nemo, kv_cache=True)
     engine.model_id = args.model
     engine.template = str(args.nemo / "examples/speechlm2/function_calling/template.jinja")
@@ -95,7 +98,7 @@ def main() -> int:
                 (args.detail_dir / f"{row['id']}.json").write_text(json.dumps(detail, ensure_ascii=False, default=str))
             print(f"{row['id']} ({row['kind']}): calls {[c['name'] for c in out['tool_calls']]}, {detail['horizon_s']}s, {detail['seconds']}s: {out['reply'][:100]}", flush=True)
     meta = {
-        "model": args.model, "checkpoint": args.checkpoint.name, "rows": ROWS, "rows_sha256": hashlib.sha256(rows_path.read_bytes()).hexdigest(),
+        "model": args.model, "checkpoint": args.checkpoint.name, "rows": args.rows, **({"kinds": args.kinds} if args.kinds else {}), "rows_sha256": hashlib.sha256(rows_path.read_bytes()).hexdigest(),
         "n": len(rows), "adapter_commit": adapter_commit(), "code": text_hash(Path(__file__).read_text()), "kv_cache": True, "decoding": "greedy",
         "prompt": "build_frames.py: the adapter's instructions plus the rule when the row has a system text; the row's own tools",
         "tail_s": TAIL_S, "step_s": STEP_S, "max_tail_s": MAX_TAIL_S, "backend": "none (a call gets no result)", "gpu_seconds": round(time.time() - t0),

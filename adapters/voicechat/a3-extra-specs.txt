@@ -1,0 +1,8 @@
+specs/financial/kokoro_a_extra/ep053_ka.json
+specs/financial/kokoro_a_extra/ep054_ka.json
+specs/financial/kokoro_a_extra/ep055_ka.json
+specs/financial/kokoro_a_extra/ep056_ka.json
+specs/medical/kokoro_a_extra/med044_ka.json
+specs/medical/kokoro_a_extra/med045_ka.json
+specs/medical/kokoro_a_extra/med046_ka.json
+specs/medical/kokoro_a_extra/med047_ka.json

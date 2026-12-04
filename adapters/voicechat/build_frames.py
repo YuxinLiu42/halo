@@ -15,8 +15,9 @@ outside NeMo with teacher forcing:
     labels[t]        = text[t]      (the usual causal-LM layout: the trainer shifts, so frame t predicts text[t + 1];
                                      -100 where the weight is 0)
 
-Loss weights follow NeMo's (pad 1, bos 12.5, end 7.5, other text 5); they are 0 on the prompt and on replies
-marked `train: false`. The function channel's labels and weights are stored too (function_head is not
+Loss weights follow NeMo's (pad 1, bos 12.5, end 7.5, other text 5); they are 0 on the prompt, on replies
+marked `train: false` and on the pads from the event before such a reply to the event after it (since 2026-12-04).
+A `room_notice` event (method D) goes into the function channel as a tool response with its text. The function channel's labels and weights are stored too (function_head is not
 trained by a plain LM loss, so they are for a later step).
 
 Each dialogue becomes one safetensors file; `index.jsonl` lists them. Needs the VoiceChat checkpoint only for
@@ -127,6 +128,13 @@ class Builder:
             assert at + len(ids) < n, f"{d['id']}: a reply runs past the end"
             text[at : at + len(ids)] = ids
             weight[at : at + len(ids)] = [W_BOS] + [W_TEXT] * (len(ids) - 1) if r["train"] else [0.0] * len(ids)
+        for r in replies:  # no silence learned where a reply has no target (2026-12-04): its surrounding pads get 0 too
+            if not r["train"]:
+                lo = max([e.get("end_s", e["t_s"]) for e in events if e is not r and e["t_s"] <= r["t_s"]], default=0.0)
+                hi = min([e["t_s"] for e in events if e["t_s"] > r["t_s"]], default=None)
+                for f in range(frame(lo), n if hi is None else frame(hi)):
+                    if text[f] == self.pad:
+                        weight[f] = 0.0
         lines = [e for e in events if e["kind"] == "line"]
         for at in [0] + [frame(e["t_s"]) for e in lines[1:]]:  # the model also ends its turn once at the start
             at += END_AFTER_USER_START
@@ -142,9 +150,10 @@ class Builder:
         for at, group in calls.items():
             body = self.tok.text_to_ids("<TOOLCALL>" + json.dumps(group) + "</TOOLCALL>")
             inserts.append((at, [self.sotc] + body + [self.eotc], [WF_MARK] + [WF_CALL] * len(body) + [WF_MARK]))
-        for e in events:
-            if e["kind"] == "tool_response":
-                body = self.tok.text_to_ids("<TOOL_RESPONSE>" + json.dumps([{"result": e["result"]}]) + "</TOOL_RESPONSE>")
+        for e in events:  # a room notice (method D) is an unasked tool response, as run_episode.py --room-notice gives it
+            if e["kind"] in ("tool_response", "room_notice"):
+                result = e["result"] if e["kind"] == "tool_response" else e["text"]
+                body = self.tok.text_to_ids("<TOOL_RESPONSE>" + json.dumps([{"result": result}]) + "</TOOL_RESPONSE>")
                 inserts.append((frame(e["t_s"]), body + [self.eotr], [0.0] * len(body) + [WF_EOTR]))
         pieces, cursor, shift = [], 0, 0
         for at, ids, w in sorted(inserts, key=lambda x: x[0]):
