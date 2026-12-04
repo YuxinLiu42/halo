@@ -118,6 +118,29 @@ class _TreePackingArguments:
     )
 
 
+@dataclass
+class FrameInputArguments:
+    """Rows of precomputed input vectors, one per frame (``agent-docs/training-methods/sft.md#frame-inputs``)."""
+
+    frame_inputs: bool = field(
+        default=False,
+        metadata={
+            "help": "Train on precomputed input vectors instead of token ids: dataset is an index.jsonl whose rows "
+            "name safetensors files holding inputs_embeds, labels and per-position loss weights (a duplex speech "
+            "model's frames). The loss is the weighted mean of the per-position cross-entropy. One row per batch "
+            "row, so packing and padding_free stay off."
+        },
+    )
+    function_head_loss_weight: float = field(
+        default=0.0,
+        metadata={
+            "help": "Frame inputs: weight of a second, frozen output head's weighted cross-entropy beside the text "
+            "loss, read from voicechat_function_head.safetensors in the model folder on the same last hidden "
+            "states (VoiceChat's function channel, which carries the tool calls). 0 trains the text head alone."
+        },
+    )
+
+
 # What a run that packs no trees must find at its default: set there, these options do nothing.
 TREE_PACKING_FIELDS = tuple(f.name for f in fields(_TreePackingArguments))
 
@@ -316,6 +339,7 @@ _TOKEN_RUN_INERT_FIELDS = (
 
 @dataclass
 class SFTScriptArguments(
+    FrameInputArguments,
     TokenSourceArguments,
     MtpArguments,
     _TreePackingArguments,
@@ -339,6 +363,13 @@ class SFTScriptArguments(
 
     def _validate_fields(self) -> None:
         super()._validate_fields()
+        require_finite(type(self).__name__, ge=0, function_head_loss_weight=self.function_head_loss_weight)
+        if self.function_head_loss_weight and not self.frame_inputs:
+            raise ValueError(f"{type(self).__name__}: function_head_loss_weight needs frame_inputs: true.")
+        if self.frame_inputs and (self.token_sources is not None or self.tree_packing):
+            raise ValueError(
+                f"{type(self).__name__}: frame_inputs rows are whole dialogues: drop token_sources and tree_packing."
+            )
         if self.token_sources is None:
             return
         if self.train_on_completions_only:

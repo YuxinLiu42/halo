@@ -150,6 +150,8 @@ _EXPECTED = {
         "images_field": "None",
     },
     "SFTScriptArguments": {
+        "frame_inputs": "False",
+        "function_head_loss_weight": "0.0",
         "freeze_vision_tower": "False",
         "max_pixels": "None",
         "min_pixels": "None",

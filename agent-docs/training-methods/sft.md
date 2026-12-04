@@ -130,6 +130,20 @@ See [Trainer Compatibility](../reference/trainer-architecture.md#trainer-compati
 
 `mtp_loss_weight` trains the multi-token-prediction head a family's release ships, beside the next-token loss or over a frozen trunk ([MTP heads](../optimization/mtp-heads.md)). It runs under FSDP2, EP and ETP; every other axis refuses it before the load.
 
+## Frame inputs
+
+A duplex speech model such as NVIDIA's VoiceChat reads one input vector per 80 ms frame (the sum of the agent's
+previous token, the audio feature and a function-channel token), not token ids. With `frame_inputs: true` the SFT
+script trains on such rows: `dataset` is an `index.jsonl` whose rows name one safetensors file per dialogue
+(`inputs_embeds`, `labels`, `loss_weights`, and optionally `function_labels` and `function_loss_weights`), built
+from the model's own embeddings (`adapters/voicechat/build_frames.py`). The loss is the weighted mean over frames
+of the cross-entropy of frame t's prediction against frame t + 1's label. `function_head_loss_weight` adds the
+weighted cross-entropy of VoiceChat's function head, kept frozen, on the same last hidden states: without it LoRA
+moves the states that head reads and the tool calls are lost. The log then also carries `text_loss`,
+`function_loss_call`, `function_loss_no_call` and their accuracies, the call's frames apart from the rest. One
+dialogue per batch row, one GPU or data parallelism; the recipe is
+`examples/sft/nemotron_h/voicechat-llm-9b-lora-frames-v1.yaml`.
+
 ## Pre-processed datasets
 
 `scripts/before_training/prepare_dataset.py` tokenizes, packs and shards offline:

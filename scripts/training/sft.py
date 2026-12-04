@@ -46,6 +46,7 @@ from halo.entrypoints.data_setup import (
     resolve_vlm_run,
     verify_token_sources_fit_model,
 )
+from halo.entrypoints.frame_sft import run_frame_sft
 from halo.entrypoints.model_setup import (
     apply_max_length,
     apply_text_path_padding_side,
@@ -295,6 +296,9 @@ def main():
     args, sft_config, model_config, dist_args = parse_script_args(
         SFTScriptArguments, SFTConfig, ModelArguments, ParallelismArguments
     )
+    if args.frame_inputs:
+        run_frame_sft(args, sft_config, model_config, dist_args)
+        return
 
     reject_unsupported_sft_data_options(sft_config, dist_args)
     token_run = args.token_sources is not None
