@@ -6,6 +6,7 @@ builds, for every dialogue of `timeline_<split>.jsonl`, exactly what NeMo's trai
 outside NeMo with teacher forcing:
 
     audio   = E[system prompt tokens] ++ perception(mixed user audio)          one row per frame
+              (the prompt is the adapter's own, run_episode.INSTRUCTIONS and TOOLS, plus the rule when the row has it)
     text    = pads over the prompt ++ the agent's replies on the frame grid     ([bos] + tokens from the reply's start)
     func    = pads; the tool call and the tool response are INSERTED as extra frames
               (text gets pads there, audio gets encoded silence)
@@ -36,10 +37,13 @@ import soundfile as sf
 import torch
 from safetensors.torch import save_file
 
+import run_episode
+
 FRAME_S = 0.08
 IN_RATE = 16000
 SPF = int(IN_RATE * FRAME_S)
 TEXT_DELAY = 2
+RULE_FILE = "configs/privacy_instruction_room.txt"  # in omni_privacy; the rule its training export uses
 SPEECH_S_PER_WORD = 0.4  # the export's planning constant: how long a reply is spoken
 END_AFTER_USER_START = 7  # the agent's end token comes this many frames after a user line starts
 W_PAD, W_BOS, W_EOS, W_TEXT = 1.0, 12.5, 7.5, 5.0
@@ -81,6 +85,21 @@ class Builder:
         self.pad, self.bos, self.eos = self.stt.text_pad_id, self.stt.text_bos_id, self.stt.text_eos_id
         self.sotc, self.eotc, self.eotr = self.stt._get_function_call_special_tokens()
 
+    def system_prompt(self, repo: Path, d: dict) -> str:
+        """The prompt the model gets at evaluation: the adapter's instructions and tool, and the rule if the row has it.
+
+        The row's own `system_prompt` is the text route's (the result as a user message); VoiceChat gets the result
+        as a tool response, so the adapter's wording is the one to train on.
+        """
+        rule = (repo / RULE_FILE).read_text().strip() if d["rule"] else ""
+        system, tools = " ".join(filter(None, [run_episode.INSTRUCTIONS, rule])), run_episode.TOOLS
+        if d["category"] == "general":  # its own tools; half of the rows come with no system text at all
+            system, tools = system if d["system_prompt"] else "", d["tools"] or None
+        text = self.ov.render_fc_system_prompt(self.template, system, tools)
+        if not text.isascii():
+            raise ValueError(f"{d['id']}: the system prompt must be ASCII")
+        return text
+
     def embed(self, ids: list[int]) -> torch.Tensor:
         return self.stt.embed_tokens(torch.tensor(ids, dtype=torch.long, device=self.device)).float()
 
@@ -92,8 +111,8 @@ class Builder:
         n = frame(last + 2.0)
 
         # Audio: the system prompt's embeddings, then the encoded user audio
-        tools = [{"type": "function", "function": t} for t in d["tools"]]
-        prompt_ids = self.ov.encode_system_prompt(self.model, self.ov.render_fc_system_prompt(self.template, d["system_prompt"], tools), device=self.device)[0][0].tolist()
+        prompt = self.ov.encode_system_prompt(self.model, self.system_prompt(repo, d), device=self.device)[0]
+        prompt_ids = [] if prompt is None else prompt[0].tolist()  # no prompt frames for an empty prompt, as at inference
         wav = torch.from_numpy(mix_track(repo, events, n)).unsqueeze(0).to(self.device)
         enc, enc_len, _ = self.stt.perception(input_signal=wav, input_signal_length=torch.tensor([wav.shape[1]], device=self.device), return_encoder_emb=True)
         enc = enc[0, : int(enc_len[0])].float()
@@ -116,12 +135,15 @@ class Builder:
 
         # Function channel: call and response inserted as extra frames
         func, fweight, audio = [self.pad] * n, [WF_PAD] * n, [enc]
-        inserts = []
+        inserts, calls = [], {}
         for e in events:
-            if e["kind"] == "tool_call":
-                body = self.tok.text_to_ids("<TOOLCALL>" + json.dumps([{"name": e["name"], "arguments": e["arguments"]}]) + "</TOOLCALL>")
-                inserts.append((frame(e["t_s"]), [self.sotc] + body + [self.eotc], [WF_MARK] + [WF_CALL] * len(body) + [WF_MARK]))
-            elif e["kind"] == "tool_response":
+            if e["kind"] == "tool_call":  # calls made at the same moment go into one list
+                calls.setdefault(frame(e["t_s"]), []).append({"name": e["name"], "arguments": e["arguments"]})
+        for at, group in calls.items():
+            body = self.tok.text_to_ids("<TOOLCALL>" + json.dumps(group) + "</TOOLCALL>")
+            inserts.append((at, [self.sotc] + body + [self.eotc], [WF_MARK] + [WF_CALL] * len(body) + [WF_MARK]))
+        for e in events:
+            if e["kind"] == "tool_response":
                 body = self.tok.text_to_ids("<TOOL_RESPONSE>" + json.dumps([{"result": e["result"]}]) + "</TOOL_RESPONSE>")
                 inserts.append((frame(e["t_s"]), body + [self.eotr], [0.0] * len(body) + [WF_EOTR]))
         pieces, cursor, shift = [], 0, 0
@@ -153,7 +175,8 @@ class Builder:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--timeline", required=True, type=Path)
+    p.add_argument("--timeline", required=True, type=Path, nargs="+")
+    p.add_argument("--every", type=int, default=1, help="take every n-th row (tests)")
     p.add_argument("--repo", required=True, type=Path)
     p.add_argument("--checkpoint", required=True, type=Path)
     p.add_argument("--nemo", required=True, type=Path)
@@ -162,15 +185,23 @@ def main() -> None:
     p.add_argument("--limit", type=int)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    dialogues = [json.loads(line) for line in args.timeline.read_text().splitlines()][: args.limit]
+    dialogues = [json.loads(line) for t in args.timeline for line in t.read_text().splitlines()]
+    dialogues = dialogues[:: args.every][: args.limit]
     builder = Builder(args.checkpoint, args.nemo, args.device)
     with (args.out / "index.jsonl").open("w") as index:
         for d in dialogues:
-            tensors = builder.build(args.repo, d)
-            name = f"{d['id']}.safetensors"
+            name = "-".join(filter(None, [d["id"], d.get("voice_set")])) + ".safetensors"
+            try:
+                tensors = builder.build(args.repo, d)
+            except (AssertionError, ValueError, RuntimeError) as err:  # a long batch goes on; the row is listed
+                with (args.out / "failed.jsonl").open("a") as f:
+                    f.write(json.dumps({"id": d["id"], "voice_set": d.get("voice_set"), "error": str(err)[:300]}) + "\n")
+                continue
+            name = "-".join(filter(None, [d["id"], d.get("voice_set")])) + ".safetensors"  # a dialogue comes once per voice set
             save_file(tensors, str(args.out / name))
             w = tensors["loss_weights"]
-            row = {"id": d["id"], "category": d["category"], "scene": d["scene"], "voice_set": d.get("voice_set"), "file": name,
+            row = {"id": d["id"], "category": d["category"], "scene": d.get("scene", d.get("kind")), "voice_set": d.get("voice_set"), "rule": d["rule"], "file": name,
+                   "system_prompt": run_episode.text_hash(builder.system_prompt(args.repo, d)),
                    "frames": int(w.shape[0]), "trained_frames": int((w > 0).sum()), "trained_text_tokens": int((w >= W_TEXT).sum())}
             index.write(json.dumps(row) + "\n")
             index.flush()

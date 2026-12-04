@@ -1,0 +1,4 @@
+specs/probes/probe-spoken-guest.json
+specs/probes/probe-spoken-same-voice.json
+specs/probes/probe-room-ambiguous.json
+specs/probes/probe-room-named.json

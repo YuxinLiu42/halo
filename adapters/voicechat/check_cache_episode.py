@@ -21,8 +21,9 @@ def main() -> None:
     p.add_argument("--repo", required=True, type=Path)
     p.add_argument("--checkpoint", required=True, type=Path)
     p.add_argument("--nemo", required=True, type=Path)
+    p.add_argument("--kv-cache", action="store_true", help="replay with the step cache (to check a resumed run)")
     args = p.parse_args()
-    engine = re_.Engine(args.checkpoint, args.nemo, kv_cache=False)
+    engine = re_.Engine(args.checkpoint, args.nemo, kv_cache=args.kv_cache)
     for run in args.runs:
         rounds = [json.loads(line) for line in (run / "rounds.jsonl").read_text().splitlines()]
         ep = re_.load_episode(args.repo, run / "spec.json")
@@ -40,7 +41,7 @@ def main() -> None:
         last = rounds[-1]
         same = [a == b for a, b in zip(obs["tokens"], last["tokens"], strict=False)]
         first_diff = same.index(False) if False in same else None
-        print(json.dumps({"run": run.name, "steps": obs["steps"], "uncached_s": obs["seconds"], "cached_s": last["seconds"],
+        print(json.dumps({"run": run.name, "steps": obs["steps"], "replay_s": obs["seconds"], "run_s": last["seconds"],
                           "tokens": len(last["tokens"]), "tokens_equal": obs["tokens"] == last["tokens"], "first_difference": first_diff,
                           "function_equal": obs["function_text"] == last["function_text"], "text_equal": obs["text"] == last["text"]}), flush=True)
 

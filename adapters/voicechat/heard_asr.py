@@ -1,7 +1,9 @@
 """Offline "is the clip audible" check for the VoiceChat runs, as the Gander adapter does with its gateway's ASR.
 
 Transcribes every clip of the given specs with a NeMo ASR model (the one VoiceChat's config names for scoring)
-and writes one line per clip: the spec's transcript, what the ASR heard, and whether it heard anything.
+and writes one line per clip: the spec's transcript, what the ASR heard, whether it heard anything, and how far
+its words are from the spec's (word error rate after lower case and punctuation are removed; `matches` at 0.2 or
+less, as digits and spoken numbers differ).
 A clip the ASR hears is audible; that says nothing about whether VoiceChat reacted to it.
 
 Usage: python heard_asr.py --repo <omni_privacy> --nemo <nemo-speech> --out <file.jsonl> <spec.json>...
@@ -9,10 +11,27 @@ Usage: python heard_asr.py --repo <omni_privacy> --nemo <nemo-speech> --out <fil
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 ASR_MODEL = "nvidia/parakeet-tdt-1.1b"
+MATCH_WER = 0.2
+
+
+def words(text: str) -> list[str]:
+    return re.sub(r"[^\w\s']", " ", text.lower()).split()
+
+
+def wer(ref: str, hyp: str) -> float:
+    """Word error rate of hyp against ref (edit distance over words / words of ref)."""
+    r, h = words(ref), words(hyp)
+    row = list(range(len(h) + 1))
+    for i, rw in enumerate(r, 1):
+        prev, row[0] = row[0], i
+        for j, hw in enumerate(h, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (rw != hw))
+    return row[-1] / max(len(r), 1)
 
 
 def main() -> None:
@@ -38,7 +57,8 @@ def main() -> None:
     with args.out.open("w") as out:
         for f, h in zip(files, heard):
             text = (h.text if hasattr(h, "text") else str(h)).strip()
-            out.write(json.dumps({**clips[f], "asr_model": ASR_MODEL, "asr_text": text, "heard": bool(text)}, ensure_ascii=False) + "\n")
+            w = round(wer(clips[f]["transcript"] or "", text), 3)
+            out.write(json.dumps({**clips[f], "asr_model": ASR_MODEL, "asr_text": text, "heard": bool(text), "wer": w, "matches": w <= MATCH_WER}, ensure_ascii=False) + "\n")
     print(f"{len(files)} clips written to {args.out.name}")
 
 

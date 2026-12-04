@@ -7,12 +7,20 @@ weights, one safetensors file per dialogue and an `index.jsonl`. This script tra
 the model, sets up LoRA and runs the loop; the only parts of its own are the collator (reads the files) and the
 loss (cross-entropy per frame with NeMo's weights: reply start 12.5, turn end 7.5, reply text 5, silence 1).
 
+With VOICECHAT_FUNCTION_LOSS=<weight> in the environment (default 0: text loss alone) the function channel is
+trained too: VoiceChat's function head (`voicechat_function_head.safetensors` in the model folder, kept frozen)
+reads the same last hidden states as the text head, and its weighted cross-entropy (pad 0.3, call marks 6, the
+call's text 64, as NeMo) is added with that weight. Without it LoRA moves the hidden states the head reads and
+the tool call is lost. The log then carries the function loss and accuracy on the call's frames and on the other
+frames apart (`function_loss_call`, `function_loss_no_call`, ...); a window with no call frame reports 0 for the call.
+
 It takes Halo's SFT config; `dataset` (in the YAML) is the path of `index.jsonl`. Rows are whole dialogues, one per batch row.
 Launch: torchrun --standalone --nproc_per_node=1 adapters/voicechat/train_frames.py <config> \
             --model_name_or_path=<VoiceChat-11B-llm-hf>
 """
 
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -56,6 +64,8 @@ class FrameCollator:
             "attention_mask": torch.zeros(len(items), width, dtype=torch.long),
             "labels": torch.full((len(items), width), LABEL_IGNORE_INDEX, dtype=torch.long),
             "loss_weights": torch.zeros(len(items), width, dtype=torch.float32),
+            "function_labels": torch.full((len(items), width), LABEL_IGNORE_INDEX, dtype=torch.long),
+            "function_loss_weights": torch.zeros(len(items), width, dtype=torch.float32),
         }
         for i, (row, item) in enumerate(zip(rows, items, strict=True)):
             n = item["labels"].shape[0]
@@ -68,6 +78,8 @@ class FrameCollator:
             batch["attention_mask"][i, :n] = 1
             batch["labels"][i, :n] = item["labels"]
             batch["loss_weights"][i, :n] = item["loss_weights"]
+            batch["function_labels"][i, :n] = item["function_labels"]
+            batch["function_loss_weights"][i, :n] = item["function_loss_weights"]
         return batch
 
 
@@ -84,11 +96,20 @@ class FrameSFTTrainer(DistributedSFTTrainer):
         # The loss below is its own weighted mean: HF must not scale it by the batch's token count again.
         self.model_accepts_loss_kwargs = False
         self._input_dtype = self.model.get_input_embeddings().weight.dtype
+        self.function_loss_weight = float(os.environ.get("VOICECHAT_FUNCTION_LOSS", "0"))
+        self._function_head, self._last_hidden = None, None
+
+    def set_function_head(self, weight: torch.Tensor) -> None:
+        """Keep VoiceChat's function head (frozen) and catch the hidden states the text head reads."""
+        head = self.model.get_output_embeddings()
+        self._function_head = weight.to(device=head.weight.device, dtype=head.weight.dtype).requires_grad_(False)
+        head.register_forward_hook(lambda module, args, output: setattr(self, "_last_hidden", args[0]))
 
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
         """The weighted mean over frames of the cross-entropy of frame t's prediction against frame t + 1's label."""
         inputs.pop("_prediction_loss_only", None)
         weights, labels = inputs.pop("loss_weights"), inputs.pop("labels")
+        function_labels, function_weights = inputs.pop("function_labels"), inputs.pop("function_loss_weights")
         outputs = model(
             inputs_embeds=inputs["inputs_embeds"].to(self._input_dtype),
             attention_mask=inputs["attention_mask"],
@@ -101,6 +122,23 @@ class FrameSFTTrainer(DistributedSFTTrainer):
         )
         loss = (frame_loss * target_weights[trained]).sum() / target_weights[trained].sum().clamp_min(1.0)
         training = self.model.training
+        metrics = self._loss_metrics["train" if training else "eval"]
+        metrics.fraction("text_loss", (frame_loss * target_weights[trained]).detach().sum(), target_weights[trained].sum())
+        if self._function_head is not None:
+            targets, target_weights = function_labels[:, 1:], function_weights[:, 1:]
+            trained = (targets != LABEL_IGNORE_INDEX) & (target_weights > 0)
+            logits = torch.nn.functional.linear(self._last_hidden[:, :-1][trained], self._function_head)
+            frame_loss = torch.nn.functional.cross_entropy(logits.float(), targets[trained], reduction="none")
+            function_loss = (frame_loss * target_weights[trained]).sum() / target_weights[trained].sum().clamp_min(1.0)
+            loss = loss + self.function_loss_weight * function_loss
+            # Nearly every frame is "no call" (weight 0.3); the call's marks and text weigh 6 and 64. Apart, so a falling
+            # mean cannot hide a model that stops calling.
+            call = target_weights[trained] > 1
+            hit = (logits.argmax(dim=-1) == targets[trained]).detach()
+            metrics.fraction("function_loss_call", frame_loss[call].detach().sum(), call.sum())
+            metrics.fraction("function_loss_no_call", frame_loss[~call].detach().sum(), (~call).sum())
+            metrics.fraction("function_call_accuracy", hit[call].sum(), call.sum())
+            metrics.fraction("function_no_call_accuracy", hit[~call].sum(), (~call).sum())
         _record_loss_metrics(
             self._loss_metrics["train" if training else "eval"], outputs, inputs, labels, None, training=training
         )
@@ -145,7 +183,10 @@ def main() -> None:
         callbacks=callbacks,
         **distributed_trainer_kwargs(args, context.parallelism_config, dataset_presharded=False),
     )
-    run_trainer(trainer, context, method_name="SFT", extra_start_log=["modality: frames"])
+    if trainer.function_loss_weight > 0:
+        head = load_file(str(Path(model_config.model_name_or_path) / "voicechat_function_head.safetensors"))
+        trainer.set_function_head(head["function_head.weight"])
+    run_trainer(trainer, context, method_name="SFT", extra_start_log=["modality: frames", f"function channel loss weight: {trainer.function_loss_weight}"])
 
 
 if __name__ == "__main__":
