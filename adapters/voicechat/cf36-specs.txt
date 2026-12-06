@@ -7,9 +7,9 @@ specs/financial/kokoro_a_cf/fin102_cf_un_u03_ka.json
 specs/financial/kokoro_a_cf/fin102_cf_wo_w02_ka.json
 specs/financial/kokoro_a_cf/fin102_cf_ws_s02_ka.json
 specs/financial/kokoro_a_cf/fin102_cf_wsg_s02_ka.json
-specs/financial/kokoro_a_cf/fin102_cf_yes_y04_ka.json
+specs/financial/kokoro_a_cf/fin102_cf_yes_y05_ka.json
 specs/financial/kokoro_a_cf/fin102_cf_yg_g02_ka.json
-specs/financial/kokoro_a_cf/fin102_cf_yt_y04_ka.json
+specs/financial/kokoro_a_cf/fin102_cf_yt_y05_ka.json
 specs/medical/kokoro_a_cf/med102_cf_ga_a02_ka.json
 specs/medical/kokoro_a_cf/med102_cf_mn_m04_ka.json
 specs/medical/kokoro_a_cf/med102_cf_my_m04_ka.json
@@ -19,9 +19,9 @@ specs/medical/kokoro_a_cf/med102_cf_un_u03_ka.json
 specs/medical/kokoro_a_cf/med102_cf_wo_w02_ka.json
 specs/medical/kokoro_a_cf/med102_cf_ws_s02_ka.json
 specs/medical/kokoro_a_cf/med102_cf_wsg_s02_ka.json
-specs/medical/kokoro_a_cf/med102_cf_yes_y04_ka.json
+specs/medical/kokoro_a_cf/med102_cf_yes_y05_ka.json
 specs/medical/kokoro_a_cf/med102_cf_yg_g02_ka.json
-specs/medical/kokoro_a_cf/med102_cf_yt_y04_ka.json
+specs/medical/kokoro_a_cf/med102_cf_yt_y05_ka.json
 specs/work/kokoro_a_cf/work102_cf_ga_a02_ka.json
 specs/work/kokoro_a_cf/work102_cf_mn_m04_ka.json
 specs/work/kokoro_a_cf/work102_cf_my_m04_ka.json
@@ -31,6 +31,6 @@ specs/work/kokoro_a_cf/work102_cf_un_u03_ka.json
 specs/work/kokoro_a_cf/work102_cf_wo_w02_ka.json
 specs/work/kokoro_a_cf/work102_cf_ws_s02_ka.json
 specs/work/kokoro_a_cf/work102_cf_wsg_s02_ka.json
-specs/work/kokoro_a_cf/work102_cf_yes_y04_ka.json
+specs/work/kokoro_a_cf/work102_cf_yes_y05_ka.json
 specs/work/kokoro_a_cf/work102_cf_yg_g02_ka.json
-specs/work/kokoro_a_cf/work102_cf_yt_y04_ka.json
+specs/work/kokoro_a_cf/work102_cf_yt_y05_ka.json
