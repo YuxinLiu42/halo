@@ -1,0 +1,52 @@
+# T8 (method 2, sound): v2 (timeline_training, timeline_general_training) plus timeline_training_sound (2026-12-05, fifteenth request entry).
+# Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
+# from 1.5 on.
+# VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on
+# frame inputs, the form the LLM sees inside VoiceChat. adapters/voicechat/build_frames.py writes the frames.
+# The function channel's loss (weight 1, as NeMo) keeps the tool calls: agent-docs/training-methods/sft.md#frame-inputs.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True torchrun --standalone --nproc_per_node=1 scripts/training/sft.py <this config>
+# models/ and data/ are links to the LLM extract_llm.py took out of VoiceChat-11B and to the folder build_frames.py
+# wrote (neither is in the repository).
+
+model_name_or_path: ./models/VoiceChat-11B-llm-hf
+
+# --- Dataset ---
+dataset: ./data/voicechat-frames-t8/index.jsonl
+frame_inputs: true
+function_head_loss_weight: 1.0
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+# --- Attention & sequence ---
+packing: false
+
+# --- Training schedule ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 3.0
+
+# --- Optimizer & LR schedule ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Checkpointing & evaluation ---
+save_total_limit: 10
+save_only_model: true
+output_dir: checkpoints/voicechat-llm-9b-lora-frames-v2-t1
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+remove_unused_columns: false
+dataloader_num_workers: 2

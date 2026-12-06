@@ -1,0 +1,13 @@
+{
+ "threshold": 0.4581,
+ "balanced_accuracy_train": 1.0,
+ "model": "nvidia/speakerverification_en_titanet_large@0dc382f4",
+ "fixed_on": [
+  "kokoro_t1",
+  "kokoro_t2",
+  "kokoro_t3"
+ ],
+ "pairs_same": 3168,
+ "pairs_other": 2673,
+ "rule": "cosine to the owner's first line below the threshold = another voice"
+}

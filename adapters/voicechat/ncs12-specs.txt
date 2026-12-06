@@ -1,0 +1,12 @@
+specs/financial/kokoro_a_ncs/fin102_nc_sa11_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_sa12_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_sa13_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_sa14_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_sb11_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_sb12_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_sb13_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_sb14_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_so09_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_so10_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_so11_ka.json
+specs/financial/kokoro_a_ncs/fin102_nc_so12_ka.json

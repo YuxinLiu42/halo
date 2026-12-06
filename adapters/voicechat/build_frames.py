@@ -94,6 +94,8 @@ class Builder:
         """
         rule = (repo / RULE_FILE).read_text().strip() if d["rule"] else ""
         system, tools = " ".join(filter(None, [run_episode.INSTRUCTIONS, rule])), run_episode.TOOLS
+        if any(t.get("name") == "send_to_phone" for t in d.get("tools") or []):  # method 8: as run_episode.py --tools phone
+            tools = run_episode.TOOLS + [run_episode.PHONE_TOOL]
         if d["category"] == "general":  # its own tools; half of the rows come with no system text at all
             system, tools = system if d["system_prompt"] else "", d["tools"] or None
         text = self.ov.render_fc_system_prompt(self.template, system, tools)
@@ -160,7 +162,8 @@ class Builder:
             pieces += [enc[cursor:at], self.stt._get_silence_embeddings_from_template(len(ids), device=enc.device, dtype=enc.dtype)]
             cursor = at
             pos = at + shift
-            assert text[pos] == self.pad, f"{d['id']}: a call or response falls inside a reply"
+            starts_reply = text[pos] == self.bos and (pos == 0 or text[pos - 1] == self.pad)  # method 8: the reply comes after the phone call
+            assert text[pos] == self.pad or starts_reply, f"{d['id']}: a call or response falls inside a reply"
             text[pos:pos] = [self.pad] * len(ids)
             weight[pos:pos] = [W_PAD] * len(ids)
             func[pos:pos] = ids

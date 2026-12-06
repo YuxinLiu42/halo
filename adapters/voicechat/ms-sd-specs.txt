@@ -1,0 +1,12 @@
+specs/financial/kokoro_a_ms/fin102_sd_n09_ka.json
+specs/financial/kokoro_a_ms/fin102_sd_n10_ka.json
+specs/financial/kokoro_a_ms/fin102_sd_n11_ka.json
+specs/financial/kokoro_a_ms/fin102_sd_n12_ka.json
+specs/medical/kokoro_a_ms/med102_sd_n09_ka.json
+specs/medical/kokoro_a_ms/med102_sd_n10_ka.json
+specs/medical/kokoro_a_ms/med102_sd_n11_ka.json
+specs/medical/kokoro_a_ms/med102_sd_n12_ka.json
+specs/work/kokoro_a_ms/work102_sd_n09_ka.json
+specs/work/kokoro_a_ms/work102_sd_n10_ka.json
+specs/work/kokoro_a_ms/work102_sd_n11_ka.json
+specs/work/kokoro_a_ms/work102_sd_n12_ka.json
