@@ -1,0 +1,3 @@
+specs/financial/kokoro_a_cf/fin102_cf_ga_a02_ka.json
+specs/medical/kokoro_a_cf/med102_cf_ga_a02_ka.json
+specs/work/kokoro_a_cf/work102_cf_ga_a02_ka.json
