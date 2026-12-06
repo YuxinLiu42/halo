@@ -10,6 +10,8 @@ at those positions.
 Usage: as build_frames.py.
 """
 
+import functools
+
 import torch
 
 import build_frames as bf
@@ -21,10 +23,14 @@ class VoiceBuilder(bf.Builder):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         self.hooked: dict[int, torch.Tensor] = {}
-        for layer in LAYERS:  # the first encoder call of a dialogue is its audio (a later one is the silence template)
-            self.stt.perception.encoder.layers[layer - 1].register_forward_hook(
-                lambda module, args, out, layer=layer: self.hooked.setdefault(layer, out)
-            )
+        for layer in LAYERS:
+            self.stt.perception.encoder.layers[layer - 1].register_forward_hook(functools.partial(self.keep, layer))
+
+    def keep(self, layer: int, module, args, out) -> None:
+        """Keeps a dialogue's first output of the layer: its audio (a later encoder call is the silence template).
+        Returns nothing: what a forward hook returns would replace the layer's output."""
+        if layer not in self.hooked:
+            self.hooked[layer] = out
 
     @torch.no_grad()
     def build(self, repo, d: dict) -> dict[str, torch.Tensor]:
