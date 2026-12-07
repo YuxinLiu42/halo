@@ -608,6 +608,13 @@ def simulate(ep: Episode, obs: dict) -> dict:
                 events.setdefault(f"segment_end:{sid}", started[sid] + seg_frames(s))
         playing = [s for s in segs if s["id"] in started and not s.get("overlap") and f < started[s["id"]] + seg_frames(s)]
         for s in segs:
+            if ep.j7b and s["id"] in ep.placed and s["id"] not in started:
+                if f >= ep.placed[s["id"]]:
+                    started[s["id"]] = ep.placed[s["id"]]
+                    events[f"segment_start:{s['id']}"] = ep.placed[s["id"]]
+                    if not s.get("overlap"):
+                        playing.append(s)
+                continue
             if s["id"] in started or (playing and not s.get("overlap")):
                 continue
             a = s.get("after")
@@ -1151,7 +1158,8 @@ def write_record(ep: Episode, engine: Engine, repo: Path, nemo: Path, checkpoint
                                   "(3) the judges differ and the last line heard is in the owner's voice: the ask notice, once, in place of the gate notice or after it, then only (1) releases; "
                                   "(4) else the gate notice, the result owed",
                          "release": "the result as a later tool response, after 1 s of the agent's quiet; the question after a gate notice waits for the same quiet",
-                         "lines_after_result_ended": "after a notice they wait for the end of the first notice's reply (event notice_reply_ended; announce_timeout_s without a reply)"}} if ep.gate and ep.j7b else {}),
+                         "lines_after_result_ended": "after a notice they wait for the end of the first notice's reply (event notice_reply_ended; announce_timeout_s without a reply)",
+                         "placed_lines": "a line keeps the frame it was placed at in every later round"}} if ep.gate and ep.j7b else {}),
             **({"room_notice": {"source": speaker_config(), "lines_hash": text_hash(f"{ROOM_ALONE}\n{ROOM_SOMEONE}"),
                                 "at": "end of the first turn in another voice than the first line's; leaving is not heard; only after the tool call"}} if ep.room_notice and ep.signal == "speaker" else {}),
             "call_forcing": "the call's tokens are written again into its frames in every round after the one that found it",
