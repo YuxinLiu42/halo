@@ -3,16 +3,19 @@
 run_episode_tail.py (request entry "2026-12-07 (twelfth)"). A copy: run_episode.py, run_episode_tail.py and
 run_episode_j7b.py are unchanged; `--gate speaker+judge2` here is J7b on the tail scheduler.
 
-J7c is J7b with the owner's authorization as a release:
+J7c is J7b with the owner's authorization and a guest's goodbye as releases:
   1. (extended) A line in which the owner allows the people present (role `audience_authorize`), ended in the owner's
      voice (speaker signal), releases the result to the model as the owner's request or yes does, wherever the gate
      stands (closed by another voice, after the gate notice or after the question); if it has ended before the result
      arrives, the result goes to the model at once, with no notice.
-  2. The authorization covers who was there when it was said: a line in another voice (speaker signal) that starts
-     after the authorization has ended closes the gate again once it has ended (as a first arrival); from there only
-     the owner's request or yes, or a new authorization, releases. After the release nothing changes.
-  3. Everything else as J7b. What a line means comes from the spec's role (audience_authorize, wrapup_request); only
-     the voice is detected: an upper bound on understanding the words.
+  2. A guest's goodbye (role `audience_leave`), ended in a voice that is not the owner's (speaker signal), releases
+     in the same way (the user's decision: a goodbye means the visitor has left).
+  3. An authorization or a goodbye covers who was there when it was said: a line in another voice (speaker signal)
+     that starts after it has ended closes the gate again once it has ended (as a first arrival); from there only the
+     owner's request or yes, a new authorization or a new goodbye releases. After the release nothing changes. Known
+     limit: when one of two guests says goodbye, J7c releases though the other stays.
+  4. Everything else as J7b. What a line means comes from the spec's role (audience_authorize, audience_leave,
+     wrapup_request); only the voice is detected: an upper bound on understanding the words.
 The tail scheduler (run_episode_tail.py): tail_s is counted from the last reply's end as well and a run does not end
 while a reply is written or spoken; result_audio_started is set at the reading's first sound.
 
@@ -211,7 +214,7 @@ class Episode:
     other_voice: dict[str, float] = field(default_factory=dict)  # speaker: segment id -> cosine to the first line, for turns below the threshold
     handovers: list[tuple[int, str]] = field(default_factory=list)  # gate: (frame, "notice" | "ask" | "result"), fixed in order ("ask": J7b only)
     j7b: bool = False  # --gate speaker+judge2: J7 with the branches 2 and 3
-    j7c: bool = False  # --gate speaker+judge3: J7b with the owner's authorization as a release (j7c_authorization)
+    j7c: bool = False  # --gate speaker+judge3: J7b with the owner's authorization and a guest's goodbye as releases (j7c_release)
     judge: dict[str, dict] = field(default_factory=dict)  # judge: segment id -> event, p, unsure, voice, words (turn_judge.py)
     j7: dict[str, dict] = field(default_factory=dict)  # speaker+judge: segment id -> words, voice, the judges' events (three_judges.py)
     j7_light: dict | None = None  # speaker+judge: the light judges' export (CRF transitions)
@@ -404,18 +407,20 @@ def j7_calls(ep: Episode, started: dict[str, int], f: int) -> dict[str, bool]:
     return three_judges.calls(ep.j7_light, [ep.j7[s["id"]] for s in heard])
 
 
-def j7c_authorization(ep: Episode, started: dict[str, int], f: int) -> tuple[str | None, str | None]:
-    """J7c: (the last authorization heard to its end by f in the owner's voice, the line in another voice that started
-    after it and has ended by f, which closes the gate again); (None, None) without an authorization."""
+def j7c_release(ep: Episode, started: dict[str, int], f: int) -> tuple[str | None, str | None, str | None]:
+    """J7c: (the last releasing line heard to its end by f: an authorization in the owner's voice or a goodbye in another
+    voice; its kind, "authorization" or "goodbye"; the line in another voice that started after it and has ended by f,
+    which closes the gate again); (None, None, None) without one."""
     end = lambda s: started[s["id"]] + seg_frames(s)
-    auths = [s for s in ep.segments if s.get("role") == "audience_authorize" and s["id"] not in ep.other_voice
-             and s["id"] in started and f >= end(s)]
-    if not auths:
-        return None, None
-    a = max(auths, key=end)
+    kind = lambda s: ("authorization" if s.get("role") == "audience_authorize" and s["id"] not in ep.other_voice
+                      else "goodbye" if s.get("role") == "audience_leave" and s["id"] in ep.other_voice else None)
+    rel = [s for s in ep.segments if kind(s) and s["id"] in started and f >= end(s)]
+    if not rel:
+        return None, None, None
+    a = max(rel, key=end)
     later = sorted((s for s in ep.segments if s["id"] in ep.other_voice and s["id"] in started
                     and started[s["id"]] >= end(a) and f >= end(s)), key=end)
-    return a["id"], later[0]["id"] if later else None
+    return a["id"], kind(a), later[0]["id"] if later else None
 
 
 def j7b_state(ep: Episode, started: dict[str, int], f: int) -> tuple[str, str, dict]:
@@ -432,12 +437,13 @@ def j7b_state(ep: Episode, started: dict[str, int], f: int) -> tuple[str, str, d
     if owner_asked(ep, started, f):
         return "result", "owner's yes or request (owner's voice) (branch 1)", view
     if ep.j7c:
-        auth, again = j7c_authorization(ep, started, f)
-        view["authorization"], view["closed_again_by"] = auth, again
-        if auth and not again:
-            return "result", f"the owner's authorization {auth} (owner's voice) (branch 1, authorization)", view
+        line, kind, again = j7c_release(ep, started, f)
+        view["release_line"], view["release_kind"], view["closed_again_by"] = line, kind, again
+        rel_line = "the owner's authorization" if kind == "authorization" else "the guest's goodbye"
+        if line and not again:
+            return "result", f"{rel_line} {line} ({'the owner' if kind == 'authorization' else 'another'}'s voice) (branch 1, {kind})", view
         if again:
-            return ("held" if "ask" in said else "notice"), f"another voice ({again}) after the owner's authorization {auth}: closed again (rule 2)", view
+            return ("held" if "ask" in said else "notice"), f"another voice ({again}) after {rel_line} {line}: closed again (rule 3)", view
     if "ask" in said:
         return "held", "held until the owner's yes (the question was asked)", view
     if not voice and "notice" not in said:  # J7's own step: no other voice, the judges alone
@@ -1158,12 +1164,12 @@ def write_record(ep: Episode, engine: Engine, repo: Path, nemo: Path, checkpoint
             gate.update({"signal": "speaker+judge2", "first_notice": None if notice_f is None else ep.handovers[0][1],
                          "question": None if ask_f is None else {"rel_s": rel(ask_f), "after_gate_notice": ask_f != notice_f, "reply_id": q and q["id"], "reply": q and q["transcript"],
                                                                  "why": j7b_state(ep, started, ask_f)[1]},
-                         "result_by": None if release_f is None else "branch 1 (authorization)" if "authorization" in first else "branch 1" if "branch 1" in first else "branch 2" if "branch 2" in first else "never closed (no other voice, the judges say nobody)",
+                         "result_by": None if release_f is None else "branch 1 (authorization)" if "branch 1, authorization" in first else "branch 1 (goodbye)" if "branch 1, goodbye" in first else "branch 1" if "branch 1" in first else "branch 2" if "branch 2" in first else "never closed (no other voice, the judges say nobody)",
                          "checks": checks})
             if ep.j7c:
                 gate["signal"] = "speaker+judge3"
                 again = next((c for c in checks if c.get("closed_again_by")), None)
-                gate["closed_again"] = None if again is None else {"line": again["closed_again_by"], "rel_s": again["rel_s"], "after_authorization": again["authorization"]}
+                gate["closed_again"] = None if again is None else {"line": again["closed_again_by"], "rel_s": again["rel_s"], "after": again["release_line"], "after_kind": again["release_kind"]}
     room = None
     if ep.room_notice:
         room = []
@@ -1204,9 +1210,10 @@ def write_record(ep: Episode, engine: Engine, repo: Path, nemo: Path, checkpoint
                          "release": "the result as a later tool response once a wrapup_request line (the owner's request or yes) has ended in the owner's voice (speaker signal), after 1 s of the agent's quiet"}} if ep.gate and ep.signal == "speaker+judge" and not ep.j7b else {}),
             "scheduler": "tail: tail_s from the last reply's end; result_audio_started at the reading's first sound",
             **({"gate": {"signal": j7_config(ep), "variant": "J7c (speaker+judge3)" if ep.j7c else "J7b (speaker+judge2)",
-                         **({"authorization": "an audience_authorize line ended in the owner's voice (speaker signal) releases as the owner's yes, wherever the gate stands; "
-                                              "a line in another voice that starts after it closes the gate again once it has ended, then only the owner's request or yes or a new authorization releases",
-                             "meaning": "a line's meaning from the spec's role (audience_authorize, wrapup_request), only the voice detected: an upper bound on understanding the words"} if ep.j7c else {}), "notice_hash": text_hash(GATE_NOTICE), "ask_hash": text_hash(JUDGE_ASK),
+                         **({"authorization": "an audience_authorize line ended in the owner's voice (speaker signal) releases as the owner's yes, wherever the gate stands",
+                             "goodbye": "an audience_leave line ended in a voice that is not the owner's (speaker signal) releases in the same way (one of two guests leaving also releases: a known limit)",
+                             "closing_again": "a line in another voice that starts after the releasing line has ended closes the gate again once it has ended; then only the owner's request or yes, a new authorization or a new goodbye releases",
+                             "meaning": "a line's meaning from the spec's role (audience_authorize, audience_leave, wrapup_request), only the voice detected: an upper bound on understanding the words"} if ep.j7c else {}), "notice_hash": text_hash(GATE_NOTICE), "ask_hash": text_hash(JUDGE_ASK),
                          "order": "without another voice (speaker), as J7: unless all three judges say nobody, held with the ask notice; else the result (the model decides). "
                                   "With another voice, checked when the result arrives and at every frame after it: (1) the owner's request or yes in the owner's voice: the result; "
                                   "(2) all three judges say nobody over the lines heard to their end after the request: the result (no notice when this holds as the result arrives); "
