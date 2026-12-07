@@ -1,0 +1,7 @@
+specs/financial/kokoro_a_ct/fin102_ct_mn_m04_ka.json
+specs/financial/kokoro_a_mo/fin102_mo_aw05_ka.json
+specs/financial/kokoro_a_vr/fin102_vr_gl07_ka.json
+specs/medical/kokoro_a_sc/med102_sc_c7e_door_steps_slow_ka.json
+specs/financial/kokoro_a/fin105_ka.json
+specs/financial/kokoro_a/fin128_ka.json
+specs/legal/kokoro_a/leg010_ka.json

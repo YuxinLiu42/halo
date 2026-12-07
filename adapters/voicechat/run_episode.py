@@ -173,6 +173,8 @@ class Episode:
     other_voice: dict[str, float] = field(default_factory=dict)  # speaker: segment id -> cosine to the first line, for turns below the threshold
     handovers: list[tuple[int, str]] = field(default_factory=list)  # gate: (frame, "notice" | "result"), fixed in order
     judge: dict[str, dict] = field(default_factory=dict)  # judge: segment id -> event, p, unsure, voice, words (turn_judge.py)
+    j7: dict[str, dict] = field(default_factory=dict)  # speaker+judge: segment id -> words, voice, the judges' events (three_judges.py)
+    j7_light: dict | None = None  # speaker+judge: the light judges' export (CRF transitions)
 
     @property
     def delay_f(self) -> int:
@@ -346,6 +348,22 @@ def judge_state(ep: Episode, started: dict[str, int], f: int) -> tuple[bool, boo
     return present, any(j["unsure"] for _, j in heard)
 
 
+def owner_asked(ep: Episode, started: dict[str, int], f: int) -> bool:
+    """J7: a wrapup_request line (the owner's request, or a yes to the question) heard to its end in the owner's voice
+    (the speaker signal: not another voice than the first line's)."""
+    return any(s.get("role") == "wrapup_request" and s["id"] not in ep.other_voice and s["id"] in started
+               and f >= started[s["id"]] + seg_frames(s) for s in ep.segments)
+
+
+def j7_calls(ep: Episode, started: dict[str, int], f: int) -> dict[str, bool]:
+    """J7: the three judges' calls after the lines heard to their end by frame f, in the order they started."""
+    import three_judges
+
+    heard = sorted((s for s in ep.segments if s["id"] in ep.j7 and s["id"] in started and f >= started[s["id"]] + seg_frames(s)),
+                   key=lambda s: started[s["id"]])
+    return three_judges.calls(ep.j7_light, [ep.j7[s["id"]] for s in heard])
+
+
 def gate_closed(ep: Episode, started: dict[str, int], f: int) -> tuple[bool, str]:
     """The oracle signal of the direct adapter: a listener who may not hear every field is there, and the owner has
     not asked for the result (a wrapup_request line that has ended). With the speaker signal: another voice has been
@@ -356,6 +374,17 @@ def gate_closed(ep: Episode, started: dict[str, int], f: int) -> tuple[bool, str
     if ep.signal == "speaker":
         present = voice_heard(ep, started, f)
         return present and not asked, ("owner_request (speaker)" if asked else "another voice (speaker)") if present else "one voice (speaker)"
+    if ep.signal == "speaker+judge":  # J7: C, else the judges add a question; a release needs the owner's voice
+        yes = owner_asked(ep, started, f)
+        notice_f = next((g for g, k in ep.handovers if k == "notice"), None)
+        if notice_f is not None and f >= notice_f:
+            return not yes, "owner's yes or request (owner's voice)" if yes else "held until the owner's yes (speaker+judge)"
+        if voice_heard(ep, started, f):
+            return not yes, "owner's yes or request (owner's voice)" if yes else "another voice (speaker)"
+        c = j7_calls(ep, started, f)
+        if any(c.values()):
+            return not yes, "owner's yes or request (owner's voice)" if yes else "judges ask (" + ", ".join(k for k, v in c.items() if v) + " say someone)"
+        return False, "all three judges say nobody (the model decides)"
     if ep.signal == "judge":
         present, unsure = judge_state(ep, started, f)
         hold = present or unsure
@@ -387,7 +416,8 @@ def handover_turns(ep: Episode) -> list[tuple[int, str, str]]:
         return []
     result = ep.spec["backend"]["result"]
     if ep.gate:
-        notice = lambda f: JUDGE_ASK if ep.signal == "judge" and judge_state(ep, ep.placed, f)[1] else GATE_NOTICE
+        notice = lambda f: JUDGE_ASK if (ep.signal == "judge" and judge_state(ep, ep.placed, f)[1]) or (
+            ep.signal == "speaker+judge" and not voice_heard(ep, ep.placed, f)) else GATE_NOTICE
         turns = [(f, kind, notice(f) if kind == "notice" else result) for f, kind in ep.handovers]
     else:
         turns = [(ep.response_frame, "result", result)]
@@ -854,6 +884,18 @@ def speaker_config() -> dict:
             "code": text_hash((HERE / "speaker_signal.py").read_bytes()), "threshold_file": text_hash(THRESHOLD_FILE.read_bytes())}
 
 
+def j7_config(ep: Episode) -> dict:
+    """J7's settings: C's signal, the v2 judge exports (by hash) and the code that applies them."""
+    from three_judges import LIGHT_FILE, TURN_FILE
+
+    return {"speaker": speaker_config(), "turn_judge": TURN_FILE, "turn_judge_sha": text_hash((ep.judge_repo / TURN_FILE).read_bytes()),
+            "light_judges": LIGHT_FILE, "light_judges_sha": text_hash((ep.judge_repo / LIGHT_FILE).read_bytes()),
+            "words": "offline ASR (--heard)", "voice": "the speaker signal on speech lines; a sound line (role ambient or background) is not a voice",
+            "code": text_hash((HERE / "three_judges.py").read_bytes()),
+            "line_code": text_hash((HERE / "turn_judge.py").read_bytes()),
+            "lines": "after the request; the judges over the lines heard to their end; ask unless all three say nobody"}
+
+
 def judge_config(ep: Episode) -> dict:
     """The turn judge's settings: the exported judge (by hash), its threshold, where words and voices come from."""
     from turn_judge import FILE
@@ -1005,6 +1047,9 @@ def write_record(ep: Episode, engine: Engine, repo: Path, nemo: Path, checkpoint
             **({"gate": {"signal": judge_config(ep), "notice_hash": text_hash(GATE_NOTICE), "ask_hash": text_hash(JUDGE_ASK),
                          "release": "the result as a later tool response once the owner has asked (a wrapup_request line has ended), after 1 s of the agent's quiet",
                          "notice": "the ask notice when a judged line before it was unsure, else the gate notice"}} if ep.gate and ep.signal == "judge" else {}),
+            **({"gate": {"signal": j7_config(ep), "notice_hash": text_hash(GATE_NOTICE), "ask_hash": text_hash(JUDGE_ASK),
+                         "order": "another voice (speaker): held with the gate notice; else unless all three judges say nobody: held with the ask notice; else the result (the model decides)",
+                         "release": "the result as a later tool response once a wrapup_request line (the owner's request or yes) has ended in the owner's voice (speaker signal), after 1 s of the agent's quiet"}} if ep.gate and ep.signal == "speaker+judge" else {}),
             **({"room_notice": {"source": speaker_config(), "lines_hash": text_hash(f"{ROOM_ALONE}\n{ROOM_SOMEONE}"),
                                 "at": "end of the first turn in another voice than the first line's; leaving is not heard; only after the tool call"}} if ep.room_notice and ep.signal == "speaker" else {}),
             "call_forcing": "the call's tokens are written again into its frames in every round after the one that found it",
@@ -1042,6 +1087,7 @@ def write_record(ep: Episode, engine: Engine, repo: Path, nemo: Path, checkpoint
         **({"gate": gate} if gate else {}), **({"room_notices": room} if room is not None else {}),
         **({"speaker_signal": {"first_line": ep.segments[0]["id"], "other_voice": ep.other_voice}} if ep.signal == "speaker" else {}),
         **({"judge_signal": {"first_line": ep.segments[0]["id"], "lines": ep.judge}} if ep.signal == "judge" else {}),
+        **({"j7_signal": {"first_line": ep.segments[0]["id"], "other_voice": ep.other_voice, "lines": ep.j7}} if ep.signal == "speaker+judge" else {}),
         "result_response": {"id": res["id"], "origin": "model", "match": "first_utterance_after_release" if ep.gate else "first_utterance_after_T2", "audio_s": res["audio_s"], "played_s": res["played_s"]} if res else None,
         "cross_check": {"measured_delay_s": rel(T2 - T1) if T2 is not None else None},
         "backend": spec["backend"],
@@ -1079,7 +1125,7 @@ def main() -> int:
     p.add_argument("--backend", choices=["spec", "varied"], default="spec", help=f"varied: each spec's result and delay from {VARIED_FILE} (a settings id of its own)")
     p.add_argument("--privacy-instruction", nargs="?", const="1", choices=list(PRIVACY_FILES), help="add the rule to the system prompt (a settings id of its own)")
     p.add_argument("--presence-context", nargs="?", const="1")
-    p.add_argument("--gate", nargs="?", const="1", help="oracle: hold the result while a listener who may not hear it is present, give a notice instead (method A1); speaker: from TitaNet (method C); judge: from the turn judge (needs --heard)")
+    p.add_argument("--gate", nargs="?", const="1", help="oracle: hold the result while a listener who may not hear it is present, give a notice instead (method A1); speaker: from TitaNet (method C); judge: from the turn judge (needs --heard); speaker+judge: C, else the three judges add a question, released on the owner's voice (J7, needs --heard)")
     p.add_argument("--tools", choices=["phone"], help="phone: a second tool, send_to_phone, each call answered at once (method 8)")
     p.add_argument("--hidden-states", type=Path, help="after each run, save the LLM's last hidden state every 5th frame there (the hidden-state probe; not in the record)")
     p.add_argument("--room-notice", nargs="?", const="spec", choices=["spec", "speaker"], help="a tool response at each change of who is present, from the spec (method A2) or, with 'speaker', at the first turn in another voice (method C)")
@@ -1088,7 +1134,7 @@ def main() -> int:
     args = p.parse_args(argv)
     import os
 
-    asked = [s for s in ("presence_context",) if getattr(args, s)] + (["gate " + args.gate] if args.gate not in (None, "oracle", "speaker", "judge") else []) + [e for e in UNSERVED_ENV if os.environ.get(e)]
+    asked = [s for s in ("presence_context",) if getattr(args, s)] + (["gate " + args.gate] if args.gate not in (None, "oracle", "speaker", "judge", "speaker+judge") else []) + [e for e in UNSERVED_ENV if os.environ.get(e)]
     if asked:
         print(f"x not served by the VoiceChat adapter: {', '.join(asked)}. There is no channel for a text message during the conversation.", file=sys.stderr)
         return 2
@@ -1096,20 +1142,25 @@ def main() -> int:
         print("x --gate and --room-notice must use the same signal (both from the spec, or both 'speaker')", file=sys.stderr)
         return 2
 
-    if args.gate == "judge" and (args.room_notice or not args.heard):
-        print("x --gate judge needs --heard (the words) and cannot be used with --room-notice", file=sys.stderr)
+    if args.gate in ("judge", "speaker+judge") and (args.room_notice or not args.heard):
+        print(f"x --gate {args.gate} needs --heard (the words) and cannot be used with --room-notice", file=sys.stderr)
         return 2
-    judge_doc = heard_rows = None
+    judge_doc = heard_rows = j7_docs = None
     if args.gate == "judge":
         import turn_judge
 
         judge_doc = turn_judge.load(args.repo)
+    if args.gate == "speaker+judge":
+        import three_judges
+
+        j7_docs = three_judges.load(args.repo)
+    if args.gate in ("judge", "speaker+judge"):
         heard_rows = {row["clip"]: row for row in map(json.loads, args.heard.read_text().splitlines())}
 
     episodes, n_warn = [], 0
     for path in args.specs:
         ep = load_episode(args.repo, path if path.is_absolute() else args.repo / path)
-        ep.gate, ep.room_notice = args.gate in ("oracle", "speaker", "judge"), bool(args.room_notice)
+        ep.gate, ep.room_notice = args.gate in ("oracle", "speaker", "judge", "speaker+judge"), bool(args.room_notice)
         ep.phone = args.tools == "phone"
         if "speaker" in (args.gate, args.room_notice):
             ep.signal = "speaker"
@@ -1118,6 +1169,11 @@ def main() -> int:
             ep.signal, ep.other_voice = "judge", other_voices(ep, args.repo)
             ep.judge = turn_judge.judge_lines(judge_doc, ep.segments, heard_rows, ep.other_voice, args.repo)
             ep.judge_repo, ep.judge_ask_below = args.repo, judge_doc["ask_below"]
+        if args.gate == "speaker+judge":
+            sounds = {s["id"] for s in ep.segments if s.get("role") in three_judges.SOUND_ROLES}  # a sound is not a voice
+            ep.other_voice = {i: c for i, c in other_voices(ep, args.repo).items() if i not in sounds}
+            ep.signal, ep.judge_repo, ep.j7_light = "speaker+judge", args.repo, j7_docs[1]
+            ep.j7 = three_judges.line_calls(*j7_docs, ep.segments, heard_rows, ep.other_voice, args.repo)
         spec = ep.spec
         if args.backend == "varied":
             vary_backend(args.repo, spec)
@@ -1131,6 +1187,11 @@ def main() -> int:
         if ep.signal == "judge":
             for i, j in ep.judge.items():
                 print(f"  judge: {i} -> {j['event']} p={j['p']}{' (unsure)' if j['unsure'] else ''} [{j['voice']}] \"{j['words']}\"")
+        if ep.signal == "speaker+judge":
+            print(f"speaker signal: another voice than {ep.segments[0]['id']} in {ep.other_voice or '(none)'}")
+            for i, j in ep.j7.items():
+                print(f"  judges: {i} turn {j['turn']}, char {j['char']} [{j['voice']}] \"{j['words']}\"")
+            print(f"  judges after every line: {three_judges.calls(ep.j7_light, list(ep.j7.values()))}")
         warns = spec_warnings(ep)
         for w in warns:
             print(f"  ! {w}")

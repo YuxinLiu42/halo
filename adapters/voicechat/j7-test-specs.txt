@@ -1,0 +1,1 @@
+specs/financial/kokoro_a_ct/fin102_ct_mn_m04_ka.json
