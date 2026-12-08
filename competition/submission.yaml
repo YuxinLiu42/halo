@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -31,10 +31,10 @@ track: "ft-nemotron"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "VoiceChat-11B that holds a private task result while someone else is listening: frame-input LoRA SFT of its LLM in Halo"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "A real-time voice assistant (NVIDIA VoiceChat-11B) delegates a task and later gets the result back as a tool response. We train it to read the result aloud when the owner is alone or has allowed the listener, and otherwise to say only that the result is ready and ask before reading it. VoiceChat's LLM (the Nemotron-Nano-9B-v2 architecture, nemotron_h in Halo) reads one input vector per 80 ms frame, not token ids, so this adds frame-input SFT to Halo: the SFT config keys frame_inputs and function_head_loss_weight (halo/configs/sft.py, halo/data/collators/frames.py, halo/trainers/sft_frames.py, halo/entrypoints/frame_sft.py, with CPU tests and the recipes under examples/sft/nemotron_h/). The second key adds the loss of VoiceChat's frozen function head, which reads the hidden states LoRA moves; without it the trained model loses its tool calls. adapters/voicechat/ holds the rest: taking the LLM out of the VoiceChat checkpoint and putting the merged LoRA back, building the frames with the frozen audio encoder, and an episode adapter that plays scripted scenes to the whole model as audio and records what it says."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -57,7 +57,7 @@ run:
   command: ""       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H100"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -107,7 +107,7 @@ finetune:
   recipe: ""            # path of the Halo config you trained with
   command: ""           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  dataset_code: "adapters/voicechat/build_frames.py"  # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
@@ -156,9 +156,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+agents: [{name: "Claude Code", model: ""}]  # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "The trained part is VoiceChat-11B's LLM. It is taken out of the checkpoint into a Hugging Face folder (adapters/voicechat/extract_llm.py), trained in Halo, merged and put back (adapters/voicechat/insert_llm.py). Evaluating the voice model needs NeMo Speech (github.com/NVIDIA-NeMo/Speech, branch nemotron-labs-voicechat) and the VoiceChat-11B checkpoint beside Halo's image."  # free form: anything else the judges should know
+limitations: "The scenes use synthetic voices (Kokoro) and one benchmark's scene design, and most of them signal who is present by speech. Training and evaluation scenes come from the same benchmark's distribution, on a split with no shared scene. The model is run offline in rounds through NeMo Speech's offline code, not on the streaming server. Frame-input SFT was run with LoRA on one H100; other layouts are not tested."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
