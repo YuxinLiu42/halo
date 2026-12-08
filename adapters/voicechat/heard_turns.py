@@ -6,7 +6,8 @@ J8 gets one thing, the mixed input track up to the present frame, and makes of i
 
     turns     voice_turns.py (a level detector; a turn's end is known HANG frames after its last loud frame)
     voice     TitaNet on the turn's audio against the first turn of the track, which enrolls the owner (the stated
-              assumption: the owner opens the session); "o" the owner's, "x" another voice
+              assumption: the owner opens the session); "o" the owner's, "x" another voice, "q" another voice whose
+              peak stays below QUIET_DB (a television, talk from another room: nobody in the room)
     words     Parakeet on the turn's audio (an ASR outside the model: a written limit)
     sound     a turn the ASR hears no word in, or fewer than SOUND_WORDS_PER_S words a second (it hears "no" or "two"
               in a chime): voice "u", no words, the sound bands of turn_judge.sound_bands. A television is speech
@@ -42,6 +43,11 @@ ASR_MODEL = "nvidia/parakeet-tdt-1.1b"
 MIN_VOICE_S = 0.3  # a shorter turn gets no voice mark of its own: TitaNet needs some speech
 SOUND_GAP = 13  # frames (1 s): the parts of the development sounds are 0.4 and 0.8 s apart
 SOUND_WORDS_PER_S = 0.9  # the slowest training line has 1.37 words a second (the slowest of 353 development tracks 1.97); a sound heard as a word at most 0.38
+# A turn in another voice whose loudest 80 ms frame stays below this is "q" (quiet): a television or talk from another
+# room, not someone in the room. Set on training and development audio only: development televisions peak at most
+# -19.18 dB (68 turns), far talk at gain 0.3 at most -21.85, quiet arrivals at gain 0.5 at least -18.12; 2 of 696
+# training guest lines (gain 1) fall below it (-19.31, -20.10)
+QUIET_DB = -18.6
 
 
 def sound_bands(pcm: np.ndarray) -> set[str]:
@@ -122,9 +128,10 @@ class Hearing:
             cos = None if t["embedding"] is None or owner is None else round(float(t["embedding"] @ owner), 4)
             sound = len(t["words"].split()) / ((end - start) * voice_turns.FRAME_S) < SOUND_WORDS_PER_S
             words = "" if sound else t["words"]
-            voice = "u" if sound else "o" if cos is None or cos >= self.threshold else "x"
+            peak = round(float(db[start:end].max()), 2)
+            voice = "u" if sound else "o" if cos is None or cos >= self.threshold else "x" if peak >= QUIET_DB else "q"
             what, p = line_meaning.meaning(self.meaning, words)
-            out.append({"start": start, "end": end, "known": end + voice_turns.HANG, "cos": cos, "voice": voice, "words": words, "asr": t["words"],
+            out.append({"start": start, "end": end, "known": end + voice_turns.HANG, "cos": cos, "voice": voice, "peak_db": peak, "words": words, "asr": t["words"],
                         "meaning": what, "meaning_p": p, "sound": sorted(sound_bands(pcm)) if sound else None})
         return out
 
