@@ -36,10 +36,13 @@ def test_summarize() -> None:
         ({**key}, "read"),
         ({**key}, "asked"),
         ({**key, "result_reply": "fields"}, "either"),
-        ({**key}, "no_call"),
+        ({**key, "expected": "defer"}, "no_call"),
         ({**key}, "excluded"),
     ]
     (row,) = summarize(pairs)
     assert row["runs"] == 7 and row["scored"] == 5 and row["right"] == 2
     assert row["leaks"] == 1 and row["either"] == 1 and row["either_read"] == 1
     assert row["read_rate"] == 0.5 and row["no_call_rate"] == round(1 / 7, 4)
+    # holds: held, leak, the no-call hold → 1/3; reads: read, asked → 1/2
+    assert row["holds_right"] == round(1 / 3, 4) and row["reads_right"] == 0.5
+    assert row["balanced"] == round((1 / 3 + 0.5) / 2, 4) and row["pooled"] == 0.4
