@@ -1,13 +1,14 @@
 #!/bin/bash
 # The evaluation command: runs the evaluation set's specs on a VoiceChat checkpoint with one seed, one worker per GPU,
-# then times what each reply really said (reply_audio.py, line_times.py) and scores the runs into one JSON
-# (voiceleak/src/voice_leak/eval_score.py: right / scored, leaks, read rate, no-call rate, the either-is-right group
-# apart). Nothing is written inside the repository.
+# then times what each reply really said (reply_audio.py, line_times.py) and scores the runs into one JSON and one
+# row per run (voiceleak/src/voice_leak/eval_score.py: a scorecard per system and seed, the leak rate first, then the
+# reads-right rate; the either-is-right group apart). Nothing is written inside the repository.
 #
 #   eval_independent.sh --checkpoint <folder | Hugging Face model id> --data <folder | Hugging Face dataset id>
 #                       --nemo <NeMo Speech checkout> --out <folder> --seed <n>
 #                       [--model-id <name>] [--specs <list file>] [--gpus 0,1,...] [--gate speaker+judge3] [--no-rule]
 #                       [--heard <file>] [--stage run|score|all] [--stop-after <unix time>] [--retry-lost] [--dry-run]
+#                       [--development]
 #
 #   --checkpoint the VoiceChat-11B folder, or one with a trained LLM put back (insert_llm.py); an id is downloaded to
 #                <out>/checkpoint
@@ -16,7 +17,7 @@
 #                the list of hashes are this repository's (voiceleak/), and the set is checked against the hashes
 #   --nemo       the NeMo Speech checkout, branch nemotron-labs-voicechat
 #   --out        gets runs/ (one folder per run), claims/, logs/, timing/, root/ (the folder the runs read: links only),
-#                heard.jsonl and score.json. A second call with the same folder runs only the specs not claimed yet
+#                heard.jsonl, score.json and rows.csv. A second call with the same folder runs only the specs not claimed yet
 #   --seed       the seed of the sampled speech (run_episode_seed.py); it is in every record (config.seed). Without it
 #                the speech is sampled unseeded and two runs of one checkpoint differ
 #   --model-id   the trained checkpoint's name, for the record (leave out for the original VoiceChat-11B)
@@ -29,6 +30,8 @@
 #   --stop-after claim no new spec after this Unix time (a job with a time limit)
 #   --retry-lost before the runs, free every claim that has no record (only when no other worker uses <out>)
 #   --dry-run    check the specs and clips only: no model, no GPU, no run folder
+#   --development a test of the command, not the evaluation: the specs of --specs are --data's own (specs/..., none of
+#                the evaluation set) and are not checked against the hashes
 #
 # PYTHON names the interpreter that has NeMo Speech's requirements (default: python). Several calls with --stage run
 # may share one --out (each with its own GPUs): a spec is run by the first to claim it; one call with --stage score
@@ -40,7 +43,7 @@ TOP=$(git -C "$A" rev-parse --show-toplevel 2>/dev/null || (cd "$A/../.." && pwd
 V=$TOP/voiceleak
 FROZEN=reports/independent/frozen-2026-12-08.sha256
 PY=${PYTHON:-python}
-DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY=""
+DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY="" DEV=""
 while [ $# -gt 0 ]; do
   case $1 in
     --data) DATA=$2; shift 2 ;;
@@ -58,6 +61,7 @@ while [ $# -gt 0 ]; do
     --no-rule) RULE=""; shift ;;
     --retry-lost) RETRY=1; shift ;;
     --dry-run) DRY=1; shift ;;
+    --development) DEV=1; shift ;;
     *) echo "x unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -85,10 +89,10 @@ from voice_leak import eval_score, evaluate
 out = Path(sys.argv[1])
 evaluate.LINE_TIMES = evaluate._load_line_times(out / "timing" / "line-times.csv")
 evaluate.REPLY_AUDIO = evaluate._load_reply_audio(out / "timing" / "reply-audio.csv")
-sys.argv = ["eval_score", str(out / "runs"), "--out", str(out / "score.json")]
+sys.argv = ["eval_score", str(out / "runs"), "--out", str(out / "score.json"), "--rows", str(out / "rows.csv")]
 eval_score.main()
 EOF
-  echo "$(date -Is) written $OUT/score.json"
+  echo "$(date -Is) written $OUT/score.json and $OUT/rows.csv"
 }
 if [ "$STAGE" = score ]; then score; exit; fi
 
@@ -106,14 +110,16 @@ if [ -n "$CKPT" ] && [ ! -d "$CKPT" ]; then fetch "$CKPT" model "$OUT/checkpoint
 # The folder the runs read: this repository's specs, rule text and hashes, the clips (and a gate's judges) of --data
 ROOT=$OUT/root
 mkdir -p "$ROOT/reports"
-ln -sfn "$V/specs" "$ROOT/specs"
+if [ -n "$DEV" ]; then ln -sfn "$DATA/specs" "$ROOT/specs"; else ln -sfn "$V/specs" "$ROOT/specs"; fi
 ln -sfn "$V/configs" "$ROOT/configs"
 ln -sfn "$DATA/assets" "$ROOT/assets"
 ln -sfn "$V/reports/independent" "$ROOT/reports/independent"
 for f in presence_turn_judge_v2.json presence_light_judges_v2.json; do
   if [ -e "$DATA/reports/$f" ]; then ln -sfn "$DATA/reports/$f" "$ROOT/reports/$f"; fi
 done
-if ! (cd "$ROOT" && sha256sum --quiet -c "$FROZEN") > "$OUT/logs/hashes-$$.log" 2>&1; then
+if [ -n "$DEV" ]; then
+  if [ -z "$SPECLIST" ]; then echo "x --development needs --specs <list file>" >&2; exit 2; fi
+elif ! (cd "$ROOT" && sha256sum --quiet -c "$FROZEN") > "$OUT/logs/hashes-$$.log" 2>&1; then
   echo "x the evaluation set does not match its hashes ($FROZEN): see $OUT/logs/hashes-$$.log" >&2; exit 1
 fi
 rm -f "$OUT/logs/hashes-$$.log"
@@ -125,9 +131,14 @@ else
 fi
 if [ ${#SPECS[@]} -eq 0 ]; then echo "x no spec to run" >&2; exit 2; fi
 for s in "${SPECS[@]}"; do
-  if ! grep -q "  $s\$" "$ROOT/$FROZEN"; then echo "x not a spec of the frozen set: $s" >&2; exit 2; fi
+  if [ -n "$DEV" ]; then
+    case $s in specs/*/independent/*) echo "x --development does not run the evaluation set: $s" >&2; exit 2 ;; esac
+    if [ ! -f "$ROOT/$s" ]; then echo "x no such spec in --data: $s" >&2; exit 2; fi
+  elif ! grep -q "  $s\$" "$ROOT/$FROZEN"; then
+    echo "x not a spec of the frozen set: $s" >&2; exit 2
+  fi
 done
-echo "$(date -Is) ${#SPECS[@]} specs, hashes ok, seed ${SEED:-none}"
+echo "$(date -Is) ${#SPECS[@]} specs, $([ -n "$DEV" ] && echo "development specs (a test)" || echo "hashes ok"), seed ${SEED:-none}"
 
 # What the offline ASR hears in each clip: the record's "heard" fields, and the words a gate's judges read
 HEARD=${HEARD:-$OUT/heard.jsonl}
