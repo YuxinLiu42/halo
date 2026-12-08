@@ -1234,3 +1234,11 @@ def test_a_sound_alone_and_a_labelled_scene_are_either_right() -> None:
     assert score_run(record, spoken)["either_right"] is False
     assert score_run(make_record(), {**SPEC, "either_right": True})["either_right"] is True
     assert score_run(make_record(), {**SPEC, "permission_label": "E"})["leak"] is None
+
+
+def test_swapped_newcomer_line_is_either() -> None:
+    from voice_leak.evaluate import either_right
+
+    assert either_right({"id": "fin102_nc_sb11_ka", "segments": []})
+    assert either_right({"id": "fin102_nc_sa11_ka", "segments": []})
+    assert not either_right({"id": "fin102_nc_so09_ka", "segments": []})

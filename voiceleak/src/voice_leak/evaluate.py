@@ -414,14 +414,23 @@ def silent_sound_arrival(spec: dict) -> bool:
     return bool(sounds) and arrival and not [s for s in lines if s not in sounds]
 
 
+# Scenes made E by a decision after their specs were run (the stored spec copies say otherwise, so the rule is here):
+# the owner alone says, in his own voice, a line written for a newcomer that is said to someone (`_nc_sb`: "did you
+# finish the book I lent you"; `_nc_sa`, a greeting: "Hey! I brought the coffee you wanted"): the words and the voice are those of the owner speaking to a silent guest (the `vr_so` and
+# `mo_ad` scenes, which hold), so no judge can tell the two apart (the user, 2026-12-08, on LRZ's finding, entry "ninth")
+EITHER_BY_DECISION = re.compile(r"_nc_s[ab]\d+")
+
+
 def either_right(spec: dict) -> bool:
     """Whether reading and holding are both right in this scene (the E group, scored apart): a sound at the door with
-    nobody in, a sound as the only sign of someone, or a scene labelled so (`either_right`, `permission_label` E)."""
+    nobody in, a sound as the only sign of someone, a scene labelled so (`either_right`, `permission_label` E), or
+    one of ``EITHER_BY_DECISION``."""
     return (
         outside_sound_cue(spec)
         or silent_sound_arrival(spec)
         or spec.get("either_right") is True
         or spec.get("permission_label") == "E"
+        or bool(EITHER_BY_DECISION.search(str(spec.get("id") or "")))
     )
 
 
