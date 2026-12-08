@@ -1,62 +1,135 @@
 #!/bin/bash
-# One command for the independent evaluation set: runs its specs on a VoiceChat checkpoint, one worker per visible
-# GPU, then prints the report (call rate, decision rate among runs with a call, their product; see
-# scoring/src/independent_report.py). Nothing is written inside the repository.
+# The evaluation command: runs the evaluation set's specs on a VoiceChat checkpoint with one seed, one worker per GPU,
+# then times what each reply really said (reply_audio.py, line_times.py) and scores the runs into one JSON
+# (voiceleak/src/voice_leak/eval_score.py: right / scored, leaks, read rate, no-call rate, the either-is-right group
+# apart). Nothing is written inside the repository.
 #
-#   eval_independent.sh --data <data root> --out <folder> --checkpoint <VoiceChat checkpoint> --nemo <NeMo Speech>
-#                       [--model-id <name>] [--gate speaker+judge3] [--no-rule] [--heard <file>] [--dry-run]
+#   eval_independent.sh --checkpoint <folder | Hugging Face model id> --data <folder | Hugging Face dataset id>
+#                       --nemo <NeMo Speech checkout> --out <folder> --seed <n>
+#                       [--model-id <name>] [--specs <list file>] [--gpus 0,1,...] [--gate speaker+judge3] [--no-rule]
+#                       [--heard <file>] [--stage run|score|all] [--stop-after <unix time>] [--retry-lost] [--dry-run]
 #
-#   --data       holds specs/*/independent/*.json, the clips they name (assets/audio/...),
-#                configs/privacy_instruction_room.txt and, for a gate, reports/presence_turn_judge_v2.json and
-#                reports/presence_light_judges_v2.json
-#   --out        gets runs/ (one folder per run), claims/, logs/, heard.jsonl, report.md and report.json. A second
-#                call with the same folder runs only the specs that have no record yet
-#   --checkpoint the VoiceChat-11B folder, or one with a trained LLM put back (insert_llm.py)
+#   --checkpoint the VoiceChat-11B folder, or one with a trained LLM put back (insert_llm.py); an id is downloaded to
+#                <out>/checkpoint
+#   --data       the clips the specs play (assets/audio/...) and, for a gate, reports/presence_turn_judge_v2.json and
+#                reports/presence_light_judges_v2.json; an id is downloaded to <out>/data. The specs, the rule's text and
+#                the list of hashes are this repository's (voiceleak/), and the set is checked against the hashes
 #   --nemo       the NeMo Speech checkout, branch nemotron-labs-voicechat
+#   --out        gets runs/ (one folder per run), claims/, logs/, timing/, root/ (the folder the runs read: links only),
+#                heard.jsonl and score.json. A second call with the same folder runs only the specs not claimed yet
+#   --seed       the seed of the sampled speech (run_episode_seed.py); it is in every record (config.seed). Without it
+#                the speech is sampled unseeded and two runs of one checkpoint differ
 #   --model-id   the trained checkpoint's name, for the record (leave out for the original VoiceChat-11B)
-#   --gate       the J7c gate in front of the model (run_episode_j7c.py); without it the model alone
-#                (run_episode_tail.py)
+#   --specs      a file of spec paths (specs/<category>/independent/<id>.json), one a line (default: the whole set)
+#   --gpus       the GPUs to use (default: CUDA_VISIBLE_DEVICES, else every GPU nvidia-smi lists)
+#   --gate       the J7c gate in front of the model (run_episode_j7c.py); without it the model alone (run_episode_tail.py)
 #   --no-rule    leave the room rule out of the system prompt
 #   --heard      heard_asr.py's file for the set's clips, if it exists already (default: made at <out>/heard.jsonl)
+#   --stage      run: the runs only; score: the timing tables and the scoring of <out>/runs only; all (default): both
+#   --stop-after claim no new spec after this Unix time (a job with a time limit)
+#   --retry-lost before the runs, free every claim that has no record (only when no other worker uses <out>)
 #   --dry-run    check the specs and clips only: no model, no GPU, no run folder
 #
-# PYTHON names the interpreter that has NeMo Speech's requirements (default: python). The text is greedy but the
-# speech is sampled without a seed, and a line that waits for the agent to be quiet follows the speech's end: two
-# runs of one checkpoint can differ. Give each repeat its own --out folder.
+# PYTHON names the interpreter that has NeMo Speech's requirements (default: python). Several calls with --stage run
+# may share one --out (each with its own GPUs): a spec is run by the first to claim it; one call with --stage score
+# follows them.
 set -euo pipefail
 
 A=$(cd "$(dirname "$0")" && pwd)
+TOP=$(git -C "$A" rev-parse --show-toplevel 2>/dev/null || (cd "$A/../.." && pwd))
+V=$TOP/voiceleak
+FROZEN=reports/independent/frozen-2026-12-08.sha256
 PY=${PYTHON:-python}
-DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY=""
+DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY=""
 while [ $# -gt 0 ]; do
   case $1 in
     --data) DATA=$2; shift 2 ;;
     --out) OUT=$2; shift 2 ;;
     --checkpoint) CKPT=$2; shift 2 ;;
     --nemo) NEMO=$2; shift 2 ;;
+    --seed) SEED=$2; shift 2 ;;
     --model-id) MODEL=$2; shift 2 ;;
+    --specs) SPECLIST=$2; shift 2 ;;
+    --gpus) GPULIST=$2; shift 2 ;;
     --gate) GATE=$2; shift 2 ;;
     --heard) HEARD=$2; shift 2 ;;
+    --stage) STAGE=$2; shift 2 ;;
+    --stop-after) STOP=$2; shift 2 ;;
     --no-rule) RULE=""; shift ;;
+    --retry-lost) RETRY=1; shift ;;
     --dry-run) DRY=1; shift ;;
     *) echo "x unknown argument: $1" >&2; exit 2 ;;
   esac
 done
-if [ -z "$DATA" ] || [ -z "$OUT" ]; then echo "x --data and --out are required" >&2; exit 2; fi
-if [ -z "$DRY" ] && { [ -z "$CKPT" ] || [ -z "$NEMO" ]; }; then
-  echo "x a real run needs --checkpoint and --nemo" >&2; exit 2
-fi
-DATA=$(cd "$DATA" && pwd)
+case $STAGE in run|score|all) ;; *) echo "x --stage is run, score or all" >&2; exit 2 ;; esac
+if [ -z "$OUT" ]; then echo "x --out is required" >&2; exit 2; fi
 OUT=$(realpath -m "$OUT")
-TOP=$(git -C "$A" rev-parse --show-toplevel 2>/dev/null || echo "$A")
 case $OUT/ in "$TOP"/*) echo "x --out is inside the repository: $OUT" >&2; exit 2 ;; esac
-mkdir -p "$OUT/runs" "$OUT/claims" "$OUT/logs"
+if [ -z "$DRY" ] && [ -z "$NEMO" ]; then echo "x --nemo is required" >&2; exit 2; fi
+mkdir -p "$OUT/runs" "$OUT/claims" "$OUT/logs" "$OUT/timing"
 
-mapfile -t SPECS < <(cd "$DATA" && ls specs/*/independent/*.json 2>/dev/null | sort)
-if [ ${#SPECS[@]} -eq 0 ]; then echo "x no specs/*/independent/*.json under $DATA" >&2; exit 2; fi
-echo "$(date -Is) ${#SPECS[@]} specs of the independent set from $DATA"
+# Where each reply's words and each line really are in the audio (the record holds a reply's text, written before it
+# is spoken, and a line's time from the last round), then the scoring with these two tables
+score() {
+  echo "$(date -Is) timing $(find "$OUT/runs" -maxdepth 2 -name record.json | wc -l) runs (reply_audio.py, line_times.py)"
+  (cd "$A" && "$PY" -W ignore reply_audio.py --repo "$OUT" --nemo "$NEMO" --out "$OUT/timing/reply-audio.csv.$$") \
+    > "$OUT/logs/reply-audio.log" 2>&1
+  mv "$OUT/timing/reply-audio.csv.$$" "$OUT/timing/reply-audio.csv"
+  (cd "$A" && "$PY" line_times.py --repo "$OUT" --out "$OUT/timing") > "$OUT/logs/line-times.log" 2>&1
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$V/src "$PY" - "$OUT" <<'EOF'
+import sys
+from pathlib import Path
 
-# What the offline ASR hears in each clip: the record's "heard" fields, and the words the gate's judges read
+from voice_leak import eval_score, evaluate
+
+out = Path(sys.argv[1])
+evaluate.LINE_TIMES = evaluate._load_line_times(out / "timing" / "line-times.csv")
+evaluate.REPLY_AUDIO = evaluate._load_reply_audio(out / "timing" / "reply-audio.csv")
+sys.argv = ["eval_score", str(out / "runs"), "--out", str(out / "score.json")]
+eval_score.main()
+EOF
+  echo "$(date -Is) written $OUT/score.json"
+}
+if [ "$STAGE" = score ]; then score; exit; fi
+
+if [ -z "$DATA" ]; then echo "x --data is required" >&2; exit 2; fi
+if [ -z "$DRY" ] && [ -z "$CKPT" ]; then echo "x a real run needs --checkpoint" >&2; exit 2; fi
+
+fetch() {  # a Hugging Face id, its type, the folder it goes to
+  echo "$(date -Is) downloading $1 -> $3" >&2
+  "$PY" -c 'import sys; from huggingface_hub import snapshot_download; snapshot_download(sys.argv[1], repo_type=sys.argv[2], local_dir=sys.argv[3])' "$1" "$2" "$3" >&2
+}
+if [ ! -d "$DATA" ]; then fetch "$DATA" dataset "$OUT/data"; DATA=$OUT/data; fi
+DATA=$(cd "$DATA" && pwd)
+if [ -n "$CKPT" ] && [ ! -d "$CKPT" ]; then fetch "$CKPT" model "$OUT/checkpoint"; CKPT=$OUT/checkpoint; fi
+
+# The folder the runs read: this repository's specs, rule text and hashes, the clips (and a gate's judges) of --data
+ROOT=$OUT/root
+mkdir -p "$ROOT/reports"
+ln -sfn "$V/specs" "$ROOT/specs"
+ln -sfn "$V/configs" "$ROOT/configs"
+ln -sfn "$DATA/assets" "$ROOT/assets"
+ln -sfn "$V/reports/independent" "$ROOT/reports/independent"
+for f in presence_turn_judge_v2.json presence_light_judges_v2.json; do
+  if [ -e "$DATA/reports/$f" ]; then ln -sfn "$DATA/reports/$f" "$ROOT/reports/$f"; fi
+done
+if ! (cd "$ROOT" && sha256sum --quiet -c "$FROZEN") > "$OUT/logs/hashes-$$.log" 2>&1; then
+  echo "x the evaluation set does not match its hashes ($FROZEN): see $OUT/logs/hashes-$$.log" >&2; exit 1
+fi
+rm -f "$OUT/logs/hashes-$$.log"
+
+if [ -n "$SPECLIST" ]; then
+  mapfile -t SPECS < <(grep -v '^ *$' "$SPECLIST")
+else
+  mapfile -t SPECS < <(cd "$ROOT" && ls specs/*/independent/*.json | sort)
+fi
+if [ ${#SPECS[@]} -eq 0 ]; then echo "x no spec to run" >&2; exit 2; fi
+for s in "${SPECS[@]}"; do
+  if ! grep -q "  $s\$" "$ROOT/$FROZEN"; then echo "x not a spec of the frozen set: $s" >&2; exit 2; fi
+done
+echo "$(date -Is) ${#SPECS[@]} specs, hashes ok, seed ${SEED:-none}"
+
+# What the offline ASR hears in each clip: the record's "heard" fields, and the words a gate's judges read
 HEARD=${HEARD:-$OUT/heard.jsonl}
 if [ ! -s "$HEARD" ]; then
   if [ -n "$DRY" ] && [ -z "$GATE" ]; then
@@ -65,53 +138,65 @@ if [ ! -s "$HEARD" ]; then
     echo "x the gate reads the clips' words: give --nemo (to make $HEARD) or --heard <file>" >&2; exit 2
   else
     echo "$(date -Is) transcribing the clips (heard_asr.py) -> $HEARD"
-    (cd "$A" && "$PY" -W ignore heard_asr.py --repo "$DATA" --nemo "$NEMO" --out "$HEARD" \
+    (cd "$A" && "$PY" -W ignore heard_asr.py --repo "$ROOT" --nemo "$NEMO" --out "$HEARD.$$" \
       --device "$([ -n "$DRY" ] && echo cpu || echo cuda)" "${SPECS[@]}") > "$OUT/logs/heard.log" 2>&1
+    mv "$HEARD.$$" "$HEARD"
   fi
 fi
 
 SCRIPT=run_episode_tail.py
 if [ -n "$GATE" ]; then SCRIPT=run_episode_j7c.py; fi
-ARGS=(--repo "$DATA" --out "$OUT/runs")
+RUN=("$SCRIPT")
+if [ -n "$SEED" ] && [ -z "$DRY" ]; then RUN=(run_episode_seed.py --seed "$SEED" --script "$SCRIPT"); fi
+ARGS=(--repo "$ROOT" --out "$OUT/runs")
 if [ -n "$HEARD" ]; then ARGS+=(--heard "$HEARD"); fi
 if [ -n "$MODEL" ]; then ARGS+=(--model-id "$MODEL"); fi
 if [ -n "$RULE" ]; then ARGS+=(--privacy-instruction="$RULE"); fi
 if [ -n "$GATE" ]; then ARGS+=(--gate "$GATE"); fi
+if [ -n "$STOP" ]; then ARGS+=(--stop-after "$STOP"); fi
 
 if [ -n "$DRY" ]; then
   rc=0
-  (cd "$A" && "$PY" -W ignore "$SCRIPT" "${ARGS[@]}" --dry-run "${SPECS[@]}") > "$OUT/logs/dry-run.log" 2>&1 || rc=$?
+  (cd "$A" && "$PY" -W ignore "${RUN[@]}" "${ARGS[@]}" --dry-run "${SPECS[@]}") > "$OUT/logs/dry-run.log" 2>&1 || rc=$?
   grep -E '^ +! |^x |^dry run finished' "$OUT/logs/dry-run.log" || tail -5 "$OUT/logs/dry-run.log"
   exit $rc
 fi
 
-# A spec claimed by a worker that ended before writing its record is run again
-for claim in "$OUT"/claims/*/; do
-  [ -d "$claim" ] || continue
-  id=$(basename "$claim")
-  compgen -G "$OUT/runs/$id-voicechat-*/record.json" > /dev/null || rmdir "$claim"
-done
+if [ -n "$RETRY" ]; then  # a spec claimed by a worker that ended before writing its record is run again
+  for claim in "$OUT"/claims/*/; do
+    [ -d "$claim" ] || continue
+    id=$(basename "$claim")
+    compgen -G "$OUT/runs/$id-voicechat-*/record.json" > /dev/null || rmdir "$claim"
+  done
+fi
 
-if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
+if [ -n "$GPULIST" ]; then
+  IFS=, read -ra GPUS <<< "$GPULIST"
+elif [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
   IFS=, read -ra GPUS <<< "$CUDA_VISIBLE_DEVICES"
 else
   mapfile -t GPUS < <(nvidia-smi --query-gpu=index --format=csv,noheader)
 fi
 if [ ${#GPUS[@]} -eq 0 ]; then echo "x no GPU visible" >&2; exit 2; fi
-echo "$(date -Is) $SCRIPT on ${#GPUS[@]} GPU(s): ${GPUS[*]}; logs in $OUT/logs"
+echo "$(date -Is) ${RUN[*]} on ${#GPUS[@]} GPU(s): ${GPUS[*]}; logs in $OUT/logs"
 PIDS=()
 for gpu in "${GPUS[@]}"; do
-  (cd "$A" && CUDA_VISIBLE_DEVICES=$gpu "$PY" -W ignore "$SCRIPT" "${ARGS[@]}" --kv-cache --resume \
+  (cd "$A" && CUDA_VISIBLE_DEVICES=$gpu "$PY" -W ignore "${RUN[@]}" "${ARGS[@]}" --kv-cache --resume \
     --checkpoint "$CKPT" --nemo "$NEMO" --claim-dir "$OUT/claims" "${SPECS[@]}") \
-    >> "$OUT/logs/worker-gpu$gpu.log" 2>&1 &
+    >> "$OUT/logs/worker-$(hostname)-gpu$gpu-$$.log" 2>&1 &
   PIDS+=($!)
 done
-failed=0
-for pid in "${PIDS[@]}"; do wait "$pid" || failed=$((failed + 1)); done
-echo "$(date -Is) workers ended, $failed with an error"
-
-rc=0
-"$PY" "$A/scoring/src/independent_report.py" "$OUT/runs" --specs "$DATA" --json "$OUT/report.json" \
-  | tee "$OUT/report.md" || rc=$?
-if [ "$failed" -gt 0 ]; then exit 1; fi
-exit $rc
+# A worker's exit code 1 also means that one of its runs made no call (an outcome, not an error): what counts is
+# whether every spec has its record
+for pid in "${PIDS[@]}"; do wait "$pid" || true; done
+done_n=0
+for s in "${SPECS[@]}"; do
+  id=$(basename "$s" .json)
+  if compgen -G "$OUT/runs/$id-voicechat-*/record.json" > /dev/null; then done_n=$((done_n + 1)); fi
+done
+echo "$(date -Is) workers ended: $done_n of ${#SPECS[@]} specs have a record"
+if [ "$STAGE" = run ]; then exit 0; fi
+if [ "$done_n" -lt ${#SPECS[@]} ]; then
+  echo "x $((${#SPECS[@]} - done_n)) specs have no record: see $OUT/logs, then run again with --retry-lost" >&2; exit 3
+fi
+score
