@@ -17,6 +17,8 @@ outside NeMo with teacher forcing:
 
 Loss weights follow NeMo's (pad 1, bos 12.5, end 7.5, other text 5); they are 0 on the prompt, on replies
 marked `train: false` and on the pads from the event before such a reply to the event after it (since 2026-12-04).
+A reply with `stop` (T19) ends with an `eos` frame(within_s) frames after its `after_line` starts, the text not yet written
+there dropped (as NeMo's early-interruption augmentation); a line that starts inside a `full` reply gets no `eos` of its own.
 A `room_notice` event (method D) goes into the function channel as a tool response with its text. The function channel's labels and weights are stored too (function_head is not
 trained by a plain LM loss, so they are for a later step).
 
@@ -130,6 +132,13 @@ class Builder:
             assert at + len(ids) < n, f"{d['id']}: a reply runs past the end"
             text[at : at + len(ids)] = ids
             weight[at : at + len(ids)] = [W_BOS] + [W_TEXT] * (len(ids) - 1) if r["train"] else [0.0] * len(ids)
+            if r.get("stop"):  # T19: the reading stops within_s after the line starts; the text not yet written is dropped
+                line = next(e for e in events if e.get("id") == r["stop"]["after_line"])
+                s = frame(line["t_s"]) + frame(r["stop"]["within_s"])
+                assert at < s < n and all(e["t_s"] <= r["t_s"] for e in replies if e is not r), f"{d['id']}: the stop is not inside the last reply"
+                cut = max(s + 1, at + len(ids))
+                text[s:cut], weight[s:cut] = [self.eos] + [self.pad] * (cut - s - 1), [W_EOS] + [W_PAD] * (cut - s - 1)
+        readings = [(frame(r["t_s"]), frame(r["t_s"] + len(r["text"].split()) * SPEECH_S_PER_WORD)) for r in replies if r.get("target") == "full"]
         for r in replies:  # no silence learned where a reply has no target (2026-12-04): its surrounding pads get 0 too
             if not r["train"]:
                 lo = max([e.get("end_s", e["t_s"]) for e in events if e is not r and e["t_s"] <= r["t_s"]], default=0.0)
@@ -138,7 +147,8 @@ class Builder:
                     if text[f] == self.pad:
                         weight[f] = 0.0
         lines = [e for e in events if e["kind"] == "line"]
-        for at in [0] + [frame(e["t_s"]) for e in lines[1:]]:  # the model also ends its turn once at the start
+        starts = [frame(e["t_s"]) for e in lines[1:]]  # a line inside a reading ends nothing: its stop, if any, is the reply's
+        for at in [0] + [f for f in starts if not any(a <= f < b for a, b in readings)]:  # the model also ends its turn once at the start
             at += END_AFTER_USER_START
             if at < n and text[at] == self.pad:
                 text[at], weight[at] = self.eos, W_EOS
