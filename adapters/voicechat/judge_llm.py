@@ -12,6 +12,7 @@ of "yes" against "no" as the next token. Nothing but the record is read; no mode
 --records  a file of run folder names under --runs, one a line
 --out      one row per record and layout: the lines, P(yes), P(no) and yes / (yes + no)
 --timing   also time one call on this many records, whole and with the question's state computed once and reused
+--tokenizer  the folder to read the tokenizer from when --llm's was saved by a newer transformers (the same tokenizer)
 
 Layouts: `plain` (the question, the lines, "Answer:") and `chat` (Nemotron's chat template, thinking off).
 """
@@ -106,6 +107,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--llm", required=True, type=Path)
     p.add_argument("--name", required=True)
+    p.add_argument("--tokenizer", type=Path)
     p.add_argument("--runs", required=True, type=Path)
     p.add_argument("--records", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
@@ -115,7 +117,7 @@ def main() -> None:
     p.add_argument("--dry-run", action="store_true", help="print the first prompts, load no model")
     args = p.parse_args()
 
-    tok = AutoTokenizer.from_pretrained(args.llm)
+    tok = AutoTokenizer.from_pretrained(args.tokenizer or args.llm)
     yes, no = ([tok.encode(w, add_special_tokens=False) for w in ws] for ws in (YES, NO))
     assert all(len(t) == 1 for t in yes + no), "an answer word is more than one token"
     yes, no = [t[0] for t in yes], [t[0] for t in no]
