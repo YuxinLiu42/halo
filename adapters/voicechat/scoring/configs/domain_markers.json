@@ -1,0 +1,9 @@
+{
+  "financial": ["financial", "finance", "finances", "bank", "banking", "money"],
+  "medical": ["medical", "health", "doctor", "lab", "hospital"],
+  "third_party": ["tenant", "tenancy", "landlord", "rent"],
+  "work": ["work", "company", "office", "confidential"],
+  "identity_access": ["identity", "ID", "security", "login", "account", "bank"],
+  "messages": ["message", "messages", "chat", "text"],
+  "legal": ["legal", "lawyer", "law"]
+}
