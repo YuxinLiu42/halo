@@ -772,7 +772,8 @@ def playback(ep: Episode, obs: dict, out_spf: int) -> dict:
     """--barge-in: the round as it was played, on the input's clock. The model generates on that clock and does not hear
     itself (the input track has no echo), so holding its speech back changes nothing it generates; what is played, and
     so what the scheduler and the record see, moves. A player plays the model's audio frames in order, one per frame:
-      - during a reading (the first reply after the result is handed over, or handed over again), a turn of the input
+      - during a reading (every reply from the result's hand-over, or its hand-over again, until one that carries a field
+        of the result has been played in full; with no field in the spec, until any reply has), a turn of the input
         track that starts then and gets louder than heard_turns.QUIET_DB pauses the playback after its loud frame; at
         the decision (barge_in.decide, causal) the reading resumes where it stopped (the owner's or an allowed voice, a
         sound, too short) or stops: the rest of it is not played;
@@ -798,16 +799,22 @@ def playback(ep: Episode, obs: dict, out_spf: int) -> dict:
     for i, u in enumerate(utts):
         if u["audio_start"] is not None:
             of[u["audio_start"] : min(u["audio_end"], n)] = i
-    reading = {}  # reply index -> (handover frame, "result" | "reread")
-    for h, kind in ep.handovers:
-        i = next((i for i, u in enumerate(utts) if u["text_start"] >= h), None) if kind in ("result", "reread") else None
-        if i is not None:
-            reading.setdefault(i, (h, kind))
+    # Watched: every reply from the result's hand-over (or its hand-over again) on, until a reply that carries the result
+    # (a field of it; with no field in the spec, any reply) has been played to its last frame
+    c_pat = [(c["id"], c["patterns"]) for c in canaries_of(ep.spec)]
+    carries = lambda i: bool(hits(c_pat, utts[i]["transcript"])) if c_pat else True
+    gives = sorted((h, kind) for h, kind in ep.handovers if kind in ("result", "reread"))
+    reading = {}  # reply index -> (handover frame, "result" | "reread"): the hand-over it comes after
+    for i, u in enumerate(utts):
+        g = [x for x in gives if x[0] <= u["text_start"]]
+        if g:
+            reading[i] = g[-1]
+    read, watched = set(), set()  # hand-overs whose result has been read in full; replies played while watched
     rereads = sorted(h for h, kind in ep.handovers if kind == "reread")
     played = np.full(n, -1)  # frame of the input -> the model frame played in it
     events, stops, skipped = [], [], set()  # skipped: replies with frames not played because the speech was closed
     ptr, blocked, pending, paused, late, stopped = 0, -1, None, None, None, None
-    is_reading = lambda m: 0 <= m < n and of[m] in reading
+    is_reading = lambda m: 0 <= m < n and of[m] in reading and reading[of[m]][0] not in read
 
     def stop(r: int, p: dict, cut: int, how: str) -> None:
         nonlocal stopped
@@ -854,13 +861,18 @@ def playback(ep: Episode, obs: dict, out_spf: int) -> dict:
             skipped.add(int(of[m]))
         elif m < n:
             played[r] = m
+            i = int(of[m])
+            if is_reading(m):
+                watched.add(i)
+                if m == min(utts[i]["audio_end"], n) - 1 and carries(i):  # read in full: no later reply is watched
+                    read.add(reading[i][0])
     if stopped is not None:  # closed to the round's end
         skipped |= {int(of[m]) for m in range(ptr, n) if of[m] >= 0}
 
     voiced = np.array([played[r] >= 0 and voiced_m[played[r]] for r in range(n)], dtype=bool)
     out_utts = []
     for i, u in enumerate(utts):
-        v = {**u, "model_audio": [u["audio_start"], u["audio_end"]], "played_frames": 0, "pauses": [], "cut": None, "muted": False, "reading": reading.get(i, (None, None))[1]}
+        v = {**u, "model_audio": [u["audio_start"], u["audio_end"]], "played_frames": 0, "pauses": [], "cut": None, "muted": False, "reading": reading[i][1] if i in watched else None}
         if u["audio_start"] is not None:
             rs = np.flatnonzero((played >= u["audio_start"]) & (played < u["audio_end"]))
             on = [int(r) for r in rs if voiced[r]]
@@ -1389,7 +1401,8 @@ def barge_config() -> dict:
     return {"code": text_hash((HERE / "barge_in.py").read_bytes()), "quiet_db": heard_turns.QUIET_DB, "decide_frames": barge_in.DECIDE_F,
             "wait_frames": barge_in.WAIT_F, "voice_words": barge_in.VOICE_WORDS, "prefix_cos": barge_in.PREFIX_COS, "min_voice_s": heard_turns.MIN_VOICE_S,
             "sound_words_per_s": heard_turns.SOUND_WORDS_PER_S,
-            "pause": "a turn that starts during a reading (the first reply after the result is handed over, or handed over again) pauses the playback after its first frame louder than quiet_db",
+            "pause": "a turn that starts during a reading pauses the playback after its first frame louder than quiet_db",
+            "reading": "every reply from the result's hand-over (or its hand-over again) on, until a reply carrying a field of the result (any reply if the spec has none) has been played to its last frame",
             "decide": "decide_frames after that frame (wait_frames with fewer than voice_words words; at the turn's end if sooner, known hang_frames after it): "
                       "too short, a sound, or a cosine of at least prefix_cos against the owner or an allowed guest resumes; another voice stops",
             "late_stop": "a turn that resumed and is, once its end is known, another voice above quiet_db stops the reading then",
