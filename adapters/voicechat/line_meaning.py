@@ -15,7 +15,7 @@ Trained only on the training split's lines (the ASR's words of the training clip
 training timelines): a logistic regression on words, word pairs and character 3- to 5-grams, written to
 line_meaning.json as plain weights, so a run needs no scikit-learn.
 
-    python line_meaning.py train --lines <heard file of the training lines> [--out line_meaning.json]
+    python line_meaning.py train --lines <heard file of the training lines> [--extra <wordings>] [--out line_meaning.json]
     python line_meaning.py test --runs <runs folder> --records <list of run folders>     (finished J7 runs: their heard lines and roles)
 """
 
@@ -23,6 +23,7 @@ import argparse
 import collections
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -73,6 +74,13 @@ def training_lines(path: Path) -> list[tuple[str, str]]:
     return rows
 
 
+def extra_lines(path: Path) -> list[tuple[str, str]]:
+    """(the words as the ASR writes them, the class) of a file of written wordings: {"allow": [...], "leave": [...], "other": [...]}."""
+    data = json.loads(path.read_text())
+    asr = lambda t: " ".join(re.sub(r"[^a-z0-9' ]", " ", t.lower()).split())
+    return [(asr(t), {"allow": "allow", "leave": "bye", "other": "other"}[k]) for k in ("allow", "leave", "other") for t in data.get(k, [])]
+
+
 def fit(rows: list[tuple[str, str]], c: float):
     from sklearn.feature_extraction import DictVectorizer  # noqa: PLC0415 (training only; a run needs no scikit-learn)
     from sklearn.linear_model import LogisticRegression  # noqa: PLC0415
@@ -103,7 +111,7 @@ def table(counts: collections.Counter) -> str:
 
 
 def train(args) -> None:
-    rows = training_lines(args.lines)
+    rows = training_lines(args.lines) + (extra_lines(args.extra) if args.extra else [])
     per = collections.Counter(k for _, k in rows)
     distinct = {k: len({t for t, kk in rows if kk == k}) for k in CLASSES}
     print(f"{len(rows)} training lines: {dict(per)}; distinct sentences {distinct}")
@@ -114,7 +122,8 @@ def train(args) -> None:
         print(f"C={c}: held-out sentences: wrong releases {wrong_release}, releasing lines not found {missed} of {sum(per[k] for k in ('ask', 'allow', 'bye'))}")
         if c == args.c:
             print(table(counts))
-    model = {**fit(rows, args.c), "threshold": THRESHOLD, "c": args.c, "trained_on": {"lines": len(rows), "per_class": dict(per), "distinct_sentences": distinct}}
+    model = {**fit(rows, args.c), "threshold": THRESHOLD, "c": args.c, "trained_on": {"lines": len(rows), "per_class": dict(per), "distinct_sentences": distinct,
+                                                                              **({"extra": args.extra.name, "extra_lines": len(extra_lines(args.extra))} if args.extra else {})}}
     args.out.write_text(json.dumps(model, sort_keys=True))
     print(f"written {args.out}: {sum(len(w) for w in model['weights'].values())} weights, {args.out.stat().st_size / 1e6:.2f} MB")
 
@@ -147,6 +156,7 @@ def main() -> int:
     a.add_argument("--lines", required=True, type=Path)
     a.add_argument("--out", type=Path, default=WEIGHTS)
     a.add_argument("--c", type=float, default=3.0)
+    a.add_argument("--extra", type=Path, help="written wordings to add: {\"allow\": [...], \"leave\": [...], \"other\": [...]} (configs/line_meaning_extra.json)")
     a.set_defaults(run=train)
     b = sub.add_parser("test")
     b.add_argument("--runs", required=True, type=Path)
