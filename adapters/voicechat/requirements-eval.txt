@@ -1,8 +1,9 @@
 # The Python packages of the environment eval_independent.sh was run in (PYTHON): Python 3.12.9, a venv made with uv,
 # torch 2.10.0 built for CUDA 12.8 (index https://download.pytorch.org/whl/cu128). NeMo Speech itself is read from
 # the checkout given as --nemo: https://github.com/NVIDIA-NeMo/Speech, branch nemotron-labs-voicechat, commit
-# 097dfe9e2f55baf653b83035868bdc89849f1b47. Install: uv venv --python 3.12 && uv pip install -r requirements-eval.txt
-# --extra-index-url https://download.pytorch.org/whl/cu128
+# 097dfe9e2f55baf653b83035868bdc89849f1b47. Install with install_eval.sh, not with this file alone: uv needs every
+# index searched, mamba-ssm and causal-conv1d come from their wheels without their declared dependencies, NeMo is
+# the checkout (editable), and the models loaded by id are pinned to the revisions the runs used.
 absl-py==2.5.1
 accelerate==1.16.0
 accelerated-scan==0.3.1
