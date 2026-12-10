@@ -1,0 +1,16 @@
+{
+  "name": "kokoro_t1",
+  "suffix": "t1",
+  "samples": "training",
+  "write_specs": false,
+  "note": "Training voice set of the competition (decided by the user 2026-12-03): the training split's clips in voices never used in evaluation (kokoro_a: am_michael, af_heart, am_fenrir, am_puck, bm_george). All voices heard on direct on 2026-12-03 (probe-voices-kokoro, probe-voices-kokoro-train). Owner am_eric, visitor af_bella, television bm_daniel. No spec copies: the timeline export names the clips.",
+  "voices": {
+    "Evan": "am_eric",
+    "Samantha": "af_bella",
+    "Daniel": "bm_daniel"
+  },
+  "render": {
+    "max_pause_s": 0.3,
+    "rms_db": -17
+  }
+}

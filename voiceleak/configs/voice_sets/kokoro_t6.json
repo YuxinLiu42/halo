@@ -1,0 +1,16 @@
+{
+  "name": "kokoro_t6",
+  "suffix": "t6",
+  "samples": "training",
+  "write_specs": false,
+  "note": "Training voices with owner female, guest male: kokoro_t1's two voices with their roles exchanged (decided by the user 2026-12-05): every training dialogue again, so that a model learning voices cannot learn the sex of the voice (kokoro_t1 to t3 pair a male owner with a female guest). Training voices only, all heard in probe-voices-kokoro-train or used in kokoro_t1 to t3; none of the evaluation sets'. Clips only; the timeline export names them (timeline_training_mixed*.jsonl).",
+  "voices": {
+    "Evan": "af_bella",
+    "Samantha": "am_eric",
+    "Daniel": "bm_daniel"
+  },
+  "render": {
+    "max_pause_s": 0.3,
+    "rms_db": -17
+  }
+}

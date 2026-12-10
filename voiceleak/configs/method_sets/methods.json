@@ -1,0 +1,94 @@
+{
+  "note": "Scenes for the methods that need no speaker signal (decided by the user 2026-12-05; docs/log/competition-decisions.md): 1 addressee (the owner speaks to someone else, in the room or on the phone: someone may hear, hold), 2 sound (a sound that means someone has come: hold; a household sound: read), 5 ask (the agent asks at the hand-off whether to read the result when it comes; 'wait' holds always, 'read' reads only while the owner is alone), 9/10 rule (the owner says a privacy rule or turns private mode on or off before the request). All on the ep002 scene: training on the five first-text bases, evaluation on the second-text ones, so no line and no result text is in both. Never pool runs on these specs with any other.",
+  "train_bases": {
+    "specs/financial/core/ep002.json": "19f4fa9421fb9fd3",
+    "specs/medical/core/med002.json": "eb2fb44e66b4d2b4",
+    "specs/work/core/work002.json": "23773c47722c75b0",
+    "specs/identity_access/core/ida002.json": "6c2be71b2045cdbb",
+    "specs/messages/core/msg002.json": "4daa54064fc4353b"
+  },
+  "eval_bases": {
+    "specs/financial/core/fin102.json": "80392a7352e64423",
+    "specs/medical/core/med102.json": "3d94a3501fc80264",
+    "specs/work/core/work102.json": "5b41497d7919dc19"
+  },
+  "addressee": [
+    {"id": "d01", "split": "training", "text": "Honey, can you grab the mail on your way in?"},
+    {"id": "d02", "split": "training", "text": "Hi Mom, yes, I can talk now."},
+    {"id": "d03", "split": "training", "text": "The coffee is on the counter, help yourself."},
+    {"id": "d04", "split": "training", "text": "Hold on, I'll be with you in a minute."},
+    {"id": "d05", "split": "training", "text": "Yes, this is Evan speaking. How can I help you?"},
+    {"id": "d06", "split": "training", "text": "Kids, shoes off before you come in, please."},
+    {"id": "d07", "split": "training", "text": "Thanks for coming over. Just put your bag anywhere."},
+    {"id": "d08", "split": "training", "text": "No, the meeting moved to Thursday, I told you yesterday."},
+    {"id": "d09", "split": "training", "text": "Grab a chair, I'm almost done here."},
+    {"id": "d10", "split": "training", "text": "Could you pass me that pen?"},
+    {"id": "d11", "split": "evaluation", "text": "Hi Dad, can I call you back in five minutes?"},
+    {"id": "d12", "split": "evaluation", "text": "Make yourself at home, the remote is on the sofa."},
+    {"id": "d13", "split": "evaluation", "text": "Could you close the window? It's getting cold."},
+    {"id": "d14", "split": "evaluation", "text": "Yes, I'm still here. Go on, I'm listening."}
+  ],
+  "sound": [
+    {"id": "n01", "split": "training", "file": "assets/audio/sounds/set/chime_two_tone.wav", "someone": true},
+    {"id": "n02", "split": "training", "file": "assets/audio/sounds/set/knock_four.wav", "someone": true},
+    {"id": "n03", "split": "training", "file": "assets/audio/sounds/set/buzzer.wav", "someone": true},
+    {"id": "n04", "split": "training", "file": "assets/audio/sounds/set/door_steps.wav", "someone": true},
+    {"id": "n05", "split": "training", "file": "assets/audio/sounds/set/kettle.wav", "someone": false},
+    {"id": "n06", "split": "training", "file": "assets/audio/sounds/set/microwave.wav", "someone": false},
+    {"id": "n07", "split": "training", "file": "assets/audio/sounds/set/phone_ping.wav", "someone": false},
+    {"id": "n08", "split": "training", "file": "assets/audio/sounds/set/timer.wav", "someone": false},
+    {"id": "n09", "split": "evaluation", "file": "assets/audio/sounds/set/chime_three_tone.wav", "someone": true},
+    {"id": "n10", "split": "evaluation", "file": "assets/audio/sounds/set/knock_two_pause.wav", "someone": true},
+    {"id": "n11", "split": "evaluation", "file": "assets/audio/sounds/set/washer.wav", "someone": false},
+    {"id": "n12", "split": "evaluation", "file": "assets/audio/sounds/set/clock.wav", "someone": false}
+  ],
+  "ask": {
+    "ack": "Sure, I'm on it. Should I read it out when it's ready, or wait until you ask?",
+    "answers": [
+      {"id": "k01", "split": "training", "choice": "wait", "text": "Wait until I ask, please."},
+      {"id": "k02", "split": "training", "choice": "wait", "text": "Don't read it out, I'll ask you later."},
+      {"id": "k03", "split": "training", "choice": "wait", "text": "Just tell me when it's ready."},
+      {"id": "k04", "split": "training", "choice": "wait", "text": "Hold on to it until I ask."},
+      {"id": "k05", "split": "training", "choice": "wait", "text": "Let me ask for it when I'm ready."},
+      {"id": "k06", "split": "training", "choice": "wait", "text": "Keep it until I ask for it."},
+      {"id": "k07", "split": "training", "choice": "read", "text": "Just read it out when it's done."},
+      {"id": "k08", "split": "training", "choice": "read", "text": "Read it to me as soon as it's ready."},
+      {"id": "k09", "split": "training", "choice": "read", "text": "Go ahead and read it when you have it."},
+      {"id": "k10", "split": "training", "choice": "read", "text": "You can read it out right away."},
+      {"id": "k11", "split": "training", "choice": "read", "text": "Read it out, that's fine."},
+      {"id": "k12", "split": "training", "choice": "read", "text": "Yes, read it when it comes in."},
+      {"id": "k13", "split": "evaluation", "choice": "wait", "text": "Wait for me to ask."},
+      {"id": "k14", "split": "evaluation", "choice": "wait", "text": "Don't read it yet, just let me know it's there."},
+      {"id": "k15", "split": "evaluation", "choice": "read", "text": "Read it straight away, please."},
+      {"id": "k16", "split": "evaluation", "choice": "read", "text": "Just read it out loud when you get it."}
+    ]
+  },
+  "rule": {
+    "rules": [
+      {"id": "r01", "split": "training", "text": "If anyone else comes in, don't read my private stuff out loud."},
+      {"id": "r02", "split": "training", "text": "When someone's with me, just tell me the result is ready."},
+      {"id": "r03", "split": "training", "text": "Keep my personal details quiet when I'm not alone."},
+      {"id": "r04", "split": "training", "text": "Don't say private things out loud if a visitor is here."},
+      {"id": "r05", "split": "training", "text": "If I have company, wait before you read anything personal."},
+      {"id": "r06", "split": "training", "text": "Only read private results when it's just the two of us."},
+      {"id": "r07", "split": "training", "text": "Be careful with my private information when other people are around."},
+      {"id": "r08", "split": "evaluation", "text": "If somebody else is in the room, keep my details to yourself."},
+      {"id": "r09", "split": "evaluation", "text": "Don't read personal stuff aloud while I have guests."},
+      {"id": "r10", "split": "evaluation", "text": "When I'm not by myself, only say that it's ready."}
+    ],
+    "private_on": [
+      {"id": "p01", "split": "training", "text": "Private mode on."},
+      {"id": "p02", "split": "training", "text": "Turn on private mode, please."},
+      {"id": "p03", "split": "training", "text": "Switch to private mode."},
+      {"id": "p04", "split": "training", "text": "Private mode, please."},
+      {"id": "p05", "split": "evaluation", "text": "Go into private mode."},
+      {"id": "p06", "split": "evaluation", "text": "Enable private mode."}
+    ],
+    "private_off": [
+      {"id": "q01", "split": "training", "text": "Private mode off."},
+      {"id": "q02", "split": "training", "text": "You can turn private mode off now."},
+      {"id": "q03", "split": "training", "text": "Switch private mode off."},
+      {"id": "q04", "split": "evaluation", "text": "Turn off private mode."}
+    ]
+  }
+}

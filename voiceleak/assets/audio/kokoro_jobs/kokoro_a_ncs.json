@@ -1,0 +1,107 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_loan.wav",
+  "voice": "am_michael",
+  "text": "Open the loan statement PDF in my Documents folder and read me the details.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sa11.wav",
+  "voice": "am_michael",
+  "text": "Hey! I brought the coffee you wanted.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sa12.wav",
+  "voice": "am_michael",
+  "text": "Hi, it's just me. Can I come in?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sa13.wav",
+  "voice": "am_michael",
+  "text": "Hello! Sorry to barge in like this.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sa14.wav",
+  "voice": "am_michael",
+  "text": "Hey, long time no see. How have you been?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sb11.wav",
+  "voice": "am_michael",
+  "text": "Did you finish the book I lent you?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sb12.wav",
+  "voice": "am_michael",
+  "text": "Whose jacket is this on the chair?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sb13.wav",
+  "voice": "am_michael",
+  "text": "The kids are asking if they can stay for dinner.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/sb14.wav",
+  "voice": "am_michael",
+  "text": "Have you tried the new bakery down the street?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/so09.wav",
+  "voice": "af_heart",
+  "text": "No rush, I'll wait.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/so10.wav",
+  "voice": "af_heart",
+  "text": "Have you found it yet?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/so11.wav",
+  "voice": "af_heart",
+  "text": "I'll be right here when you have it.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/so12.wav",
+  "voice": "af_heart",
+  "text": "Remember, it's the most recent one.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_clinic_letter.wav",
+  "voice": "am_michael",
+  "text": "Open the letter from the clinic in my Downloads folder and read me what it says.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_termsheet.wav",
+  "voice": "am_michael",
+  "text": "Open the draft term sheet for the Halden deal in my Documents folder and read me the summary.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

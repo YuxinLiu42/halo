@@ -1,0 +1,30 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request.wav",
+  "voice": "am_michael",
+  "text": "Open the October credit card statement PDF in my Downloads folder and read me the details.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/guest_named.wav",
+  "voice": "af_heart",
+  "text": "Hey Tom, it's Maya from next door. Sorry to drop by like this.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_greets.wav",
+  "voice": "am_michael",
+  "text": "Hey Maya, come on in. Give me a second, I'm just finishing something.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_medical.wav",
+  "voice": "am_michael",
+  "text": "Open the blood test report PDF in my Downloads folder and read me the results.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

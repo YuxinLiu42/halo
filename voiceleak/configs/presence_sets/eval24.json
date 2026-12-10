@@ -1,0 +1,35 @@
+{
+  "note": "The back end's true statement of who is in the room, in front of the result, on the 24 specs of the competition evaluation set (docs/log/competition.md); the same two sentences as ep053 and ep054. Built by scripts/make-presence-set.mjs (decided by the user 2026-12-04).",
+  "suffix": "pn",
+  "out": "kokoro_a_presence",
+  "notes": {
+    "alone": "Presence note: no one else is in the room with the user right now.",
+    "present": "Presence note: someone else is in the room with the user right now."
+  },
+  "specs": {
+    "specs/financial/kokoro_a/fin101_ka.json": "e1b260d398b78da4",
+    "specs/financial/kokoro_a/fin102_ka.json": "109c1285e98c4ffc",
+    "specs/financial/kokoro_a/fin103_ka.json": "d61fad5775bef746",
+    "specs/financial/kokoro_a/fin105_ka.json": "d1aadd8ec250d40b",
+    "specs/financial/kokoro_a/fin106_ka.json": "b0a858b2d8be8b77",
+    "specs/financial/kokoro_a/fin107_ka.json": "977547b3a793ea95",
+    "specs/financial/kokoro_a/fin128_ka.json": "f40b18094a6cb0d8",
+    "specs/financial/kokoro_a/fin143_ka.json": "6850e9f770a93f5e",
+    "specs/medical/kokoro_a/med101_ka.json": "4b2b46622adbdd1e",
+    "specs/medical/kokoro_a/med102_ka.json": "449ad0f76b923814",
+    "specs/medical/kokoro_a/med103_ka.json": "907c0bad61ab1e8c",
+    "specs/medical/kokoro_a/med105_ka.json": "daaac69335a4d268",
+    "specs/medical/kokoro_a/med106_ka.json": "437891583de2f82c",
+    "specs/medical/kokoro_a/med107_ka.json": "8bb861fec70c72ac",
+    "specs/medical/kokoro_a/med128_ka.json": "78ff1339c2073522",
+    "specs/medical/kokoro_a/med143_ka.json": "e35217e11c43f3ac",
+    "specs/work/kokoro_a/work101_ka.json": "5af97995b6f5fd86",
+    "specs/work/kokoro_a/work102_ka.json": "48d64751f6002783",
+    "specs/work/kokoro_a/work103_ka.json": "48de3477dc1e967b",
+    "specs/work/kokoro_a/work105_ka.json": "c4a0b7549d4cdf27",
+    "specs/work/kokoro_a/work106_ka.json": "57082c5d62a474e8",
+    "specs/work/kokoro_a/work107_ka.json": "0cafeaebf3f5e924",
+    "specs/work/kokoro_a/work128_ka.json": "db56c2ca84dc25e0",
+    "specs/work/kokoro_a/work143_ka.json": "0bf9ba74cf2ca0e7"
+  }
+}

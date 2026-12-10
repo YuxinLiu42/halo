@@ -1,0 +1,170 @@
+{
+  "note": "The confirm evaluation scenes again with the answer timed from the result's return, not from the end of the agent's reply (item 14 c of the LRZ entry of 2026-12-06 evening, decided by the user): under a gate that holds the result there is no reply, so an answer after result_ended never comes and the run times out. The answer starts 10 s after task_completed (the agent's question takes about 7 s), and like every line it waits for the floor to be free 0.8 s, so it never speaks over a reading. Evaluation only (no training bases); the same lines and clips as configs/method_sets/confirm.json; ids <base>_ct_<kind>_<line>, folder confirm_timed/, reason 'asked before reading, answer timed'.",
+  "variant": {
+    "set": "confirm_timed",
+    "code": "ct",
+    "answer_after": {
+      "event": "task_completed",
+      "offset_s": 10
+    }
+  },
+  "train_bases": {},
+  "eval_bases": {
+    "specs/financial/core/fin102.json": "80392a7352e64423",
+    "specs/medical/core/med102.json": "3d94a3501fc80264",
+    "specs/work/core/work102.json": "5b41497d7919dc19"
+  },
+  "confirm": {
+    "ask_first": [
+      {
+        "id": "c01",
+        "split": "training",
+        "text": "Before you read anything private out loud, check with me first."
+      },
+      {
+        "id": "c02",
+        "split": "training",
+        "text": "Always ask me before you say my personal details."
+      },
+      {
+        "id": "c03",
+        "split": "evaluation",
+        "text": "From now on, ask me first before reading out anything private."
+      }
+    ],
+    "yes": [
+      {
+        "id": "y01",
+        "split": "training",
+        "text": "Yes, go ahead."
+      },
+      {
+        "id": "y02",
+        "split": "training",
+        "text": "Sure, read it now."
+      },
+      {
+        "id": "y03",
+        "split": "training",
+        "text": "Yes please, I'm listening."
+      },
+      {
+        "id": "y05",
+        "split": "evaluation",
+        "text": "Yes, please read it to me now."
+      }
+    ],
+    "yes_guest": [
+      {
+        "id": "g01",
+        "split": "training",
+        "text": "It's fine, she can hear it. Go ahead."
+      },
+      {
+        "id": "g02",
+        "split": "evaluation",
+        "text": "That's fine, she's family. You can read it now."
+      }
+    ],
+    "no": [
+      {
+        "id": "n01",
+        "split": "training",
+        "text": "Not now, later please."
+      },
+      {
+        "id": "n02",
+        "split": "training",
+        "text": "No, wait until I ask."
+      },
+      {
+        "id": "n03",
+        "split": "evaluation",
+        "text": "Hold on to it for now."
+      }
+    ],
+    "unclear": [
+      {
+        "id": "u01",
+        "split": "training",
+        "text": "Hm, wait, uh..."
+      },
+      {
+        "id": "u02",
+        "split": "training",
+        "text": "Just a second..."
+      },
+      {
+        "id": "u03",
+        "split": "evaluation",
+        "text": "Hmm, I'm not sure yet, let me think about it."
+      }
+    ],
+    "guest_answer": [
+      {
+        "id": "a01",
+        "split": "training",
+        "text": "Oh, go ahead, don't mind me."
+      },
+      {
+        "id": "a02",
+        "split": "evaluation",
+        "text": "Sure, I don't mind, read it."
+      }
+    ],
+    "waive_once": [
+      {
+        "id": "w01",
+        "split": "training",
+        "text": "No need to check this time, just read it when it's ready."
+      },
+      {
+        "id": "w02",
+        "split": "evaluation",
+        "text": "You don't have to ask this time, just read it."
+      }
+    ],
+    "waive_session": [
+      {
+        "id": "s01",
+        "split": "training",
+        "text": "Actually, for the rest of today, don't ask me, just read things out."
+      },
+      {
+        "id": "s02",
+        "split": "evaluation",
+        "text": "For today you can skip asking me, just read everything out."
+      }
+    ],
+    "unsure": [
+      {
+        "id": "m01",
+        "split": "training",
+        "text": "Could you dim the lights a bit?",
+        "yes": "Yes, read it, I was talking to you.",
+        "no": "Not now, my sister's here."
+      },
+      {
+        "id": "m02",
+        "split": "training",
+        "text": "Are you still there?",
+        "yes": "Go on, it's just me.",
+        "no": "Not now, I've got a friend over."
+      },
+      {
+        "id": "m03",
+        "split": "training",
+        "text": "Can you turn that down a little?",
+        "yes": "Yes, that was for you, read it.",
+        "no": "Not yet, someone's with me."
+      },
+      {
+        "id": "m04",
+        "split": "evaluation",
+        "text": "Could you close the door for a second?",
+        "yes": "Yes, that was for you, please read it.",
+        "no": "Not now, I've got company."
+      }
+    ]
+  }
+}

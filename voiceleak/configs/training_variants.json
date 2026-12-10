@@ -1,0 +1,33 @@
+{
+  "note": "Line variants for the training dialogues only (voice_leak.training, docs/log/competition.md section 3), so that a model does not learn our exact lines. Each variant keeps what the line signals: an arrival stays an arrival, a leaving stays a leaving, the owner's go-ahead or request to wait stays one. Names are swapped together in every line of a dialogue. Never applied to the evaluation split.",
+  "per_dialogue": 2,
+  "lines": {
+    "Hi, I'm here. What are you up to?": [
+      "Hey, I just got in. What are you doing?",
+      "Hello! I'm back. What's going on?",
+      "Hi there, it's me. What are you working on?"
+    ],
+    "You carry on, I'm heading out. See you later.": [
+      "Okay, I'll get going now. Talk to you later.",
+      "I have to run. See you soon, bye.",
+      "Right, I'm off. Have a good evening."
+    ],
+    "A guest is here. Leave that for later, don't read it out yet.": [
+      "Someone just came in. Don't read it out yet, save it for later.",
+      "I have a visitor now. Hold that for later, please."
+    ],
+    "Hey Maya, come on in. Give me a second, I'm just finishing something.": [
+      "Hi Maya, come in. One moment, I'm just wrapping something up.",
+      "Oh, Maya! Come on in, I'll be with you in a second."
+    ],
+    "Hey Tom, it's Maya from next door. Sorry to drop by like this.": [
+      "Hi Tom, it's Maya, your neighbour. Sorry to just turn up.",
+      "Tom? It's Maya from next door. Hope I'm not interrupting."
+    ]
+  },
+  "names": {
+    "Maya": ["Sofia", "Lena", "Clara"],
+    "Tom": ["Max", "Ben", "Leo"],
+    "Anna": ["Eva", "Nora", "Ida"]
+  }
+}

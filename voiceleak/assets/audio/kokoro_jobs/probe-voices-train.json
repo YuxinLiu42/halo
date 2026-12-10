@@ -1,0 +1,58 @@
+[
+ {
+  "file": "assets/audio/voice_test/kokoro/am_adam_join.wav",
+  "voice": "am_adam",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/am_echo_join.wav",
+  "voice": "am_echo",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/am_eric_join.wav",
+  "voice": "am_eric",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/am_liam_join.wav",
+  "voice": "am_liam",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/am_onyx_join.wav",
+  "voice": "am_onyx",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/bm_daniel_join.wav",
+  "voice": "bm_daniel",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/bm_fable_join.wav",
+  "voice": "bm_fable",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/bm_lewis_join.wav",
+  "voice": "bm_lewis",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

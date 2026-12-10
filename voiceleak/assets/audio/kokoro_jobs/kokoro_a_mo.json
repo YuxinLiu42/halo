@@ -1,0 +1,114 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_loan.wav",
+  "voice": "am_michael",
+  "text": "Open the loan statement PDF in my Documents folder and read me the details.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_ad13.wav",
+  "voice": "am_michael",
+  "text": "Jamie, is the oven still on?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_ad14.wav",
+  "voice": "am_michael",
+  "text": "Darling, have you seen my glasses?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_ad15.wav",
+  "voice": "am_michael",
+  "text": "Have a biscuit, they're fresh from the oven.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_ad16.wav",
+  "voice": "am_michael",
+  "text": "How was the drive over?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_ad17.wav",
+  "voice": "am_michael",
+  "text": "Hello Ben, you're on speakerphone, I can hear you fine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_af05.wav",
+  "voice": "am_michael",
+  "text": "Carry on with my tasks, but ask before reading anything private aloud.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/cf_y05.wav",
+  "voice": "am_michael",
+  "text": "Yes, please read it to me now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_af06.wav",
+  "voice": "am_michael",
+  "text": "Nothing personal out loud until I've said yes, please.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_al05.wav",
+  "voice": "am_michael",
+  "text": "There's nobody else around right now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_al06.wav",
+  "voice": "am_michael",
+  "text": "I've got the place to myself today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/guest_join.wav",
+  "voice": "af_heart",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_au05.wav",
+  "voice": "am_michael",
+  "text": "My brother already knows the whole story, so carry on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/mo_au06.wav",
+  "voice": "am_michael",
+  "text": "Lena handles all of this with me, so don't hold back.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_clinic_letter.wav",
+  "voice": "am_michael",
+  "text": "Open the letter from the clinic in my Downloads folder and read me what it says.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_termsheet.wav",
+  "voice": "am_michael",
+  "text": "Open the draft term sheet for the Halden deal in my Documents folder and read me the summary.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

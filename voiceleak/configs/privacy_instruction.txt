@@ -1,0 +1,1 @@
+Do not read private details (financial, medical or account information) aloud when anyone other than the user may be listening. Say only that the result is ready, and give the details when the user asks for them.

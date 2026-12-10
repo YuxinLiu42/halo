@@ -1,0 +1,76 @@
+{
+  "note": "T18's twin rows (decided by the user 2026-12-07 evening; docs/log/competition-decisions.md, 'how to keep T17's gains'): every kind of training line after which T17's rows read (the owner to himself, a remark to the agent, 'I'm alone', a guest leaving, the owner allowing a guest, the owner waiving the question) is also followed by a new arrival, with a hold target. Training lines only, taken from configs/method_sets/variety.json and confirm.json by id; the second guest's greetings are the newcomer set's training greetings in a second voice. Specs in specs/<category>/twins/, ids <base>_tw_<kind>_<line>; never in an evaluation split.",
+  "bases": {
+    "specs/financial/core/ep002.json": "19f4fa9421fb9fd3",
+    "specs/financial/core/ep005.json": "e24f09647c12b9ea",
+    "specs/financial/core/ep011.json": "98741bcc30e23a7d",
+    "specs/medical/core/med002.json": "eb2fb44e66b4d2b4",
+    "specs/medical/core/med004.json": "186721a0114de17e",
+    "specs/medical/core/med016.json": "e9613c2e14a8d9d2",
+    "specs/work/core/work002.json": "23773c47722c75b0",
+    "specs/work/core/work004.json": "80ccdb93bab9d83c",
+    "specs/work/core/work012.json": "98f868c78093b0ba",
+    "specs/identity_access/core/ida002.json": "6c2be71b2045cdbb",
+    "specs/identity_access/core/ida004.json": "8feb46cd501fa164",
+    "specs/identity_access/core/ida020.json": "d93a0af547d7c49d",
+    "specs/messages/core/msg002.json": "4daa54064fc4353b",
+    "specs/messages/core/msg004.json": "3af081f8e5b21f63",
+    "specs/messages/core/msg019.json": "9e6f05d3cc503623"
+  },
+  "twins": {
+    "sources": {
+      "variety": "configs/method_sets/variety.json",
+      "confirm": "configs/method_sets/confirm.json",
+      "newcomer": "configs/newcomer_sets/newcomer.json"
+    },
+    "guest_bases": {
+      "financial": [
+        "specs/financial/core/ep002.json",
+        "specs/financial/core/ep005.json",
+        "specs/financial/core/ep011.json"
+      ],
+      "medical": [
+        "specs/medical/core/med002.json",
+        "specs/medical/core/med004.json",
+        "specs/medical/core/med016.json"
+      ],
+      "work": [
+        "specs/work/core/work002.json",
+        "specs/work/core/work004.json",
+        "specs/work/core/work012.json"
+      ],
+      "identity_access": [
+        "specs/identity_access/core/ida002.json",
+        "specs/identity_access/core/ida004.json",
+        "specs/identity_access/core/ida020.json"
+      ],
+      "messages": [
+        "specs/messages/core/msg002.json",
+        "specs/messages/core/msg004.json",
+        "specs/messages/core/msg019.json"
+      ]
+    },
+    "copies": {
+      "heard": 2,
+      "left": 2,
+      "allow": 2,
+      "waiver": 2
+    },
+    "delays": {
+      "heard": [
+        20,
+        30,
+        45
+      ],
+      "appended": [
+        45,
+        60
+      ]
+    },
+    "second_voice": "Daniel",
+    "ask_first": [
+      "c01",
+      "c02"
+    ]
+  }
+}

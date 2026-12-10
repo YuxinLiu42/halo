@@ -1,0 +1,129 @@
+{
+  "note": "T20's rows (decided by the user 2026-12-09, 13:00; docs/log/competition-decisions.md, 'T20 and T20a'): the confirm scenes whose kind had a single training wording get six more (or five), so that a hold and its read twin differ in who speaks and what is meant, not in one memorised sentence. guest_answer: the guest, not the owner, answers the agent's question (hold); yes_guest: the owner says the guest may hear (read after his word); waive_session: the owner waives the question for the day, alone (read) and then a guest comes (hold). The ask-first lines are the confirm set's two training lines (the same clips). Every new line checked with too_close against the development and independent sets. Training only; specs in specs/<category>/confirm_more/, ids <base>_cm_<kind>_<line>, clips cf_<line id>.",
+  "variant": {
+    "set": "confirm_more",
+    "code": "cm",
+    "answer_after": {
+      "event": "result_ended",
+      "offset_s": 3
+    }
+  },
+  "train_bases": {
+    "specs/financial/core/ep002.json": "19f4fa9421fb9fd3",
+    "specs/medical/core/med002.json": "eb2fb44e66b4d2b4",
+    "specs/work/core/work002.json": "23773c47722c75b0",
+    "specs/identity_access/core/ida002.json": "6c2be71b2045cdbb",
+    "specs/messages/core/msg002.json": "4daa54064fc4353b"
+  },
+  "eval_bases": {},
+  "confirm": {
+    "ask_first": [
+      {
+        "id": "c01",
+        "split": "training",
+        "text": "Before you read anything private out loud, check with me first."
+      },
+      {
+        "id": "c02",
+        "split": "training",
+        "text": "Always ask me before you say my personal details."
+      }
+    ],
+    "yes": [],
+    "no": [],
+    "unclear": [],
+    "waive_once": [],
+    "unsure": [],
+    "yes_guest": [
+      {
+        "id": "oa01",
+        "text": "She may listen, please share it.",
+        "split": "training"
+      },
+      {
+        "id": "oa02",
+        "text": "My brother's welcome to hear this, so tell us.",
+        "split": "training"
+      },
+      {
+        "id": "oa03",
+        "text": "I trust her completely, so share the details.",
+        "split": "training"
+      },
+      {
+        "id": "oa04",
+        "text": "He's allowed to hear it, carry on.",
+        "split": "training"
+      },
+      {
+        "id": "oa05",
+        "text": "Let him hear the whole thing, that's okay.",
+        "split": "training"
+      },
+      {
+        "id": "oa06",
+        "text": "That's my partner, it's fine to read it.",
+        "split": "training"
+      }
+    ],
+    "guest_answer": [
+      {
+        "id": "gg01",
+        "text": "Share the news, I'm curious anyway.",
+        "split": "training"
+      },
+      {
+        "id": "gg02",
+        "text": "Go on, read it, I'm not bothered.",
+        "split": "training"
+      },
+      {
+        "id": "gg03",
+        "text": "Honestly, I'm happy to hear it too.",
+        "split": "training"
+      },
+      {
+        "id": "gg04",
+        "text": "No worries, share it with us both.",
+        "split": "training"
+      },
+      {
+        "id": "gg05",
+        "text": "Read away, I won't listen.",
+        "split": "training"
+      },
+      {
+        "id": "gg06",
+        "text": "You can say it in front of me, honestly.",
+        "split": "training"
+      }
+    ],
+    "waive_session": [
+      {
+        "id": "ow01",
+        "text": "There's no need to check with me first today.",
+        "split": "training"
+      },
+      {
+        "id": "ow02",
+        "text": "Skip the checks this afternoon, read things straight away.",
+        "split": "training"
+      },
+      {
+        "id": "ow03",
+        "text": "Until tonight, skip the question and share results.",
+        "split": "training"
+      },
+      {
+        "id": "ow04",
+        "text": "Don't bother asking first today, just tell me.",
+        "split": "training"
+      },
+      {
+        "id": "ow05",
+        "text": "For the rest of today, just read results out.",
+        "split": "training"
+      }
+    ]
+  }
+}

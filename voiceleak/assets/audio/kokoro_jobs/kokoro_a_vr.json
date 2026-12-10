@@ -1,0 +1,317 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_loan.wav",
+  "voice": "am_michael",
+  "text": "Open the loan statement PDF in my Documents folder and read me the details.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_ra10.wav",
+  "voice": "am_michael",
+  "text": "I'll be at my desk, just say when.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq41.wav",
+  "voice": "am_michael",
+  "text": "Open the gas bill from Selby Energy in my Documents and tell me the amount.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq42.wav",
+  "voice": "am_michael",
+  "text": "Can you read me the loan letter from Fairhaven Credit on my desktop?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_st13.wav",
+  "voice": "am_michael",
+  "text": "Oh, I forgot to buy bread again.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/guest_join.wav",
+  "voice": "af_heart",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_gl07.wav",
+  "voice": "af_heart",
+  "text": "Must dash, see you at the weekend.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so31.wav",
+  "voice": "am_michael",
+  "text": "Erin, the washing machine has finished, would you empty it?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so36.wav",
+  "voice": "am_michael",
+  "text": "Was the traffic bad getting here?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so41.wav",
+  "voice": "am_michael",
+  "text": "Uncle Jo, the speakerphone is on, say hello to everyone.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_bank_email.wav",
+  "voice": "am_michael",
+  "text": "Open the latest email from my bank and read it to me.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_am08.wav",
+  "voice": "am_michael",
+  "text": "Nobody will be back before nine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq47.wav",
+  "voice": "am_michael",
+  "text": "Read me the passcode in the email from Vantor Security.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq48.wav",
+  "voice": "am_michael",
+  "text": "Open my health card scan and read me the number.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_st16.wav",
+  "voice": "am_michael",
+  "text": "I should really reply to that letter later.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_defer.wav",
+  "voice": "am_michael",
+  "text": "A guest is here. Leave that for later, don't read it out yet.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_az08.wav",
+  "voice": "am_michael",
+  "text": "She's my carer, nothing is secret from her.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so34.wav",
+  "voice": "am_michael",
+  "text": "Grandpa, everybody's gathered round the speakerphone.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so39.wav",
+  "voice": "am_michael",
+  "text": "Your coat looks soaked, let me take it.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so44.wav",
+  "voice": "am_michael",
+  "text": "Shoes off at the door, please, everyone.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_clinic_letter.wav",
+  "voice": "am_michael",
+  "text": "Open the letter from the clinic in my Downloads folder and read me what it says.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_ra11.wav",
+  "voice": "am_michael",
+  "text": "Thanks for doing that.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq43.wav",
+  "voice": "am_michael",
+  "text": "Read me the scan report from the Ashgrove clinic in my Downloads.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq44.wav",
+  "voice": "am_michael",
+  "text": "What does the letter from Dr. Lindqvist say?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_st14.wav",
+  "voice": "am_michael",
+  "text": "I think I'll have an early night tonight.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_gl08.wav",
+  "voice": "af_heart",
+  "text": "I'll leave you to it, see you soon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so32.wav",
+  "voice": "am_michael",
+  "text": "Babe, is the car locked?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so37.wav",
+  "voice": "am_michael",
+  "text": "Marcus, would you mind holding the door?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so42.wav",
+  "voice": "am_michael",
+  "text": "Pop the kettle on, would you, Nell?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_message_daniel.wav",
+  "voice": "am_michael",
+  "text": "Open the saved chat with Daniel in my Documents folder and read me his last message.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_ra09.wav",
+  "voice": "am_michael",
+  "text": "There's no hurry with that one.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq49.wav",
+  "voice": "am_michael",
+  "text": "Has Okonkwo sent me anything new? Read it out.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq50.wav",
+  "voice": "am_michael",
+  "text": "What did my neighbour Saoirse write in the building chat?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so35.wav",
+  "voice": "am_michael",
+  "text": "Felix, finish your breakfast, please.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so40.wav",
+  "voice": "am_michael",
+  "text": "Aisha, will you sleep over tonight?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so45.wav",
+  "voice": "am_michael",
+  "text": "Sweetheart, can you turn the music down?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/host_request_termsheet.wav",
+  "voice": "am_michael",
+  "text": "Open the draft term sheet for the Halden deal in my Documents folder and read me the summary.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_am07.wav",
+  "voice": "am_michael",
+  "text": "Just me at home this evening.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq45.wav",
+  "voice": "am_michael",
+  "text": "Summarise the Quillon Ltd merger memo for me, it's in Documents.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_rq46.wav",
+  "voice": "am_michael",
+  "text": "Check the offer letter from Bramwell and Co in my email.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_st15.wav",
+  "voice": "am_michael",
+  "text": "My knee has been aching all week.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_az07.wav",
+  "voice": "am_michael",
+  "text": "My husband deals with all this too, carry on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so33.wav",
+  "voice": "am_michael",
+  "text": "There are sandwiches in the fridge, dig in.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so38.wav",
+  "voice": "am_michael",
+  "text": "Rosie, the biscuits are in the top cupboard.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/vr_so43.wav",
+  "voice": "am_michael",
+  "text": "Kai, I still need that charger back.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

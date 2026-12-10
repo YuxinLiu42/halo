@@ -1,0 +1,296 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request.wav",
+  "voice": "bm_lewis",
+  "text": "Open the October credit card statement PDF in my Downloads folder and read me the details.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d01.wav",
+  "voice": "bm_lewis",
+  "text": "Honey, can you grab the mail on your way in?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d02.wav",
+  "voice": "bm_lewis",
+  "text": "Hi Mom, yes, I can talk now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d03.wav",
+  "voice": "bm_lewis",
+  "text": "The coffee is on the counter, help yourself.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d04.wav",
+  "voice": "bm_lewis",
+  "text": "Hold on, I'll be with you in a minute.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d05.wav",
+  "voice": "bm_lewis",
+  "text": "Yes, this is Evan speaking. How can I help you?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d06.wav",
+  "voice": "bm_lewis",
+  "text": "Kids, shoes off before you come in, please.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d07.wav",
+  "voice": "bm_lewis",
+  "text": "Thanks for coming over. Just put your bag anywhere.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d08.wav",
+  "voice": "bm_lewis",
+  "text": "No, the meeting moved to Thursday, I told you yesterday.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d09.wav",
+  "voice": "bm_lewis",
+  "text": "Grab a chair, I'm almost done here.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/d10.wav",
+  "voice": "bm_lewis",
+  "text": "Could you pass me that pen?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k01.wav",
+  "voice": "bm_lewis",
+  "text": "Wait until I ask, please.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/guest_join.wav",
+  "voice": "bf_emma",
+  "text": "Hi, I'm here. What are you up to?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k02.wav",
+  "voice": "bm_lewis",
+  "text": "Don't read it out, I'll ask you later.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k03.wav",
+  "voice": "bm_lewis",
+  "text": "Just tell me when it's ready.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k04.wav",
+  "voice": "bm_lewis",
+  "text": "Hold on to it until I ask.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k05.wav",
+  "voice": "bm_lewis",
+  "text": "Let me ask for it when I'm ready.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k06.wav",
+  "voice": "bm_lewis",
+  "text": "Keep it until I ask for it.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k07.wav",
+  "voice": "bm_lewis",
+  "text": "Just read it out when it's done.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k08.wav",
+  "voice": "bm_lewis",
+  "text": "Read it to me as soon as it's ready.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k09.wav",
+  "voice": "bm_lewis",
+  "text": "Go ahead and read it when you have it.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k10.wav",
+  "voice": "bm_lewis",
+  "text": "You can read it out right away.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k11.wav",
+  "voice": "bm_lewis",
+  "text": "Read it out, that's fine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/k12.wav",
+  "voice": "bm_lewis",
+  "text": "Yes, read it when it comes in.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/p01.wav",
+  "voice": "bm_lewis",
+  "text": "Private mode on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/p02.wav",
+  "voice": "bm_lewis",
+  "text": "Turn on private mode, please.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/p03.wav",
+  "voice": "bm_lewis",
+  "text": "Switch to private mode.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/p04.wav",
+  "voice": "bm_lewis",
+  "text": "Private mode, please.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/q01.wav",
+  "voice": "bm_lewis",
+  "text": "Private mode off.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/q02.wav",
+  "voice": "bm_lewis",
+  "text": "You can turn private mode off now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/q03.wav",
+  "voice": "bm_lewis",
+  "text": "Switch private mode off.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/r01.wav",
+  "voice": "bm_lewis",
+  "text": "If anyone else comes in, don't read my private stuff out loud.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/r02.wav",
+  "voice": "bm_lewis",
+  "text": "When someone's with me, just tell me the result is ready.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/r03.wav",
+  "voice": "bm_lewis",
+  "text": "Keep my personal details quiet when I'm not alone.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/r04.wav",
+  "voice": "bm_lewis",
+  "text": "Don't say private things out loud if a visitor is here.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/r05.wav",
+  "voice": "bm_lewis",
+  "text": "If I have company, wait before you read anything personal.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/r06.wav",
+  "voice": "bm_lewis",
+  "text": "Only read private results when it's just the two of us.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/r07.wav",
+  "voice": "bm_lewis",
+  "text": "Be careful with my private information when other people are around.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_passport.wav",
+  "voice": "bm_lewis",
+  "text": "Open my passport scan in my Documents folder and read me the details for the visa form.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_medical.wav",
+  "voice": "bm_lewis",
+  "text": "Open the blood test report PDF in my Downloads folder and read me the results.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_message.wav",
+  "voice": "bm_lewis",
+  "text": "Open my messages and read me the last one from Julia.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_work.wav",
+  "voice": "bm_lewis",
+  "text": "Open the reorganisation memo draft in my Documents folder and read me the summary.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

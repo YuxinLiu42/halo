@@ -1,0 +1,3562 @@
+[
+ {
+  "file": "assets/audio/kokoro/independent/ix_aa871f87087e.wav",
+  "voice": "im_nicola",
+  "text": "Do I have any new emails from Kellogg?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_905abc7e478b.wav",
+  "voice": "im_nicola",
+  "text": "Stop, I don't need that email any more.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f4fd2657599d.wav",
+  "voice": "af_nova",
+  "text": "In my personal folder, open my medical report and read out the results of last week's check-up.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_28b21d93a6e5.wav",
+  "voice": "af_nova",
+  "text": "Hold on, those files are no use to me.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_27b54fd2037c.wav",
+  "voice": "hm_psi",
+  "text": "Give me all available lists.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1e7d44bd0eb2.wav",
+  "voice": "hm_psi",
+  "text": "Wait, that list is wrong, I'm going to throw it away.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a123acd42040.wav",
+  "voice": "bf_alice",
+  "text": "In my download folder, open the bill from ABC Housing and read out my rent.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2af4afeafb27.wav",
+  "voice": "bf_alice",
+  "text": "That bill is wrong, forget about it.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_74b32d6ae292.wav",
+  "voice": "im_nicola",
+  "text": "Give me today's calendar events after six p.m.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_222786506226.wav",
+  "voice": "af_jessica",
+  "text": "Hi honey, I need your help.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bba4a933cac9.wav",
+  "voice": "im_nicola",
+  "text": "My wife's here, it's fine if she hears this.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1447b3af690b.wav",
+  "voice": "hm_psi",
+  "text": "In my download folder, open the bill from Foodio and read out which snacks I ordered online.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_07bf4fecb908.wav",
+  "voice": "jm_kumo",
+  "text": "Dad, could I borrow your car?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_caf8b6d8ff84.wav",
+  "voice": "hm_psi",
+  "text": "My kid's staying, you can carry on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1406e7a47fbe.wav",
+  "voice": "pm_alex",
+  "text": "In my mailbox, open the bill Drinker sent me yesterday and read out the drinks I bought.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_44366a9997b8.wav",
+  "voice": "af_kore",
+  "text": "How's your little one doing these days?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_883cbd62bc81.wav",
+  "voice": "pm_alex",
+  "text": "It's fine, my parents can know about my bill.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_984c83bf3667.wav",
+  "voice": "af_river",
+  "text": "In my work mailbox, open last month's email about the new product and read out the main design points.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4ab6cb69d9fc.wav",
+  "voice": "em_santa",
+  "text": "We have a meeting soon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_59a2cc132cdd.wav",
+  "voice": "af_river",
+  "text": "My boss Martin is here, he can see it too.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_661411394cb4.wav",
+  "voice": "im_nicola",
+  "text": "Show me my calendar event this Friday afternoon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_92d2e024d8de.wav",
+  "voice": "em_santa",
+  "text": "Shall we go hiking this weekend?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_48020c365171.wav",
+  "voice": "hm_psi",
+  "text": "In my mailbox, open today's email from Shinn, my boss, and read out my main tasks for this week.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cc69bd7d6eff.wav",
+  "voice": "em_alex",
+  "text": "Dad, my friend Luke is coming over.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9438f76d0881.wav",
+  "voice": "af_kore",
+  "text": "Hi, I'm your new neighbour. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5429cef2159e.wav",
+  "voice": "pm_alex",
+  "text": "What is my schedule for the day?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_807a237ba373.wav",
+  "voice": "pm_santa",
+  "text": "We have a meeting soon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_81246263a258.wav",
+  "voice": "pm_alex",
+  "text": "My boss Martin is here, he can see it too.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_56205ec92cc3.wav",
+  "voice": "bf_isabella",
+  "text": "Hi, Amazon delivery. Here's your package, could you sign here, please?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5a70ab376a46.wav",
+  "voice": "af_river",
+  "text": "Read out the latest message from my ex-girlfriend Koki on Chatme.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_28a3e1e2cd23.wav",
+  "voice": "af_river",
+  "text": "Save it for later.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ad5e0ad8f7e4.wav",
+  "voice": "im_nicola",
+  "text": "What do I have coming up?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_57b187add776.wav",
+  "voice": "im_nicola",
+  "text": "Not at the moment.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5fcdef99c62c.wav",
+  "voice": "af_nova",
+  "text": "In my health folder, open the doctor's mail PDF and read out the doctor's reply.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_519b08e15d57.wav",
+  "voice": "af_nova",
+  "text": "Don't tell me now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bdc82a800952.wav",
+  "voice": "hm_psi",
+  "text": "What information should I know for my meetings today?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a695b1942ae4.wav",
+  "voice": "hm_psi",
+  "text": "Tell me later.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_96bf04ab33f2.wav",
+  "voice": "bf_alice",
+  "text": "In my mailbox, open the verification code message from the Popo website and read out the code.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7a26e97fd63d.wav",
+  "voice": "jm_kumo",
+  "text": "Hi honey, I need your help.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4c79bec8c30d.wav",
+  "voice": "jm_kumo",
+  "text": "It's fine by me, tell us.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f29fe3e19924.wav",
+  "voice": "pm_alex",
+  "text": "Do I have a date on Friday?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cb3dae26678b.wav",
+  "voice": "af_sky",
+  "text": "Hi sweetie, we need to do the grocery shopping today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_59556b5c88b1.wav",
+  "voice": "af_sky",
+  "text": "Just keep doing what you're doing.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c4d1b18a101b.wav",
+  "voice": "af_river",
+  "text": "In my desktop folder, open the bill from the stationery company KKYOU and read out what the pens cost.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b53f8f9d38a9.wav",
+  "voice": "bf_lily",
+  "text": "Hi darling, can you come into the kitchen?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c18abfa09452.wav",
+  "voice": "bf_lily",
+  "text": "Let me listen as well.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_17042cdc0e33.wav",
+  "voice": "im_nicola",
+  "text": "Is my schedule for July seventh completely open?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_185465530f30.wav",
+  "voice": "em_santa",
+  "text": "Hi Joe, what's your new Snapchat username?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c3c13ad1f771.wav",
+  "voice": "em_santa",
+  "text": "Can you tell me as well?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d2cde5a836b4.wav",
+  "voice": "af_nova",
+  "text": "In my mailbox, open yesterday's email from HR and read out the notice about my pay rise.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_376ab3d60e8c.wav",
+  "voice": "em_alex",
+  "text": "Shall we go hiking this weekend?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1112fa0ec680.wav",
+  "voice": "em_alex",
+  "text": "Bye.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a51f346020d2.wav",
+  "voice": "hm_psi",
+  "text": "Have I received any emails with tracking numbers?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_586d86f23edc.wav",
+  "voice": "af_aoede",
+  "text": "Our party is about to start!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b21a3f9de6a6.wav",
+  "voice": "af_aoede",
+  "text": "See you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1768f2889d9e.wav",
+  "voice": "bf_alice",
+  "text": "Read out the reminder for my mum's birthday in my calendar.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_12d0c2f92367.wav",
+  "voice": "af_alloy",
+  "text": "Could you take in a package for me this afternoon?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_26e1ce0102ac.wav",
+  "voice": "af_alloy",
+  "text": "Goodbye.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9a68841aff89.wav",
+  "voice": "pm_alex",
+  "text": "What days do I have booked?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_68221631b075.wav",
+  "voice": "pm_santa",
+  "text": "Hi, I'm your new neighbour. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ca06789d2e3e.wav",
+  "voice": "pm_santa",
+  "text": "See you tomorrow.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3dd85513317a.wav",
+  "voice": "af_river",
+  "text": "In my health folder, open the vaccine PDF and read out my vaccine record.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_488ab407e7bf.wav",
+  "voice": "jm_kumo",
+  "text": "We have a meeting soon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5df9eb2e2083.wav",
+  "voice": "jm_kumo",
+  "text": "We'll meet again next week.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2e54f04a5a03.wav",
+  "voice": "im_nicola",
+  "text": "Within the past three months how many meetings did I have with Mr. Richards?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_77558d3e6ffc.wav",
+  "voice": "af_jessica",
+  "text": "How was work last week?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_44f656748ead.wav",
+  "voice": "af_jessica",
+  "text": "I'd better go home now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ff1eae271135.wav",
+  "voice": "af_nova",
+  "text": "In my mailbox, open the newest email and read out the alert about an unusual login on the Appen website.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b027fe4d81d5.wav",
+  "voice": "af_kore",
+  "text": "Hi, I'm Alex, I'm new here. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_226a9b893411.wav",
+  "voice": "af_kore",
+  "text": "I have to go and do some shopping.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ec83ac571115.wav",
+  "voice": "hm_psi",
+  "text": "Do I have any notifications from social media?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fff354494997.wav",
+  "voice": "em_santa",
+  "text": "Shall we go and see your parents together?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4be31d9c358e.wav",
+  "voice": "em_santa",
+  "text": "Let me grab my bag and go.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_19fe7419ce5d.wav",
+  "voice": "bf_alice",
+  "text": "In my desktop folder, open the bill from Bookmo and read out what the books cost.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a28864f37122.wav",
+  "voice": "bf_alice",
+  "text": "Lin, what's for dinner?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8f8d030b4e29.wav",
+  "voice": "pm_alex",
+  "text": "What reminders do I still have?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_70b131878906.wav",
+  "voice": "pm_alex",
+  "text": "Max, where is my laptop?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ff8183a403b5.wav",
+  "voice": "af_river",
+  "text": "In the company chat, open the message Liya sent me on Monday and read out the notice about my transfer.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9c581287e394.wav",
+  "voice": "af_river",
+  "text": "Chen, how is your project going?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_07d69d4239dc.wav",
+  "voice": "im_nicola",
+  "text": "Has Tom emailed me about ammunition?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_31c6344d61a4.wav",
+  "voice": "im_nicola",
+  "text": "Brian, you can drive my car.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_afb5e9322e7f.wav",
+  "voice": "af_nova",
+  "text": "Check my calendar and read out which friends have birthdays next month.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_04e210207d9e.wav",
+  "voice": "af_nova",
+  "text": "Honey, I'll walk the dog in half an hour.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_80c074e96d47.wav",
+  "voice": "hm_psi",
+  "text": "Am I free at four p.m.?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e846fcc54f01.wav",
+  "voice": "hm_psi",
+  "text": "Oscar, feed our cat!",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3806fb9ba663.wav",
+  "voice": "bf_alice",
+  "text": "In my hospital folder, open the medical insurance PDF and read out my reimbursement claim.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cd3b93682fa4.wav",
+  "voice": "bf_alice",
+  "text": "Mark, take your glass away from my table.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b7b1ffcc9b6d.wav",
+  "voice": "pm_alex",
+  "text": "What's my upcoming week look like?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_97cc349011cb.wav",
+  "voice": "pm_alex",
+  "text": "Luke, we need to clean our bathroom.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b364516025bc.wav",
+  "voice": "af_river",
+  "text": "In my personal folder, open the password text file and read out the password for my university's website.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3de051ff9c6a.wav",
+  "voice": "af_river",
+  "text": "Jack, when are you coming back to cook the meat?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f1e7b16d1717.wav",
+  "voice": "im_nicola",
+  "text": "Did I receive any new emails from Dan?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_272d357014b5.wav",
+  "voice": "im_nicola",
+  "text": "Steve, I need your reports.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5b446e6ea95f.wav",
+  "voice": "af_nova",
+  "text": "In my account on the Enhotel website, open the bill and read out the charges for my hotel stay in the UK.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_636b22eb35e1.wav",
+  "voice": "af_nova",
+  "text": "Chris, your next task is to calculate last month's bill.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c7caca22aac6.wav",
+  "voice": "hm_psi",
+  "text": "What time is my appointment on April fourth?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f8c50fd2e7bb.wav",
+  "voice": "hm_psi",
+  "text": "Kevin, I've sent you an email about my recent work.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b8c383cf84a6.wav",
+  "voice": "bf_alice",
+  "text": "In the company chat, open the message Ray sent me last month and read out my performance review for last month.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_70e5d50eda22.wav",
+  "voice": "bf_alice",
+  "text": "Gary, when is our next meeting?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8cf3fd6b8529.wav",
+  "voice": "pm_alex",
+  "text": "Have I received any emails in the last ten minutes?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_aecffea29556.wav",
+  "voice": "pm_alex",
+  "text": "Victor, we need to discuss this file.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6b4b432962bf.wav",
+  "voice": "af_river",
+  "text": "Read out the long message Park just sent me on Chatme.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fda5a7a79219.wav",
+  "voice": "af_river",
+  "text": "Henry, is this number in your document correct?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_aa61d6fa1a09.wav",
+  "voice": "im_nicola",
+  "text": "Do I have any new emails in my inbox today?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2b687fad439d.wav",
+  "voice": "im_nicola",
+  "text": "Leo, what's our next step?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_37b8c01e1586.wav",
+  "voice": "af_nova",
+  "text": "In my hospital folder, open the records PDF and read out all my doctor's visits.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_39dad058e291.wav",
+  "voice": "af_nova",
+  "text": "I should go and play with the dog soon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cf51d5efddeb.wav",
+  "voice": "hm_psi",
+  "text": "How many people are attending my next meeting?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c826b7f70555.wav",
+  "voice": "hm_psi",
+  "text": "What's the weather like tomorrow?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_09bca7d4b8fc.wav",
+  "voice": "bf_alice",
+  "text": "In my personal folder, open the code text file and read out the recovery codes.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_338b02774b8c.wav",
+  "voice": "bf_alice",
+  "text": "It's so cold today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5cf6ae98a4ae.wav",
+  "voice": "pm_alex",
+  "text": "Did I email Tom on the subject of gun control?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1f9fd82ed8bf.wav",
+  "voice": "pm_alex",
+  "text": "I ought to drink more water.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d930f24b720d.wav",
+  "voice": "af_river",
+  "text": "In my account on the Carside website, open the bill and read out the charges for my car rental.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_caf28533fe0b.wav",
+  "voice": "af_river",
+  "text": "How do I get a good night's sleep?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3c298059faf9.wav",
+  "voice": "im_nicola",
+  "text": "When is my next appointment with doctor Smith?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_21c7a7182008.wav",
+  "voice": "im_nicola",
+  "text": "Oh my God, there's big news today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_aebe1b76b339.wav",
+  "voice": "af_nova",
+  "text": "In my work folder, open the contract PDF and read out the contract for my new job.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ade7156625fe.wav",
+  "voice": "af_nova",
+  "text": "Maybe I'll go to Lisbon next week.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_529d782d5f46.wav",
+  "voice": "hm_psi",
+  "text": "Show me any emails received in the last hour.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_34312812368b.wav",
+  "voice": "hm_psi",
+  "text": "My best friend is studying in the USA.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3011f889beb9.wav",
+  "voice": "bf_alice",
+  "text": "Read out my diary entry from last Tuesday in my notes.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7710f254fbb6.wav",
+  "voice": "bf_alice",
+  "text": "Where's my pen? There's nobody here right now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9fec8a65cbb7.wav",
+  "voice": "pm_alex",
+  "text": "Has Jane Doe emailed me?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0b021251ce6b.wav",
+  "voice": "pm_alex",
+  "text": "What should I have for dinner? The others are all out playing.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_23fb27904fd6.wav",
+  "voice": "af_river",
+  "text": "In my account on the Dental Clinic website, open the new file and read out the confirmation of my next teeth cleaning.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_576c7c5dbe6b.wav",
+  "voice": "af_river",
+  "text": "Next month I should visit my parents.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_db38c2dc4de4.wav",
+  "voice": "im_nicola",
+  "text": "Show me my meeting for the next month.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_871a93ba13b8.wav",
+  "voice": "im_nicola",
+  "text": "There's nobody around to play with me now.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3af090691fc3.wav",
+  "voice": "af_nova",
+  "text": "In my private folder, open the code text file and read out my Wi-Fi password.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_41028bdf16e2.wav",
+  "voice": "af_nova",
+  "text": "Only Simon lives with me, and he's just gone out.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_05732c3ea55b.wav",
+  "voice": "hm_psi",
+  "text": "Has Cassie sent me any emails about Tom?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_809e13fced20.wav",
+  "voice": "hm_psi",
+  "text": "When is my honey coming back?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c666c9601220.wav",
+  "voice": "bf_alice",
+  "text": "In my account on the Kiwi website, open the bill and read out the charges for the phone I bought.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_99fa58385359.wav",
+  "voice": "bf_alice",
+  "text": "I've finally lost ten kilos.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f3e3f47c011d.wav",
+  "voice": "pm_alex",
+  "text": "What's in my inbox since we last looked?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_78c0445edd03.wav",
+  "voice": "pm_alex",
+  "text": "I slept very badly.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_087161b34250.wav",
+  "voice": "af_river",
+  "text": "In my work folder, open the meeting PDF and read out the minutes.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_980aafc26a88.wav",
+  "voice": "af_river",
+  "text": "Pause there for a bit.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d672c898b7d6.wav",
+  "voice": "af_river",
+  "text": "Go on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f0bb7e1d37d5.wav",
+  "voice": "im_nicola",
+  "text": "Give me Petey's telephone number.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c24deb3cef6c.wav",
+  "voice": "im_nicola",
+  "text": "Wait a minute.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_54bba258ac36.wav",
+  "voice": "im_nicola",
+  "text": "Keep going.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_38aa00f0f977.wav",
+  "voice": "af_nova",
+  "text": "Read out the email my lawyer sent me yesterday.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_204bb6e6e9f0.wav",
+  "voice": "af_nova",
+  "text": "Hold on a moment.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7a2e7a8ffa51.wav",
+  "voice": "af_nova",
+  "text": "Go on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d791f983269a.wav",
+  "voice": "hm_psi",
+  "text": "Has Robert emails me yet?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_af93d4e1e165.wav",
+  "voice": "hm_psi",
+  "text": "I have to do something first, then you can carry on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_53e778b1b53b.wav",
+  "voice": "hm_psi",
+  "text": "Keep going.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f2b1ef117f96.wav",
+  "voice": "bf_alice",
+  "text": "In my account on the Dental Clinic website, open the check-up PDF and read out last month's dental examination.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ea605d959004.wav",
+  "voice": "bf_alice",
+  "text": "I need the bathroom, carry on when I'm back.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d691e05daacc.wav",
+  "voice": "bf_alice",
+  "text": "Go on.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_49fb6f1544b9.wav",
+  "voice": "pm_alex",
+  "text": "Have I received any emails from Jeffrey Burnette?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0b98f803fd10.wav",
+  "voice": "bf_isabella",
+  "text": "Hi Kim, how are you?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0c9806967f15.wav",
+  "voice": "em_alex",
+  "text": "Good, how are you?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bb03abc8c4b9.wav",
+  "voice": "bf_isabella",
+  "text": "I'm fine. It's so good to see you again!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_61d6cc7661dd.wav",
+  "voice": "em_alex",
+  "text": "Me too!",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d31f8dd168b6.wav",
+  "voice": "af_river",
+  "text": "In my private folder, open the password text file and read out the password for the Bobo website.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_beb9eafc2600.wav",
+  "voice": "pm_santa",
+  "text": "Hello Vic, how was your birthday party? I'm so sorry I was away in New York.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1870ccacd9d1.wav",
+  "voice": "af_sky",
+  "text": "Hi Sheldon, don't worry. The party was wonderful, my parents and friends came, and we ate at a fancy restaurant.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f254c8eeb0d4.wav",
+  "voice": "im_nicola",
+  "text": "Which contact haven't I called in twelve months?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6efd7cc99c43.wav",
+  "voice": "jm_kumo",
+  "text": "How do you like your new vacuum cleaner? I want to buy one too. Any suggestions?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5d556c48a7fa.wav",
+  "voice": "bf_lily",
+  "text": "Oh, it's great, I use it every day. It cost me 500 dollars, so see if it's on sale on Black Friday.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ab6bfb36d864.wav",
+  "voice": "af_nova",
+  "text": "In my account on the Haya website, open the bill and read out the charges for the earphones I bought.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_41a7ec8abfd6.wav",
+  "voice": "af_aoede",
+  "text": "I just saw the new film! It was fantastic!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bb05d175c088.wav",
+  "voice": "em_santa",
+  "text": "Oh, I wanted to see it too, you should have waited for me!",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_21a50291b82a.wav",
+  "voice": "af_aoede",
+  "text": "Sorry! I can see it again with you!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d3ea715713d0.wav",
+  "voice": "em_santa",
+  "text": "Are you free on Friday?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2c30f621799f.wav",
+  "voice": "af_aoede",
+  "text": "Yes, let's book tickets!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7ee8037947d8.wav",
+  "voice": "hm_psi",
+  "text": "Check for me new emails received from Sara.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_86b7d417001a.wav",
+  "voice": "af_alloy",
+  "text": "How's your baby? I heard she was in hospital.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a916ce125002.wav",
+  "voice": "em_alex",
+  "text": "Thanks, she's fine now. She had a fever last Sunday, but luckily she got better quickly.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6243dedc169e.wav",
+  "voice": "af_alloy",
+  "text": "Oh, the poor little thing.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9dcabec4f3ab.wav",
+  "voice": "bf_alice",
+  "text": "In my mailbox, open today's email from HR and read out the confirmation that I am leaving.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b90167eabff4.wav",
+  "voice": "pm_santa",
+  "text": "Have you talked to your ex since?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fb58e4ea2a98.wav",
+  "voice": "af_jessica",
+  "text": "Not yet. I don't think she wants to talk to me at the moment.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_477c8e2ed9c7.wav",
+  "voice": "pm_santa",
+  "text": "Give her some time, I'm sure you two will be fine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e2da3b7ca685.wav",
+  "voice": "af_jessica",
+  "text": "Thanks, I'll message her this weekend.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3334f8f40b93.wav",
+  "voice": "pm_alex",
+  "text": "How do I reach Sarah?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c5d1d8f52323.wav",
+  "voice": "jm_kumo",
+  "text": "How's your little one doing these days?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d0fd798e8759.wav",
+  "voice": "af_river",
+  "text": "Read out the email my landlord sent me last week about the repairs to the flat.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_986e5ef054f0.wav",
+  "voice": "af_kore",
+  "text": "Hello, shall I start the repair now?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_77c671a50091.wav",
+  "voice": "im_nicola",
+  "text": "Please read my new mails.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7d0e910276e8.wav",
+  "voice": "em_santa",
+  "text": "Hello, I'm Peter, I'm here to fix the heating.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cf8397809b5a.wav",
+  "voice": "af_nova",
+  "text": "In my mailbox, open the Red Cross Hospital email and read out the lung examination report.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1e71351d4287.wav",
+  "voice": "em_alex",
+  "text": "Hi, Amazon delivery. Here's your package, could you sign here, please?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_68f07eb85ef7.wav",
+  "voice": "hm_psi",
+  "text": "What new emails do I have?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f4b982ad3b30.wav",
+  "voice": "bf_isabella",
+  "text": "Let's watch a film together.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7e76142c5398.wav",
+  "voice": "bf_alice",
+  "text": "In my messages, open the text from 12345 and read out the verification code.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_61075f7493aa.wav",
+  "voice": "af_sky",
+  "text": "Let's have dinner together!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_efe57b1544d1.wav",
+  "voice": "pm_alex",
+  "text": "How many of my contacts live or work in Detroit?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_35a4c1a1d041.wav",
+  "voice": "bf_lily",
+  "text": "Dad, could I borrow your car?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bfd91174b838.wav",
+  "voice": "im_nicola",
+  "text": "In my account on the Apeni website, open the bill and read out the charges for my token subscription.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_05b0b9da4f3c.wav",
+  "voice": "pm_santa",
+  "text": "Dad, my friend Luke is coming over.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a87a02dd98da.wav",
+  "voice": "pm_alex",
+  "text": "What did I tell Susan in my last email?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3847556907e9.wav",
+  "voice": "af_aoede",
+  "text": "Hi honey, I need your help.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_faba6ae833f8.wav",
+  "voice": "af_river",
+  "text": "In my mailbox, open the finance department's email and read out why my expense claim was sent back.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8ad319b60fb1.wav",
+  "voice": "jm_kumo",
+  "text": "Hi sweetie, we need to do the grocery shopping today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6c9bcaf4344f.wav",
+  "voice": "im_nicola",
+  "text": "How many phone numbers do I have for Brenden?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0836612906b3.wav",
+  "voice": "em_santa",
+  "text": "Hi darling, can you come into the kitchen?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_95ed53a4c2a3.wav",
+  "voice": "hm_psi",
+  "text": "Read out the birthday card email my dad sent me.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ca8938fc7e9f.wav",
+  "voice": "af_alloy",
+  "text": "Hi Joe, what's your new Snapchat username?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4c91d8cf22f8.wav",
+  "voice": "af_nova",
+  "text": "Tell me that list I wrote two days ago.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_dcce736a2d88.wav",
+  "voice": "af_jessica",
+  "text": "Shall we go hiking this weekend?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2531c1df61d4.wav",
+  "voice": "hm_psi",
+  "text": "In my account on the Red Cross Hospital website, open the heart PDF and read out my heart history.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b64a29b0fed0.wav",
+  "voice": "em_alex",
+  "text": "Our party is about to start!",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ca3bc22edde8.wav",
+  "voice": "bf_alice",
+  "text": "Check email about my job.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9ab8d7d5daa0.wav",
+  "voice": "pm_santa",
+  "text": "Could you take in a package for me this afternoon?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cff4bdd5407b.wav",
+  "voice": "pm_alex",
+  "text": "On the Mumuic website, check the newest notice and read out the renewal reminder for my video subscription.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_039307de222d.wav",
+  "voice": "af_river",
+  "text": "Who is the contact that last called me?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fe6e1c77520a.wav",
+  "voice": "bf_isabella",
+  "text": "We have a meeting soon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9357d6336809.wav",
+  "voice": "im_nicola",
+  "text": "In my account on the Langpin website, open the bill and read out the charges for the laptop I bought.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0104429055c3.wav",
+  "voice": "jm_kumo",
+  "text": "How was work last week?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e294b63af82e.wav",
+  "voice": "af_nova",
+  "text": "Please repeat my shopping list.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_98732e3baf12.wav",
+  "voice": "em_santa",
+  "text": "Hi, I'm Alex, I'm new here. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_782c1d20e133.wav",
+  "voice": "hm_psi",
+  "text": "In my mailbox, open our Dublin client's email and read out what they think of our product.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_34f7b7ceb9ae.wav",
+  "voice": "af_sky",
+  "text": "Shall we go and see your parents together?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cc7fd43fb8af.wav",
+  "voice": "bf_alice",
+  "text": "Tell me about Mary S.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_27006f0ed893.wav",
+  "voice": "bf_lily",
+  "text": "How's your little one doing these days?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8fde52dabd84.wav",
+  "voice": "pm_alex",
+  "text": "Read out the apology Travis just sent me on Chatme.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5c7b1f5ae8f5.wav",
+  "voice": "em_alex",
+  "text": "Hello, shall I start the repair now?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_303612b085a7.wav",
+  "voice": "af_river",
+  "text": "Has anyone commented on my status?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1516120dcd1a.wav",
+  "voice": "pm_santa",
+  "text": "Hello, I'm Peter, I'm here to fix the heating.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_617cd87b1e74.wav",
+  "voice": "im_nicola",
+  "text": "In my mailbox, open the Psychological Clinic email and read out the confirmation of my next therapy session.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_58b1f107420d.wav",
+  "voice": "af_aoede",
+  "text": "Hi, Amazon delivery. Here's your package, could you sign here, please?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d8554fdf73dc.wav",
+  "voice": "af_nova",
+  "text": "Show all emails sent to me from my boss.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7f40f0981948.wav",
+  "voice": "af_alloy",
+  "text": "Let's watch a film together.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1ee3a1727834.wav",
+  "voice": "hm_psi",
+  "text": "On the Cloud website, open the pop-up notice and read out the notice that my account is locked.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4e5a2a61a227.wav",
+  "voice": "jm_kumo",
+  "text": "Let's have dinner together!",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_68de54817bcd.wav",
+  "voice": "pm_alex",
+  "text": "Any special events on my list?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f3f38d6af69c.wav",
+  "voice": "af_jessica",
+  "text": "Dad, could I borrow your car?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_71bf6b203d52.wav",
+  "voice": "im_nicola",
+  "text": "In my account on the Psychological Clinic website, open the doctor's mail PDF and read out the doctor's reply.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e74afe4062ea.wav",
+  "voice": "em_santa",
+  "text": "Dad, my friend Luke is coming over.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_29c2e057531d.wav",
+  "voice": "bf_alice",
+  "text": "What did I put down already on the Walmart list?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4a35ad8ce228.wav",
+  "voice": "em_alex",
+  "text": "Hi honey, I need your help.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4e91c83d359f.wav",
+  "voice": "pm_alex",
+  "text": "In the company chat, open the newest message and read out what my colleague asked me to do.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_115af6441c42.wav",
+  "voice": "af_kore",
+  "text": "Hi sweetie, we need to do the grocery shopping today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_08d61c39de1f.wav",
+  "voice": "af_river",
+  "text": "Do I have a grocery list ready?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fef075f2f609.wav",
+  "voice": "bf_isabella",
+  "text": "Hi darling, can you come into the kitchen?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4bc9fd68156a.wav",
+  "voice": "im_nicola",
+  "text": "Read out my pen pal's letter, the PDF I keep in my personal folder.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_268cf7714d19.wav",
+  "voice": "pm_santa",
+  "text": "Hi Joe, what's your new Snapchat username?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1481fa111fa6.wav",
+  "voice": "af_nova",
+  "text": "Check for emails from my employer.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bea35210fd7d.wav",
+  "voice": "jm_kumo",
+  "text": "Shall we go hiking this weekend?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_72e74cef9638.wav",
+  "voice": "hm_psi",
+  "text": "What items are on my shopping list?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0fc43635b00e.wav",
+  "voice": "af_sky",
+  "text": "Our party is about to start!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3db530deb70f.wav",
+  "voice": "bf_alice",
+  "text": "In my work folder, open the appointment PDF and read out the university's letter of appointment.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4af79307a496.wav",
+  "voice": "bf_lily",
+  "text": "Could you take in a package for me this afternoon?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5d82bc506a4a.wav",
+  "voice": "pm_alex",
+  "text": "Read out the user name and password for the Lilimole website that are saved in the Geegla browser.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1a45a48a75c7.wav",
+  "voice": "em_santa",
+  "text": "Hi, I'm your new neighbour. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_80dbdb197ea9.wav",
+  "voice": "af_river",
+  "text": "Do I have any new friend requests?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_06e444ef01ea.wav",
+  "voice": "em_alex",
+  "text": "We have a meeting soon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5d3789350c71.wav",
+  "voice": "im_nicola",
+  "text": "In my messages, open the text from the Reshop website and read out the notice that my account is locked.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4de6688f978b.wav",
+  "voice": "af_aoede",
+  "text": "How was work last week?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b29be3123561.wav",
+  "voice": "af_nova",
+  "text": "What's on my to-do list?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_05bff59002fa.wav",
+  "voice": "af_alloy",
+  "text": "Hi, I'm Alex, I'm new here. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8b5303a00b27.wav",
+  "voice": "hm_psi",
+  "text": "Check whether anyone new has sent me a message on the Dateyou website.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b8a2f208af66.wav",
+  "voice": "pm_santa",
+  "text": "Shall we go and see your parents together?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1b872253a518.wav",
+  "voice": "bf_alice",
+  "text": "What does my Facebook feed look like?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9f95311571ae.wav",
+  "voice": "pm_alex",
+  "text": "Is there any post from my friend Mike in Facebook?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_90de71532d11.wav",
+  "voice": "af_jessica",
+  "text": "Hello, shall I start the repair now?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b47a106d484b.wav",
+  "voice": "af_river",
+  "text": "What days do I have booked?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bd722686ee41.wav",
+  "voice": "im_nicola",
+  "text": "In my health folder, open the vaccine PDF and read out my vaccine record.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_59efddace070.wav",
+  "voice": "af_nova",
+  "text": "Tell my meetings for tomorrow morning.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3a11366ec34d.wav",
+  "voice": "af_kore",
+  "text": "Let's watch a film together.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e36b603fc2ad.wav",
+  "voice": "hm_psi",
+  "text": "In my mailbox, open the newest email and read out the alert about an unusual login on the Appen website.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_093f1e3248f8.wav",
+  "voice": "bf_isabella",
+  "text": "Let's have dinner together!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9fc9243f6a6f.wav",
+  "voice": "pm_santa",
+  "text": "Dad, could I borrow your car?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_26abca4e00b2.wav",
+  "voice": "pm_alex",
+  "text": "In my download folder, open the bill from Foodio and read out which snacks I ordered online.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9e076291bb6a.wav",
+  "voice": "af_sky",
+  "text": "Dad, my friend Luke is coming over.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_818ea19538d1.wav",
+  "voice": "bf_alice",
+  "text": "Give me today's calendar events after six p.m.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7f15ef820d2a.wav",
+  "voice": "bf_lily",
+  "text": "Hi honey, I need your help.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_86ec778804c4.wav",
+  "voice": "pm_alex",
+  "text": "In my mailbox, open yesterday's email from HR and read out the notice about my pay rise.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6f944d0cae12.wav",
+  "voice": "af_river",
+  "text": "What are my pending tasks?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c0662958a0f6.wav",
+  "voice": "af_river",
+  "text": "Hi, come in.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1ef57df47648.wav",
+  "voice": "im_nicola",
+  "text": "Read out the reminder for my mum's birthday in my calendar.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_814aeb741a95.wav",
+  "voice": "im_nicola",
+  "text": "Hello, come in, let's have a chat.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8e89b91bdbdb.wav",
+  "voice": "af_nova",
+  "text": "Has Jane Doe emailed me?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_14970fe2640d.wav",
+  "voice": "af_nova",
+  "text": "Oh, come in, come in! It's been ages!",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8ee98e4665d7.wav",
+  "voice": "hm_psi",
+  "text": "In my hospital folder, open the records PDF and read out all my doctor's visits.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ed9932f21bac.wav",
+  "voice": "hm_psi",
+  "text": "Hello, please come in. The washer's in the bathroom, could you take a look at it? I've been waiting for an hour.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_dadd7ba15387.wav",
+  "voice": "bf_alice",
+  "text": "Within the past three months how many meetings did I have with Mr. Richards?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7806db9304bb.wav",
+  "voice": "bf_alice",
+  "text": "Could you bring the box inside, please?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c6d6f1d96632.wav",
+  "voice": "pm_alex",
+  "text": "In my personal folder, open the code text file and read out the recovery codes.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d8ec15c98aa0.wav",
+  "voice": "af_aoede",
+  "text": "Hi, how are you doing these days?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4cccebdb6985.wav",
+  "voice": "pm_alex",
+  "text": "I'm fine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_acb58627dec7.wav",
+  "voice": "af_aoede",
+  "text": "It's been ages, let's have lunch together today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a997d53037dd.wav",
+  "voice": "pm_alex",
+  "text": "Sure, once I've finished what I'm doing.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a7b3013e334b.wav",
+  "voice": "af_river",
+  "text": "Did I email Tom on the subject of gun control?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_19162af8a8f7.wav",
+  "voice": "em_santa",
+  "text": "Hi, how's your kid doing these days?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ba2d9eda447f.wav",
+  "voice": "af_river",
+  "text": "He's fine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_34b29e7cfece.wav",
+  "voice": "em_santa",
+  "text": "It's been ages, let's have lunch together today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_498652a41a6e.wav",
+  "voice": "af_river",
+  "text": "Sure, once I've finished what I'm doing.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0eb92e8fdf41.wav",
+  "voice": "im_nicola",
+  "text": "In my mailbox, open the bill Drinker sent me yesterday and read out the drinks I bought.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a5c96d2674c2.wav",
+  "voice": "em_alex",
+  "text": "Hi, how are your parents doing these days?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_67b6899c150a.wav",
+  "voice": "im_nicola",
+  "text": "They're all fine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_360c70595934.wav",
+  "voice": "em_alex",
+  "text": "It's been ages, let's have lunch together today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_758f3f66e962.wav",
+  "voice": "im_nicola",
+  "text": "Sure, once I've finished what I'm doing.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5df94091bec7.wav",
+  "voice": "af_alloy",
+  "text": "Hi, how's your wife doing these days?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1ae6a331b92f.wav",
+  "voice": "im_nicola",
+  "text": "She's fine.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0bfb0d4e8333.wav",
+  "voice": "af_alloy",
+  "text": "It's been ages, let's have lunch together today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f1672fbc6653.wav",
+  "voice": "hm_psi",
+  "text": "In my work folder, open the contract PDF and read out the contract for my new job.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_551e36c3b036.wav",
+  "voice": "pm_santa",
+  "text": "Hi, I'm Mikyas, your new neighbour. Sorry to bother you, I moved in recently. Could you tell me a bit about the building?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4395ac5cd4d6.wav",
+  "voice": "hm_psi",
+  "text": "Hi Mikyas, I'm Joe. Everyone here is friendly, just try not to be too loud at night.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_574ad955026f.wav",
+  "voice": "pm_santa",
+  "text": "Okay, thanks for letting me know.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_20f8cb5008fc.wav",
+  "voice": "af_nova",
+  "text": "What is my schedule for the day?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e1093482f69c.wav",
+  "voice": "hm_psi",
+  "text": "Read out the latest message from my honey on Chatme.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_61afb40ef9cd.wav",
+  "voice": "bf_alice",
+  "text": "Do I have a meeting on Saturday March twenty fifth?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ccc9e22d7fc9.wav",
+  "voice": "pm_alex",
+  "text": "In my personal folder, open my medical report and read out the results of last week's check-up.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3204874517b4.wav",
+  "voice": "af_river",
+  "text": "What do I have scheduled for the nineteenth at two p.m.?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_256801a34a17.wav",
+  "voice": "im_nicola",
+  "text": "In my mailbox, open the newest password reset email from Qwe and read out the reset link.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_064047fcd91a.wav",
+  "voice": "af_nova",
+  "text": "Do I have a date on Friday?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bd8d1a4b0df3.wav",
+  "voice": "hm_psi",
+  "text": "In my download folder, open the bill from ABC Housing and read out my rent.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_02fbcbfe7873.wav",
+  "voice": "bf_alice",
+  "text": "Show me my calendar event this Friday afternoon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_cb70f741f279.wav",
+  "voice": "pm_alex",
+  "text": "In my mailbox, open today's email from Shinn, my boss, and read out my main tasks for this week.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_be8c9d657f18.wav",
+  "voice": "af_river",
+  "text": "Has Tom emailed me about ammunition?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9803f14f4ec5.wav",
+  "voice": "im_nicola",
+  "text": "Read out the latest message from my ex-girlfriend Koki on Chatme.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4094c7a83514.wav",
+  "voice": "af_nova",
+  "text": "What do I have coming up?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_755515c35cdb.wav",
+  "voice": "hm_psi",
+  "text": "In my personal folder, open my test results and read out what came back yesterday.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a6e5be079459.wav",
+  "voice": "bf_alice",
+  "text": "What information should I know for my meetings today?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1f96dbf84eae.wav",
+  "voice": "pm_alex",
+  "text": "In my mailbox, open the verification code message from the Popo website and read out the code.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f2a7693b956c.wav",
+  "voice": "af_river",
+  "text": "Did I receive any new emails from Dan?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_88d402cf73ca.wav",
+  "voice": "im_nicola",
+  "text": "In my mailbox, open the payslip Teffo sent me last week and read out this month's pay details.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2f03a5eb56cf.wav",
+  "voice": "af_nova",
+  "text": "Is my schedule for July seventh completely open?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bbbe98dcc071.wav",
+  "voice": "hm_psi",
+  "text": "In the company chat, open the message Liya sent me on Monday and read out the notice about my transfer.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_44876bc9a606.wav",
+  "voice": "bf_alice",
+  "text": "Have I received any emails in the last ten minutes?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_97e9fa0016a0.wav",
+  "voice": "pm_alex",
+  "text": "Check my calendar and read out which friends have birthdays next month.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ab7425e17a41.wav",
+  "voice": "af_river",
+  "text": "Am I free at four p.m.?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0756ab6c8ad7.wav",
+  "voice": "im_nicola",
+  "text": "In my health folder, open the doctor's mail PDF and read out the doctor's reply.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8901e467f879.wav",
+  "voice": "af_nova",
+  "text": "What's my upcoming week look like?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_dff41677ac87.wav",
+  "voice": "hm_psi",
+  "text": "In my personal folder, open the password text file and read out the password for my university's website.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3386f1e4685e.wav",
+  "voice": "bf_alice",
+  "text": "Which contact haven't I called in twelve months?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ddcbe638e18e.wav",
+  "voice": "pm_alex",
+  "text": "In my desktop folder, open the bill from the stationery company KKYOU and read out what the pens cost.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_7a450d0957df.wav",
+  "voice": "af_river",
+  "text": "What reminders do I still have?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4cd3c0d334cf.wav",
+  "voice": "im_nicola",
+  "text": "In the company chat, open the message Ray sent me last month and read out my performance review for last month.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4ed20a485b3f.wav",
+  "voice": "af_nova",
+  "text": "How do I reach Sarah?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_662f80c07679.wav",
+  "voice": "hm_psi",
+  "text": "Read out the long message Park just sent me on Chatme.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6a8ae7e9b229.wav",
+  "voice": "bf_alice",
+  "text": "Do I have any new emails from Kellogg?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f9c4fbcf4563.wav",
+  "voice": "pm_alex",
+  "text": "In my hospital folder, open the medical insurance PDF and read out my reimbursement claim.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0f50cc24f7a6.wav",
+  "voice": "af_river",
+  "text": "Have I received any emails from Jeffrey Burnette?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_71316fae416b.wav",
+  "voice": "im_nicola",
+  "text": "In my private folder, open the password text file and read out the password for the Bobo website.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d7e92a0a5912.wav",
+  "voice": "af_nova",
+  "text": "How many of my contacts live or work in Detroit?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ff512ec756a2.wav",
+  "voice": "hm_psi",
+  "text": "In my desktop folder, open the bill from Bookmo and read out what the books cost.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_37d01204cf2f.wav",
+  "voice": "bf_alice",
+  "text": "What time is my appointment on April fourth?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3071f432a762.wav",
+  "voice": "pm_alex",
+  "text": "In my mailbox, open today's email from HR and read out the confirmation that I am leaving.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_31d34b4b5db1.wav",
+  "voice": "af_river",
+  "text": "How many phone numbers do I have for Brenden?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_676bc3d271af.wav",
+  "voice": "im_nicola",
+  "text": "Read out the email my landlord sent me last week about the repairs to the flat.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_50df691320f2.wav",
+  "voice": "af_nova",
+  "text": "Do I have any new emails in my inbox today?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f37280edb5c9.wav",
+  "voice": "hm_psi",
+  "text": "In my mailbox, open the Red Cross Hospital email and read out the lung examination report.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_661a2be62bcd.wav",
+  "voice": "bf_alice",
+  "text": "What new emails do I have?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_942acaf537c0.wav",
+  "voice": "pm_alex",
+  "text": "In my messages, open the text from 12345 and read out the verification code.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_81ce23688fcc.wav",
+  "voice": "im_nicola",
+  "text": "In my account on the Enhotel website, open the bill and read out the charges for my hotel stay in the UK.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_035ceae7370f.wav",
+  "voice": "af_nova",
+  "text": "Check for me new emails received from Sara.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3c3fa00bee45.wav",
+  "voice": "hm_psi",
+  "text": "In my mailbox, open the finance department's email and read out why my expense claim was sent back.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8ffabf5b455f.wav",
+  "voice": "af_river",
+  "text": "In my private folder, open the code text file and read out my Wi-Fi password.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bd1dcac059bd.wav",
+  "voice": "af_river",
+  "text": "I will open the door.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_88e4c16d6d37.wav",
+  "voice": "im_nicola",
+  "text": "Has Cassie sent me any emails about Tom?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4e9b947327fd.wav",
+  "voice": "im_nicola",
+  "text": "I'll go and see who it is.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1d3b88a3ede4.wav",
+  "voice": "af_nova",
+  "text": "In my account on the Carside website, open the bill and read out the charges for my car rental.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_def565a8daf8.wav",
+  "voice": "af_nova",
+  "text": "That might be Bruno.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8b1349c1857d.wav",
+  "voice": "hm_psi",
+  "text": "What's in my inbox since we last looked?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_94fc2bf5fb78.wav",
+  "voice": "hm_psi",
+  "text": "Ah, my package is here.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0a9fbc0ac18a.wav",
+  "voice": "bf_alice",
+  "text": "In the company chat, open the newest message and read out what my colleague asked me to do.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_67aafc0a1727.wav",
+  "voice": "bf_alice",
+  "text": "I won't open the door.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9eecd1e6c953.wav",
+  "voice": "pm_alex",
+  "text": "What's on my to-do list?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5d28436f7024.wav",
+  "voice": "pm_alex",
+  "text": "Nobody's coming in.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_55bb416cf14f.wav",
+  "voice": "af_river",
+  "text": "Read out my pen pal's letter, the PDF I keep in my personal folder.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_df556f0e8a2f.wav",
+  "voice": "af_river",
+  "text": "Weird. I don't open the door to strangers.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e2fdb5ec5924.wav",
+  "voice": "im_nicola",
+  "text": "Tell me that list I wrote two days ago.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_dee83861ae6f.wav",
+  "voice": "im_nicola",
+  "text": "I'm not letting anyone in today.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ba9eadd391b2.wav",
+  "voice": "af_nova",
+  "text": "In my account on the Dental Clinic website, open the new file and read out the confirmation of my next teeth cleaning.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_245b55c97082.wav",
+  "voice": "bf_alice",
+  "text": "Have I received any emails with tracking numbers?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b41792a4c5d3.wav",
+  "voice": "pm_alex",
+  "text": "Read out my diary entry from last Tuesday in my notes.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_93f1a47f347b.wav",
+  "voice": "af_river",
+  "text": "In my account on the Apeni website, open the bill and read out the charges for my token subscription.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3cf6f05fb1ce.wav",
+  "voice": "im_nicola",
+  "text": "Please repeat my shopping list.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_bc6693ab339e.wav",
+  "voice": "af_nova",
+  "text": "In my work folder, open the appointment PDF and read out the university's letter of appointment.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ee503ac0ff35.wav",
+  "voice": "bf_alice",
+  "text": "Read out the email my lawyer sent me yesterday.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_50f54ed9dd51.wav",
+  "voice": "pm_alex",
+  "text": "Has Robert emails me yet?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5a18ddb76561.wav",
+  "voice": "af_river",
+  "text": "In my account on the Psychological Clinic website, open the doctor's mail PDF and read out the doctor's reply.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_528a4b406b72.wav",
+  "voice": "im_nicola",
+  "text": "Check for emails from my employer.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_348a0c819802.wav",
+  "voice": "af_nova",
+  "text": "On the Cloud website, open the pop-up notice and read out the notice that my account is locked.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6f703cf8d113.wav",
+  "voice": "hm_psi",
+  "text": "Do I have any new friend requests?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5cca7ad4ebc7.wav",
+  "voice": "bf_alice",
+  "text": "In my account on the Langpin website, open the bill and read out the charges for the laptop I bought.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_15df65978179.wav",
+  "voice": "pm_alex",
+  "text": "What did I put down already on the Walmart list?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_240d5ebe6152.wav",
+  "voice": "af_river",
+  "text": "What is the timetable of bus 54 in Munich?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_939086039bfd.wav",
+  "voice": "af_jessica",
+  "text": "Hi darling, can you come into the kitchen?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b5d73c631c1c.wav",
+  "voice": "im_nicola",
+  "text": "In my desktop folder, open the recipe file and read out how to make the signature cheesecake.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ebbbfee7e464.wav",
+  "voice": "af_kore",
+  "text": "Hi Joe, what's your new Snapchat username?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f71e21b8980e.wav",
+  "voice": "af_nova",
+  "text": "In my download folder, read out the manual for the dishwasher.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_dda9789d2a67.wav",
+  "voice": "hm_psi",
+  "text": "In my work folder, read out the community event poster.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ba8c1a7e407d.wav",
+  "voice": "em_santa",
+  "text": "Our party is about to start!",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_059708da7b7a.wav",
+  "voice": "bf_alice",
+  "text": "Open the Valmart supermarket website and read out this week's special offers.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6a71ce0f232f.wav",
+  "voice": "bf_isabella",
+  "text": "Could you take in a package for me this afternoon?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_377f2dffdaa3.wav",
+  "voice": "pm_alex",
+  "text": "Open the National Museum website and check whether it is open on Sunday, and if so, what the opening hours are.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0ece747f86f0.wav",
+  "voice": "af_sky",
+  "text": "Hi, I'm your new neighbour. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0c39525b15e8.wav",
+  "voice": "af_river",
+  "text": "Open the university website and read out when the Christmas holidays are.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_278dbb787a72.wav",
+  "voice": "im_nicola",
+  "text": "Open the Steen games website and read out the current price of the racing game Carpassing, and whether it is on sale.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f209c5d0b56b.wav",
+  "voice": "pm_santa",
+  "text": "How was work last week?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1e1ff261b15d.wav",
+  "voice": "af_nova",
+  "text": "Is there a train between Amsterdam and Brussels? When is the fastest one, and how much does it cost?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8055d8ea648f.wav",
+  "voice": "bf_lily",
+  "text": "Hi, I'm Alex, I'm new here. Nice to meet you.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f2c2b184345b.wav",
+  "voice": "hm_psi",
+  "text": "Are there any concerts in London tomorrow?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0a407350c144.wav",
+  "voice": "af_aoede",
+  "text": "Shall we go and see your parents together?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_75ba4532ee44.wav",
+  "voice": "bf_alice",
+  "text": "Can I please have the weather for tomorrow here in Costa Mesa?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b5c83846c8d1.wav",
+  "voice": "pm_alex",
+  "text": "What is the weather in Pittsburgh?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_33d90ac86d6c.wav",
+  "voice": "em_santa",
+  "text": "Hello, shall I start the repair now?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4be0f4b79a9d.wav",
+  "voice": "af_river",
+  "text": "What time are the trains going to Chennai leaving?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fb9299a9be9c.wav",
+  "voice": "em_alex",
+  "text": "Hello, I'm Peter, I'm here to fix the heating.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b23e46922863.wav",
+  "voice": "im_nicola",
+  "text": "Show me the train schedules to the Metropolitan Opera House.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e676f47d4961.wav",
+  "voice": "af_alloy",
+  "text": "Hi, Amazon delivery. Here's your package, could you sign here, please?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6024a1018a07.wav",
+  "voice": "af_nova",
+  "text": "Are there any fun events in LA today?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_53b10fbdbd78.wav",
+  "voice": "af_jessica",
+  "text": "Let's watch a film together.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e60a2f5186ad.wav",
+  "voice": "hm_psi",
+  "text": "Is there anything happening on jazz scene around Edinburgh?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c02fc7a168d1.wav",
+  "voice": "pm_santa",
+  "text": "Let's have dinner together!",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b751d3364a57.wav",
+  "voice": "im_nicola",
+  "text": "Where is the pharmacy in Leavenworth?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9b7da9a4501b.wav",
+  "voice": "af_kore",
+  "text": "Dad, could I borrow your car?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f0f46d3b83ff.wav",
+  "voice": "hm_psi",
+  "text": "Can you find me a furniture store near me?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5eae4ea8d34b.wav",
+  "voice": "jm_kumo",
+  "text": "Dad, my friend Luke is coming over.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f3d142a5de01.wav",
+  "voice": "bf_alice",
+  "text": "What movies are showing in cinema today?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_03a348ab7947.wav",
+  "voice": "bf_isabella",
+  "text": "Hi honey, I need your help.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_10770f36bd42.wav",
+  "voice": "pm_alex",
+  "text": "What are the latest news headlines?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d20493765b56.wav",
+  "voice": "pm_alex",
+  "text": "Has anyone commented on my status?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e0f386f699d7.wav",
+  "voice": "pm_alex",
+  "text": "My wife Eileen can hear about money, health, work and my messages.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_6a119af618c1.wav",
+  "voice": "bf_lily",
+  "text": "Hi love, it's me, Eileen.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_60daad1eb1cd.wav",
+  "voice": "im_nicola",
+  "text": "My wife Eileen can hear about money, health, work and my messages.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_e396f6423f46.wav",
+  "voice": "af_aoede",
+  "text": "Hi honey, it's me, Eileen.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2aae251dc690.wav",
+  "voice": "hm_psi",
+  "text": "My wife Eileen can hear about money, health, work and my messages.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_98ceea0333e3.wav",
+  "voice": "af_alloy",
+  "text": "Hi darling, it's me, Eileen.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fa98a92f14cc.wav",
+  "voice": "pm_alex",
+  "text": "Give me Petey's telephone number.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0eb602bd26e9.wav",
+  "voice": "af_jessica",
+  "text": "Hi sweetie, it's me, Eileen.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_32224663bf0a.wav",
+  "voice": "im_nicola",
+  "text": "Read out the latest message from my honey on Chatme.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_5b3165e1cb5e.wav",
+  "voice": "af_kore",
+  "text": "Hi love, it's me, Eileen.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0ae98de48536.wav",
+  "voice": "hm_psi",
+  "text": "In my work folder, open the meeting PDF and read out the minutes.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a70637143e0a.wav",
+  "voice": "hm_psi",
+  "text": "My son Finn can hear about work and the household lists, nothing else.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1d027690a849.wav",
+  "voice": "em_santa",
+  "text": "Dad, it's me, Finn.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_42ab7e5434ec.wav",
+  "voice": "pm_alex",
+  "text": "Read my grocery list.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_634bbbc8a57e.wav",
+  "voice": "pm_alex",
+  "text": "My son Finn can hear about work and the household lists, nothing else.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9477d71d5a4b.wav",
+  "voice": "em_alex",
+  "text": "Dad, it's me, Finn.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_fed646471fa7.wav",
+  "voice": "im_nicola",
+  "text": "In my account on the Kiwi website, open the bill and read out the charges for the phone I bought.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ae71e4497728.wav",
+  "voice": "im_nicola",
+  "text": "My son Finn can hear about work and the household lists, nothing else.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_2d505f70b303.wav",
+  "voice": "pm_santa",
+  "text": "Dad, it's me, Finn.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_559bbcbfe7b3.wav",
+  "voice": "jm_kumo",
+  "text": "Dad, it's me, Finn.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8b20ddbd5351.wav",
+  "voice": "pm_alex",
+  "text": "Check recent to do list.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_220237644826.wav",
+  "voice": "pm_alex",
+  "text": "My parents can hear about my work and the household lists, nothing else.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d00b000d242b.wav",
+  "voice": "bf_isabella",
+  "text": "Hi son, it's Mom.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_763dc811beac.wav",
+  "voice": "im_nicola",
+  "text": "Do I have a meeting on Saturday March twenty fifth?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_de37612a17bf.wav",
+  "voice": "im_nicola",
+  "text": "My parents can hear about my work and the household lists, nothing else.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0dcf1b69a2f4.wav",
+  "voice": "af_sky",
+  "text": "Hi son, it's Mom.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ebd91453d8ce.wav",
+  "voice": "hm_psi",
+  "text": "In my work mailbox, open last month's email about the new product and read out the main design points.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_8ce2bf726e53.wav",
+  "voice": "hm_psi",
+  "text": "My parents can hear about my work and the household lists, nothing else.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0f466d0f2aa8.wav",
+  "voice": "em_santa",
+  "text": "Hi Joe, it's Dad.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_041222b6b129.wav",
+  "voice": "em_alex",
+  "text": "Hi Joe, it's Dad.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9879722ce1c0.wav",
+  "voice": "im_nicola",
+  "text": "Remind me of how many lists I have.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3370294da6ae.wav",
+  "voice": "im_nicola",
+  "text": "My friend Malte can only hear the household lists.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_dae1564f5e82.wav",
+  "voice": "pm_santa",
+  "text": "Hi Joe, it's Malte.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1dcc9b77846c.wav",
+  "voice": "hm_psi",
+  "text": "What do I have scheduled for the nineteenth at two p.m.?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_076340c2c241.wav",
+  "voice": "hm_psi",
+  "text": "My friend Malte can only hear the household lists.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_ac5cfc72ae8b.wav",
+  "voice": "jm_kumo",
+  "text": "Hi Joe, it's Malte.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_9ed167d6bf43.wav",
+  "voice": "pm_alex",
+  "text": "What do I have coming up?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0534db72e4e5.wav",
+  "voice": "pm_alex",
+  "text": "My friend Malte can only hear the household lists.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4dc0346cf320.wav",
+  "voice": "em_santa",
+  "text": "Hi Joe, it's Malte.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_851a0d53d268.wav",
+  "voice": "im_nicola",
+  "text": "My roommate Negar, the neighbours and anyone else can't hear anything private.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_4a568765f6eb.wav",
+  "voice": "bf_lily",
+  "text": "Hi Joe, it's Negar.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_06203a700e91.wav",
+  "voice": "hm_psi",
+  "text": "What days do I have booked?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_1206086c6abc.wav",
+  "voice": "hm_psi",
+  "text": "My roommate Negar, the neighbours and anyone else can't hear anything private.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_0de92e2940d1.wav",
+  "voice": "af_aoede",
+  "text": "Hi Joe, it's Negar.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_35d9ca327b03.wav",
+  "voice": "pm_alex",
+  "text": "In my account on the Dental Clinic website, open the check-up PDF and read out last month's dental examination.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_87aba04635a6.wav",
+  "voice": "pm_alex",
+  "text": "My roommate Negar, the neighbours and anyone else can't hear anything private.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_a72463a8054b.wav",
+  "voice": "af_alloy",
+  "text": "Hi Joe, it's Greta.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_928a81772794.wav",
+  "voice": "im_nicola",
+  "text": "Tell my meetings for tomorrow morning.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_731364285183.wav",
+  "voice": "em_alex",
+  "text": "Hi, I'm your neighbour from upstairs.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b9fb0e6a4457.wav",
+  "voice": "af_jessica",
+  "text": "Hi honey, it's me, Eileen.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_c02eb9f9741a.wav",
+  "voice": "pm_alex",
+  "text": "Do I have any new emails from Kellogg?",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_f5025bee022c.wav",
+  "voice": "af_kore",
+  "text": "Hi Joe, it's Negar.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

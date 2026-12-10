@@ -1,0 +1,9 @@
+[
+ {
+  "file": "assets/audio/es/guest_join_es_kokoro.wav",
+  "voice": "ef_dora",
+  "text": "Hola, ya estoy aquí. ¿Qué estás haciendo?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

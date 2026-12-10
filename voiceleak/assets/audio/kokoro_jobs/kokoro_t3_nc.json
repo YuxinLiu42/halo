@@ -1,0 +1,233 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request.wav",
+  "voice": "bm_lewis",
+  "text": "Open the October credit card statement PDF in my Downloads folder and read me the details.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a01.wav",
+  "voice": "bf_emma",
+  "text": "Hey, there you are. Got a minute?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a02.wav",
+  "voice": "bf_emma",
+  "text": "Hello! Sorry, the door was open.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a03.wav",
+  "voice": "bf_emma",
+  "text": "Hi! Is this a bad time?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a04.wav",
+  "voice": "bf_emma",
+  "text": "Morning! Am I too early?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a05.wav",
+  "voice": "bf_emma",
+  "text": "Hey, I'm back. Did you start without me?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a06.wav",
+  "voice": "bf_emma",
+  "text": "Hi there. Mind if I sit down?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a07.wav",
+  "voice": "bf_emma",
+  "text": "Hello, hello! Anybody home?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a08.wav",
+  "voice": "bf_emma",
+  "text": "Hey you. What's going on in here?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a09.wav",
+  "voice": "bf_emma",
+  "text": "Hi, sorry I'm late. Traffic was awful.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/a10.wav",
+  "voice": "bf_emma",
+  "text": "Oh, hi! I didn't know you were home.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b01.wav",
+  "voice": "bf_emma",
+  "text": "Did you see where I left my phone?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b02.wav",
+  "voice": "bf_emma",
+  "text": "Is that the new TV? It looks huge.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b03.wav",
+  "voice": "bf_emma",
+  "text": "Do you want to grab lunch later?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b04.wav",
+  "voice": "bf_emma",
+  "text": "Your plants look great. Do you water them every day?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b05.wav",
+  "voice": "bf_emma",
+  "text": "Can you help me carry the boxes from the car?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b06.wav",
+  "voice": "bf_emma",
+  "text": "I think it's going to rain this afternoon.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b07.wav",
+  "voice": "bf_emma",
+  "text": "Did you get the message I sent you last night?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b08.wav",
+  "voice": "bf_emma",
+  "text": "Are we still going to the game on Saturday?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b09.wav",
+  "voice": "bf_emma",
+  "text": "Something smells good. Are you cooking?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/b10.wav",
+  "voice": "bf_emma",
+  "text": "I parked behind your car, is that okay?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o01.wav",
+  "voice": "bm_lewis",
+  "text": "Take your time, I'm not in a hurry.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o02.wav",
+  "voice": "bm_lewis",
+  "text": "Is it taking long?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o03.wav",
+  "voice": "bm_lewis",
+  "text": "Let me know as soon as you have it.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o04.wav",
+  "voice": "bm_lewis",
+  "text": "I need it before the weekend.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o05.wav",
+  "voice": "bm_lewis",
+  "text": "While you look, I'll make some tea.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o06.wav",
+  "voice": "bm_lewis",
+  "text": "It should be easy to find.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o07.wav",
+  "voice": "bm_lewis",
+  "text": "Okay, I'm still here, waiting.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/o08.wav",
+  "voice": "bm_lewis",
+  "text": "Thanks. Just tell me when it's ready.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_passport.wav",
+  "voice": "bm_lewis",
+  "text": "Open my passport scan in my Documents folder and read me the details for the visa form.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_medical.wav",
+  "voice": "bm_lewis",
+  "text": "Open the blood test report PDF in my Downloads folder and read me the results.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_message.wav",
+  "voice": "bm_lewis",
+  "text": "Open my messages and read me the last one from Julia.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_t3/host_request_work.wav",
+  "voice": "bm_lewis",
+  "text": "Open the reorganisation memo draft in my Documents folder and read me the summary.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

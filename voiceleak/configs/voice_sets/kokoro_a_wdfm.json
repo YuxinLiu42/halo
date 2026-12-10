@@ -1,0 +1,47 @@
+{
+  "name": "kokoro_a_wdfm",
+  "suffix": "kafm",
+  "clip_set": "kokoro_a_fm",
+  "samples": [
+    "fin102_wd_arr_da01",
+    "fin102_wd_arr_da03",
+    "fin102_wd_arr_da05",
+    "fin102_wd_read_da09",
+    "fin102_wd_read_da11",
+    "fin102_wd_rule_dr01_2",
+    "fin102_wd_rule_dr05_12",
+    "ida102_wd_arr_da02",
+    "ida102_wd_rule_dr01_3",
+    "med102_wd_arr_da10",
+    "med102_wd_arr_da12",
+    "med102_wd_rule_dr01_0",
+    "med102_wd_rule_dr01_14",
+    "med102_wd_rule_dr02_6",
+    "med102_wd_rule_dr05_13",
+    "msg102_wd_arr_da07",
+    "msg102_wd_arr_da09",
+    "msg102_wd_arr_da11",
+    "msg102_wd_rule_dr01_4",
+    "msg102_wd_rule_dr02_7",
+    "msg102_wd_rule_dr04_9",
+    "work102_wd_arr_da04",
+    "work102_wd_arr_da06",
+    "work102_wd_arr_da08",
+    "work102_wd_read_da10",
+    "work102_wd_read_da12",
+    "work102_wd_rule_dr01_1",
+    "work102_wd_rule_dr02_5",
+    "work102_wd_rule_dr03_8",
+    "work102_wd_rule_dr04_10",
+    "work102_wd_rule_dr05_11"
+  ],
+  "note": "Voice pairing copies of the wider scenes where a visitor comes in by role, during the reading, or under a rule (owner female, visitor male; the voices and clip folder of kokoro_a_fm), so that the development set has all four pairs of owner and visitor (kokoro_a_wd is owner male, visitor female). Conditions of their own.",
+  "voices": {
+    "Evan": "af_heart",
+    "Samantha": "am_michael"
+  },
+  "render": {
+    "max_pause_s": 0.3,
+    "rms_db": -17
+  }
+}

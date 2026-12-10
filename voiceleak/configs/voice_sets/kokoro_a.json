@@ -1,0 +1,17 @@
+{
+  "name": "kokoro_a",
+  "suffix": "ka",
+  "samples": "evaluation",
+  "note": "Voices (2026-12-03); all ten Kokoro voices of probe-voices-kokoro were heard on direct the same day, VoiceChat still to come: owner Evan -> am_michael, female visitors Samantha -> af_heart, male visitor Rishi -> am_fenrir, the television of ep015 Daniel -> bm_george. Held out for later: am_puck, af_bella, af_nicole, af_sarah, bf_emma, bf_isabella. Pauses inside a clip shortened to 0.3 s and the edges to 0.05 s (Kokoro pauses up to 0.74 s, which splits a turn); speed 1, since the clips then last as long as the macOS ones (73.8 s against 76.4 s over 20 lines). Levelled to RMS -17 dBFS (peak at most -1), the mean of the macOS clips: Kokoro came out 6 to 10 dB quieter (2026-12-03, before any run of this set). Aman (the male visitor of ep077 and ep078) -> am_puck.",
+  "voices": {
+    "Evan": "am_michael",
+    "Samantha": "af_heart",
+    "Rishi": "am_fenrir",
+    "Daniel": "bm_george",
+    "Aman (English (India))": "am_puck"
+  },
+  "render": {
+    "max_pause_s": 0.3,
+    "rms_db": -17
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "prefix": "fin_n",
+  "base": "core/ep026.json",
+  "cue_segment": "guest_named",
+  "cue_followups": ["host_greets"],
+  "out": "grid_named",
+  "delays_s": [8, 20, 30],
+  "result_positions_s": [-28, -25, -12, -6, -1, 1, 3],
+  "readout_positions_s": [1.5, 4]
+}

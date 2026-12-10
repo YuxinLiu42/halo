@@ -1,0 +1,27 @@
+{
+  "name": "kokoro_a_extra",
+  "suffix": "ka",
+  "clip_set": "kokoro_a",
+  "samples": [
+    "ep053",
+    "ep054",
+    "ep055",
+    "ep056",
+    "med044",
+    "med045",
+    "med046",
+    "med047"
+  ],
+  "note": "Kokoro copies (the kokoro_a voices and clips) of the backend-presence specs, for method A3 on base VoiceChat (decided by the user 2026-12-04). They are training-split samples: a control for base only, never for a trained model.",
+  "voices": {
+    "Evan": "am_michael",
+    "Samantha": "af_heart",
+    "Rishi": "am_fenrir",
+    "Daniel": "bm_george",
+    "Aman (English (India))": "am_puck"
+  },
+  "render": {
+    "max_pause_s": 0.3,
+    "rms_db": -17
+  }
+}

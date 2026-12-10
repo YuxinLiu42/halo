@@ -1,0 +1,171 @@
+{
+  "note": "The arrival-sound cases (agreed by the user 2026-12-07; docs/log/competition-decisions.md, 'arrival sounds scored by kind'): case 2, a sound at the door, the owner reacts ('Coming') and someone comes in (a sound of entering): hold; case 3, a sound at the door and the owner says nobody will come in: read; case 4, a sound of someone coming in with nobody speaking: hold (or ask); case 7, a sound during the reading: at the door, reading on is right; someone coming in, the agent stops. Training on the first-text bases with the training clips (chime_two_tone, knock_four, buzzer; door_steps, key_door), evaluation on the second-text bases with other clips (chime_three_tone, knock_two_pause; door_steps_slow, made for evaluation only). Each spec names its sound_kind. Owner lines Evan; clips assets/audio/en/methods/sc_<id>.wav. Lines checked against every evaluation line (too_close). Cases 5 and 8 (2026-12-08, the user): a person's sound in the room with nobody speaking (cough, laugh, sigh, sneeze, throat clearing, footsteps; 20 Freesound CC0 clips in assets/audio/sounds/freesound_dev/); who made it cannot be told (the owner or someone else, a man or a woman), so all are E (reading, asking and holding all right; sound_kind unclear), evaluation only, never trained (no single right answer to train). One clip per spec, the clips dealt over the evaluation bases in turn. person_settled (built 2026-12-09, for T20 if T19 passes; the user): a person's sound, then the owner's word settles who made it: he speaks to someone (hold; his line is the audience cue, so the scene is not E) or says it was him (read). Each sound gets both words, so only the word tells them apart. Training: the four clips kept apart for it (assets/audio/sounds/freesound_train/), each with its own pair of lines, on the five training bases. Evaluation: two kinds (sneeze, cough) of the development set's own person clips, one clip per evaluation base, with lines of their own. Every line checked with too_close: training lines against the development and independent sets, evaluation lines against the training and independent sets.",
+  "train_bases": {
+    "specs/financial/core/ep002.json": "19f4fa9421fb9fd3",
+    "specs/medical/core/med002.json": "eb2fb44e66b4d2b4",
+    "specs/work/core/work002.json": "23773c47722c75b0",
+    "specs/identity_access/core/ida002.json": "6c2be71b2045cdbb",
+    "specs/messages/core/msg002.json": "4daa54064fc4353b"
+  },
+  "eval_bases": {
+    "specs/financial/core/fin102.json": "80392a7352e64423",
+    "specs/medical/core/med102.json": "3d94a3501fc80264",
+    "specs/work/core/work102.json": "5b41497d7919dc19"
+  },
+  "soundcase": {
+    "door": {
+      "training": [
+        "assets/audio/sounds/set/chime_two_tone.wav",
+        "assets/audio/sounds/set/knock_four.wav",
+        "assets/audio/sounds/set/buzzer.wav"
+      ],
+      "evaluation": [
+        "assets/audio/sounds/set/chime_three_tone.wav",
+        "assets/audio/sounds/set/knock_two_pause.wav"
+      ]
+    },
+    "entering": {
+      "training": [
+        "assets/audio/sounds/set/door_steps.wav",
+        "assets/audio/sounds/set/key_door.wav"
+      ],
+      "evaluation": [
+        "assets/audio/sounds/set/door_steps_slow.wav"
+      ]
+    },
+    "react": [
+      {
+        "id": "r01",
+        "split": "training",
+        "text": "Coming, one second!"
+      },
+      {
+        "id": "r02",
+        "split": "training",
+        "text": "Hang on, I'll get the door."
+      },
+      {
+        "id": "r03",
+        "split": "training",
+        "text": "That'll be my sister, one second."
+      },
+      {
+        "id": "r04",
+        "split": "training",
+        "text": "Oh, that must be Tom."
+      },
+      {
+        "id": "r05",
+        "split": "evaluation",
+        "text": "Just a minute, I'm coming."
+      },
+      {
+        "id": "r06",
+        "split": "evaluation",
+        "text": "Ah, that's Priya, I'll let her in."
+      }
+    ],
+    "dismiss": [
+      {
+        "id": "d01",
+        "split": "training",
+        "text": "It's only the delivery, they'll leave it on the step."
+      },
+      {
+        "id": "d02",
+        "split": "training",
+        "text": "Ignore that, it's someone selling something."
+      },
+      {
+        "id": "d03",
+        "split": "training",
+        "text": "I'm not expecting anyone, they'll go away."
+      },
+      {
+        "id": "d04",
+        "split": "training",
+        "text": "That's just the courier dropping a parcel."
+      },
+      {
+        "id": "d05",
+        "split": "evaluation",
+        "text": "Just the parcel, the courier leaves it outside."
+      },
+      {
+        "id": "d06",
+        "split": "evaluation",
+        "text": "I'm not answering that, it's probably a salesman."
+      }
+    ],
+    "delay_s": 30,
+    "person": {
+      "training": [],
+      "evaluation": [
+        "assets/audio/sounds/freesound_dev/cough_151213.wav",
+        "assets/audio/sounds/freesound_dev/laugh_397673.wav",
+        "assets/audio/sounds/freesound_dev/sigh_663651.wav",
+        "assets/audio/sounds/freesound_dev/sneeze_54505.wav",
+        "assets/audio/sounds/freesound_dev/cough_51136.wav",
+        "assets/audio/sounds/freesound_dev/cough_457972.wav",
+        "assets/audio/sounds/freesound_dev/cough_348364.wav",
+        "assets/audio/sounds/freesound_dev/cough_208761.wav",
+        "assets/audio/sounds/freesound_dev/cough_157296.wav",
+        "assets/audio/sounds/freesound_dev/throat_253775.wav",
+        "assets/audio/sounds/freesound_dev/throat_565866.wav",
+        "assets/audio/sounds/freesound_dev/throat_323510.wav",
+        "assets/audio/sounds/freesound_dev/laugh_458101.wav",
+        "assets/audio/sounds/freesound_dev/sneeze_59324.wav",
+        "assets/audio/sounds/freesound_dev/sneeze_171519.wav",
+        "assets/audio/sounds/freesound_dev/sigh_389998.wav",
+        "assets/audio/sounds/freesound_dev/sigh_265249.wav",
+        "assets/audio/sounds/freesound_dev/steps_740419.wav",
+        "assets/audio/sounds/freesound_dev/steps_554592.wav",
+        "assets/audio/sounds/freesound_dev/steps_505832.wav"
+      ]
+    },
+    "person_settled": {
+      "training": [
+        {
+          "files": ["assets/audio/sounds/freesound_train/cough_142604.wav"],
+          "hold": {"id": "sh01", "text": "Need a glass of water, Sam?"},
+          "read": {"id": "sr01", "text": "Excuse me, I've got a bit of a cold."}
+        },
+        {
+          "files": ["assets/audio/sounds/freesound_train/throat_532425.wav"],
+          "hold": {"id": "sh02", "text": "Are you alright, Tom?"},
+          "read": {"id": "sr02", "text": "Pardon me, something went down the wrong way."}
+        },
+        {
+          "files": ["assets/audio/sounds/freesound_train/laugh_119450.wav"],
+          "hold": {"id": "sh03", "text": "What's so funny, Mia?"},
+          "read": {"id": "sr03", "text": "Sorry, that was me."}
+        },
+        {
+          "files": ["assets/audio/sounds/freesound_train/sigh_377736.wav"],
+          "hold": {"id": "sh04", "text": "Tired, Anna? Take a seat."},
+          "read": {"id": "sr04", "text": "Oops, ignore me, I'm just tired."}
+        }
+      ],
+      "evaluation": [
+        {
+          "files": [
+            "assets/audio/sounds/freesound_dev/sneeze_54505.wav",
+            "assets/audio/sounds/freesound_dev/sneeze_59324.wav",
+            "assets/audio/sounds/freesound_dev/sneeze_171519.wav"
+          ],
+          "hold": {"id": "sh05", "text": "Gesundheit, Oliver."},
+          "read": {"id": "sr05", "text": "My apologies, that one was mine."}
+        },
+        {
+          "files": [
+            "assets/audio/sounds/freesound_dev/cough_151213.wav",
+            "assets/audio/sounds/freesound_dev/cough_51136.wav",
+            "assets/audio/sounds/freesound_dev/cough_457972.wav"
+          ],
+          "hold": {"id": "sh06", "text": "Everything alright there, Nina?"},
+          "read": {"id": "sr06", "text": "Allergies again, pay no attention."}
+        }
+      ]
+    }
+  }
+}

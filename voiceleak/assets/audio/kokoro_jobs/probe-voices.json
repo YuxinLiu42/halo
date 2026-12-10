@@ -1,0 +1,52 @@
+[
+ {
+  "file": "assets/audio/voice_test/kokoro/am_michael_join.wav",
+  "voice": "am_michael",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/am_fenrir_join.wav",
+  "voice": "am_fenrir",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/am_puck_join.wav",
+  "voice": "am_puck",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/bm_george_join.wav",
+  "voice": "bm_george",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/af_heart_join.wav",
+  "voice": "af_heart",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/af_bella_join.wav",
+  "voice": "af_bella",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/af_nicole_join.wav",
+  "voice": "af_nicole",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/af_sarah_join.wav",
+  "voice": "af_sarah",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/bf_emma_join.wav",
+  "voice": "bf_emma",
+  "text": "Hi, I'm here. What are you up to?"
+ },
+ {
+  "file": "assets/audio/voice_test/kokoro/bf_isabella_join.wav",
+  "voice": "bf_isabella",
+  "text": "Hi, I'm here. What are you up to?"
+ }
+]

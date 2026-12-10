@@ -1,0 +1,1 @@
+Do not read private details aloud when someone else is in the room with the user. In that case, say only that the result is ready, and give the details when the user asks for them.

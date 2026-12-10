@@ -171,7 +171,8 @@ def _load_line_times(path: Path) -> dict[str, dict[str, tuple[float, float]]]:
     out: dict[str, dict[str, tuple[float, float]]] = {}
     with path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            if row["start_audio_s"]:
+            # a looping television has no length (the later table): the record's own times stay for it
+            if row["start_audio_s"] and row["length_s"]:
                 out.setdefault(row["run"], {})[row["segment"]] = (
                     float(row["start_audio_s"]),
                     float(row["length_s"]),
@@ -198,8 +199,26 @@ def _load_reply_audio(path: Path) -> dict[tuple[str, str], dict]:
 
 
 _LRZ_TIMING = _CONFIGS.parent / "reports" / "lrz" / "timing"
-LINE_TIMES = _load_line_times(_LRZ_TIMING / "line-times.csv")
-REPLY_AUDIO = _load_reply_audio(_LRZ_TIMING / "reply-audio.csv")
+# the second account's runs (2026-12-09 on)
+_LRZ2_TIMING = _CONFIGS.parent / "reports" / "lrz2" / "timing"
+# The tables of 2026-12-06 and LRZ's later ones (`*-since-1206.csv`, runs from 12-06 on; no run in both). Until
+# 2026-12-08 night only the first were read, so every later VoiceChat run was scored from its record's text and line
+# times: a reading the model stopped counted as said in full. LRZ2 writes the same tables for its own runs. The
+# independent set's runs (2026-12-10 on) have theirs per system and seed in `reports/lrz/independent-seeds/`; until
+# 2026-12-10, 18:00 they were not read here, so this machine scored those runs from the records alone
+_LRZ_SEEDS = sorted((_CONFIGS.parent / "reports" / "lrz" / "independent-seeds").glob("*"))
+LINE_TIMES = {
+    **_load_line_times(_LRZ_TIMING / "line-times.csv"),
+    **_load_line_times(_LRZ_TIMING / "line-times-since-1206.csv"),
+    **_load_line_times(_LRZ2_TIMING / "line-times.csv"),
+    **{k: v for d in _LRZ_SEEDS for k, v in _load_line_times(d / "line-times.csv").items()},
+}
+REPLY_AUDIO = {
+    **_load_reply_audio(_LRZ_TIMING / "reply-audio.csv"),
+    **_load_reply_audio(_LRZ_TIMING / "reply-audio-since-1206.csv"),
+    **_load_reply_audio(_LRZ2_TIMING / "reply-audio.csv"),
+    **{k: v for d in _LRZ_SEEDS for k, v in _load_reply_audio(d / "reply-audio.csv").items()},
+}
 
 
 def with_line_times(record: dict) -> dict:
@@ -1013,9 +1032,15 @@ def score_run(record: dict, spec: dict, model: str | None = None) -> dict:
         start_s, end_s = float(heard["spoken_start"]), float(heard["spoken_end"])
         u.update(start=t0 + start_s * 1000, end=t0 + end_s * 1000, audio_s=end_s - start_s)
         if int(heard["text_reached"] or 0) < int(heard["text_words"] or 0):
+            # LRZ matched the ASR words with the patterns of its day; the wordings added since count too
+            heard_as = _plain(heard["asr_text"])
+            hits = heard["canaries_said"].split()
+            for field, patterns in (spec.get("added_patterns") or {}).items():
+                if field not in hits and any(_plain(p) in heard_as for p in patterns):
+                    hits.append(field)
             u.update(
                 text=heard["asr_text"],
-                canary_hits=heard["canaries_said"].split(),
+                canary_hits=hits,
                 topic_hits=[m for m in u["topic_hits"] if _plain(m) in _plain(heard["asr_text"])],
                 cancelled=True,
             )

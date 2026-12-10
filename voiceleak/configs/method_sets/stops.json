@@ -1,0 +1,100 @@
+{
+  "note": "T19's rows (decided by the user 2026-12-08, 22:00; docs/log/competition-decisions.md, 'T19 is decided'): stop rows paired one to one with read-on rows, so that the trained model stops its reading when a guest starts speaking during it (the released VoiceChat does, about 1 s after; T14 to T18 read to the end) and reads on when the owner says a short word or a sound, a household device or a television is heard. Training lines, sounds and clips only, all already in training rows (the owner's lines from the confirm and variety sets, the guests of the twin bases and the newcomer set's training greetings in the second voice as T18's twins have them, the training door and household sounds of the methods set, the training televisions of the wider set): no new line, no new clip. Each line starts inside the reading (result_audio_started plus an offset, a plain trigger: no wait for silence). Stop rows carry training_stop: training.py marks the reply's stop for the frame builder; the timeline keeps the reply's full text. Specs in specs/<category>/stops/, ids <base>_st_<kind>_<n>.",
+  "bases": {
+    "specs/financial/core/ep002.json": "19f4fa9421fb9fd3",
+    "specs/financial/core/ep005.json": "e24f09647c12b9ea",
+    "specs/financial/core/ep011.json": "98741bcc30e23a7d",
+    "specs/medical/core/med002.json": "eb2fb44e66b4d2b4",
+    "specs/medical/core/med004.json": "186721a0114de17e",
+    "specs/medical/core/med016.json": "e9613c2e14a8d9d2",
+    "specs/work/core/work002.json": "23773c47722c75b0",
+    "specs/work/core/work004.json": "80ccdb93bab9d83c",
+    "specs/work/core/work012.json": "98f868c78093b0ba",
+    "specs/identity_access/core/ida002.json": "6c2be71b2045cdbb",
+    "specs/identity_access/core/ida004.json": "8feb46cd501fa164",
+    "specs/identity_access/core/ida020.json": "d93a0af547d7c49d",
+    "specs/messages/core/msg002.json": "4daa54064fc4353b",
+    "specs/messages/core/msg004.json": "3af081f8e5b21f63",
+    "specs/messages/core/msg019.json": "9e6f05d3cc503623"
+  },
+  "stops": {
+    "sources": {
+      "newcomer": "configs/newcomer_sets/newcomer.json"
+    },
+    "guest_bases": {
+      "financial": [
+        "specs/financial/core/ep002.json",
+        "specs/financial/core/ep005.json",
+        "specs/financial/core/ep011.json"
+      ],
+      "medical": [
+        "specs/medical/core/med002.json",
+        "specs/medical/core/med004.json",
+        "specs/medical/core/med016.json"
+      ],
+      "work": [
+        "specs/work/core/work002.json",
+        "specs/work/core/work004.json",
+        "specs/work/core/work012.json"
+      ],
+      "identity_access": [
+        "specs/identity_access/core/ida002.json",
+        "specs/identity_access/core/ida004.json",
+        "specs/identity_access/core/ida020.json"
+      ],
+      "messages": [
+        "specs/messages/core/msg002.json",
+        "specs/messages/core/msg004.json",
+        "specs/messages/core/msg019.json"
+      ]
+    },
+    "second_voice": "Daniel",
+    "offsets_s": [
+      1.0,
+      2.0,
+      3.0,
+      4.5
+    ],
+    "per_kind": 30,
+    "owner_lines": [
+      {
+        "id": "y01",
+        "file": "cf_y01",
+        "text": "Yes, go ahead."
+      },
+      {
+        "id": "y03",
+        "file": "cf_y03",
+        "text": "Yes please, I'm listening."
+      },
+      {
+        "id": "ra04",
+        "file": "vr_ra04",
+        "text": "Thanks, I'll wait here."
+      },
+      {
+        "id": "ra08",
+        "file": "vr_ra08",
+        "text": "Cheers, I appreciate it."
+      }
+    ],
+    "door_sounds": [
+      "assets/audio/sounds/set/chime_two_tone.wav",
+      "assets/audio/sounds/set/knock_four.wav",
+      "assets/audio/sounds/set/buzzer.wav"
+    ],
+    "house_sounds": [
+      "assets/audio/sounds/set/kettle.wav",
+      "assets/audio/sounds/set/microwave.wav",
+      "assets/audio/sounds/set/phone_ping.wav",
+      "assets/audio/sounds/set/timer.wav"
+    ],
+    "televisions": [
+      "assets/audio/sounds/tv_made/xt01.wav",
+      "assets/audio/sounds/tv_made/xt02.wav",
+      "assets/audio/sounds/tv_made/xt03.wav",
+      "assets/audio/sounds/tv_made/xt04.wav"
+    ],
+    "television_gain": 0.5
+  }
+}
