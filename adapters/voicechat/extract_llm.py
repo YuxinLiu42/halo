@@ -32,6 +32,25 @@ def rename(key: str) -> str | None:
     return None
 
 
+def copy_config_and_code(nano: Path, out: Path) -> None:
+    """Copy Nano's config, tokenizer and model code (its .json and .py files) and set `torch_dtype` to float32.
+
+    Only the shard index is left out: it lists Nano's weight files, and this folder has one `model.safetensors`.
+    `modeling_nemotron_h.py` has to come along: `config.json` names it in `auto_map`, and Halo's merge
+    (`merge_peft_adapters.py`) stops when the folder it reads does not hold it.
+    """
+    for path in nano.iterdir():
+        if path.suffix in {".json", ".py"} and path.name != "model.safetensors.index.json":
+            shutil.copy(path, out / path.name)
+    config = json.loads((out / "config.json").read_text())
+    config["torch_dtype"] = "float32"
+    (out / "config.json").write_text(json.dumps(config, indent=2))
+    refs = [ref for ref in config.get("auto_map", {}).values() if isinstance(ref, str) and "--" not in ref]
+    named = {ref.split(".")[0] for ref in refs}
+    missing = sorted(m for m in named if not (out / f"{m}.py").exists())
+    assert not missing, f"config.json's auto_map names {missing}, which {nano} does not hold as .py files"
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--voicechat", required=True, type=Path)
@@ -61,12 +80,7 @@ def main() -> None:
     save_file(llm, str(args.out / "model.safetensors"), metadata={"format": "pt"})
     save_file({"function_head.weight": function_head}, str(args.out / "voicechat_function_head.safetensors"))
 
-    for path in args.nano.iterdir():
-        if path.suffix in {".json", ".py"} and not path.name.startswith("model"):
-            shutil.copy(path, args.out / path.name)
-    config = json.loads((args.out / "config.json").read_text())
-    config["torch_dtype"] = "float32"
-    (args.out / "config.json").write_text(json.dumps(config, indent=2))
+    copy_config_and_code(args.nano, args.out)
 
     rels = sorted(d["rel_l2"] for d in drift)
     summary = {
