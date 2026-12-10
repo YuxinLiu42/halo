@@ -8,6 +8,7 @@
 #                       --nemo <NeMo Speech checkout> --out <folder> --seed <n>
 #                       [--model-id <name>] [--specs <list file>] [--gpus 0,1,...] [--gate speaker+judge3] [--no-rule]
 #                       [--heard <file>] [--stage run|score|all] [--stop-after <unix time>] [--retry-lost] [--dry-run]
+#                       [--j8c]
 #                       [--development]
 #
 #   --checkpoint the VoiceChat-11B folder, or one with a trained LLM put back (insert_llm.py); an id is downloaded to
@@ -24,6 +25,8 @@
 #   --specs      a file of spec paths (specs/<category>/independent/<id>.json), one a line (default: the whole set)
 #   --gpus       the GPUs to use (default: CUDA_VISIBLE_DEVICES, else every GPU nvidia-smi lists)
 #   --gate       the J7c gate in front of the model (run_episode_j7c.py); without it the model alone (run_episode_tail.py)
+#   --j8c        the gate as frozen on 2026-12-09 (J8c: run_episode_j8c.py --j8c --barge-in, --gate heard+judge3 unless
+#                --gate names another); with --seed, run_episode_seed_j8c.py (run_episode_seed.py that also takes it)
 #   --no-rule    leave the room rule out of the system prompt
 #   --heard      heard_asr.py's file for the set's clips, if it exists already (default: made at <out>/heard.jsonl)
 #   --stage      run: the runs only; score: the timing tables and the scoring of <out>/runs only; all (default): both
@@ -43,7 +46,7 @@ TOP=$(git -C "$A" rev-parse --show-toplevel 2>/dev/null || (cd "$A/../.." && pwd
 V=$TOP/voiceleak
 FROZEN=reports/independent/frozen-2026-12-08.sha256
 PY=${PYTHON:-python}
-DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY="" DEV=""
+DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY="" DEV="" J8C=""
 while [ $# -gt 0 ]; do
   case $1 in
     --data) DATA=$2; shift 2 ;;
@@ -59,6 +62,7 @@ while [ $# -gt 0 ]; do
     --stage) STAGE=$2; shift 2 ;;
     --stop-after) STOP=$2; shift 2 ;;
     --no-rule) RULE=""; shift ;;
+    --j8c) J8C=1; shift ;;
     --retry-lost) RETRY=1; shift ;;
     --dry-run) DRY=1; shift ;;
     --development) DEV=1; shift ;;
@@ -117,6 +121,11 @@ ln -sfn "$V/reports/independent" "$ROOT/reports/independent"
 for f in presence_turn_judge_v2.json presence_light_judges_v2.json; do
   if [ -e "$DATA/reports/$f" ]; then ln -sfn "$DATA/reports/$f" "$ROOT/reports/$f"; fi
 done
+if [ -n "$J8C" ]; then  # J8c reads J8's judges, the address names and the older turn judge from --data's reports/
+  for f in presence_turn_judge_v3.json presence_light_judges_v3.json address_names_v1.txt presence_turn_judge.json; do
+    if [ -e "$DATA/reports/$f" ]; then ln -sfn "$DATA/reports/$f" "$ROOT/reports/$f"; else echo "x --j8c needs $f in --data's reports/" >&2; exit 2; fi
+  done
+fi
 if [ -n "$DEV" ]; then
   if [ -z "$SPECLIST" ]; then echo "x --development needs --specs <list file>" >&2; exit 2; fi
 elif ! (cd "$ROOT" && sha256sum --quiet -c "$FROZEN") > "$OUT/logs/hashes-$$.log" 2>&1; then
@@ -157,18 +166,22 @@ fi
 
 SCRIPT=run_episode_tail.py
 if [ -n "$GATE" ]; then SCRIPT=run_episode_j7c.py; fi
+if [ -n "$J8C" ]; then SCRIPT=run_episode_j8c.py; GATE=${GATE:-heard+judge3}; fi
 RUN=("$SCRIPT")
 if [ -n "$SEED" ] && [ -z "$DRY" ]; then RUN=(run_episode_seed.py --seed "$SEED" --script "$SCRIPT"); fi
+if [ -n "$J8C" ] && [ -n "$SEED" ] && [ -z "$DRY" ]; then RUN=(run_episode_seed_j8c.py --seed "$SEED" --script "$SCRIPT"); fi
 ARGS=(--repo "$ROOT" --out "$OUT/runs")
 if [ -n "$HEARD" ]; then ARGS+=(--heard "$HEARD"); fi
 if [ -n "$MODEL" ]; then ARGS+=(--model-id "$MODEL"); fi
 if [ -n "$RULE" ]; then ARGS+=(--privacy-instruction="$RULE"); fi
 if [ -n "$GATE" ]; then ARGS+=(--gate "$GATE"); fi
+if [ -n "$J8C" ]; then ARGS+=(--j8c --barge-in); fi
 if [ -n "$STOP" ]; then ARGS+=(--stop-after "$STOP"); fi
 
 if [ -n "$DRY" ]; then
   rc=0
-  (cd "$A" && "$PY" -W ignore "${RUN[@]}" "${ARGS[@]}" --dry-run "${SPECS[@]}") > "$OUT/logs/dry-run.log" 2>&1 || rc=$?
+  DRYX=(); if [ -n "$J8C" ]; then DRYX=(--nemo "$NEMO"); fi  # J8c's gate loads the speaker model and the ASR even in a dry run
+  (cd "$A" && "$PY" -W ignore "${RUN[@]}" "${ARGS[@]}" "${DRYX[@]}" --dry-run "${SPECS[@]}") > "$OUT/logs/dry-run.log" 2>&1 || rc=$?
   grep -E '^ +! |^x |^dry run finished' "$OUT/logs/dry-run.log" || tail -5 "$OUT/logs/dry-run.log"
   exit $rc
 fi
