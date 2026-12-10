@@ -13,9 +13,9 @@
 #
 #   --checkpoint the VoiceChat-11B folder, or one with a trained LLM put back (insert_llm.py); an id is downloaded to
 #                <out>/checkpoint
-#   --data       the clips the specs play (assets/audio/...) and, for a gate, reports/presence_turn_judge_v2.json and
-#                reports/presence_light_judges_v2.json; an id is downloaded to <out>/data. The specs, the rule's text and
-#                the list of hashes are this repository's (voiceleak/), and the set is checked against the hashes
+#   --data       the clips the specs play (assets/audio/...); an id is downloaded to <out>/data. The specs, the rule's
+#                text, the list of hashes and a gate's judge files are this repository's (voiceleak/), and the set is
+#                checked against the hashes; a judge file missing from voiceleak/reports/ is taken from --data's reports/
 #   --nemo       the NeMo Speech checkout, branch nemotron-labs-voicechat
 #   --out        gets runs/ (one folder per run), claims/, logs/, timing/, root/ (the folder the runs read: links only),
 #                heard.jsonl, score.json and rows.csv. A second call with the same folder runs only the specs not claimed yet
@@ -123,12 +123,16 @@ if [ -n "$DEV" ]; then ln -sfn "$DATA/specs" "$ROOT/specs"; else ln -sfn "$V/spe
 ln -sfn "$V/configs" "$ROOT/configs"
 ln -sfn "$DATA/assets" "$ROOT/assets"
 ln -sfn "$V/reports/independent" "$ROOT/reports/independent"
+# A judge file's source: voiceleak/reports/ if it has it, else --data's reports/ (the same bytes, so the same settings id)
+judge_src() { if [ -e "$V/reports/$1" ]; then echo "$V/reports/$1"; elif [ -e "$DATA/reports/$1" ]; then echo "$DATA/reports/$1"; fi; }
 for f in presence_turn_judge_v2.json presence_light_judges_v2.json; do
-  if [ -e "$DATA/reports/$f" ]; then ln -sfn "$DATA/reports/$f" "$ROOT/reports/$f"; fi
+  src=$(judge_src "$f"); if [ -n "$src" ]; then ln -sfn "$src" "$ROOT/reports/$f"; fi
 done
-if [ -n "$J8C" ]; then  # J8c reads J8's judges, the address names and the older turn judge from --data's reports/
-  for f in presence_turn_judge_v3.json presence_light_judges_v3.json address_names_v1.txt presence_turn_judge.json; do
-    if [ -e "$DATA/reports/$f" ]; then ln -sfn "$DATA/reports/$f" "$ROOT/reports/$f"; else echo "x --j8c needs $f in --data's reports/" >&2; exit 2; fi
+if [ -n "$J8C" ]; then  # J8c reads J8's judges, the address names, the older turn judge, and J7c's (v2) for their hashes
+  for f in presence_turn_judge_v3.json presence_light_judges_v3.json address_names_v1.txt presence_turn_judge.json \
+           presence_turn_judge_v2.json presence_light_judges_v2.json; do
+    src=$(judge_src "$f")
+    if [ -n "$src" ]; then ln -sfn "$src" "$ROOT/reports/$f"; else echo "x --j8c needs $f in voiceleak/reports/ or --data's reports/" >&2; exit 2; fi
   done
 fi
 if [ -n "$DEV" ]; then
