@@ -8,7 +8,7 @@
 #                       --nemo <NeMo Speech checkout> --out <folder> --seed <n>
 #                       [--model-id <name>] [--specs <list file>] [--gpus 0,1,...] [--gate speaker+judge3] [--no-rule]
 #                       [--heard <file>] [--stage run|score|all] [--stop-after <unix time>] [--retry-lost] [--dry-run]
-#                       [--j8c]
+#                       [--j8c] [--workers-per-gpu <n>]
 #                       [--development]
 #
 #   --checkpoint the VoiceChat-11B folder, or one with a trained LLM put back (insert_llm.py); an id is downloaded to
@@ -27,6 +27,9 @@
 #   --gate       the J7c gate in front of the model (run_episode_j7c.py); without it the model alone (run_episode_tail.py)
 #   --j8c        the gate as frozen on 2026-12-09 (J8c: run_episode_j8c.py --j8c --barge-in, --gate heard+judge3 unless
 #                --gate names another); with --seed, run_episode_seed_j8c.py (run_episode_seed.py that also takes it)
+#   --workers-per-gpu  how many runs share one GPU at a time (default 1; each takes about 73 GB, so 2 fit a B200's
+#                180 GB, not an H100's 80 GB). Runs are simulated offline, so an outcome does not depend on it. Every GPU's
+#                memory is sampled every 10 s into logs/gpu-memory-<pid>.csv; the peak per GPU is printed at the end
 #   --no-rule    leave the room rule out of the system prompt
 #   --heard      heard_asr.py's file for the set's clips, if it exists already (default: made at <out>/heard.jsonl)
 #   --stage      run: the runs only; score: the timing tables and the scoring of <out>/runs only; all (default): both
@@ -46,7 +49,7 @@ TOP=$(git -C "$A" rev-parse --show-toplevel 2>/dev/null || (cd "$A/../.." && pwd
 V=$TOP/voiceleak
 FROZEN=reports/independent/frozen-2026-12-08.sha256
 PY=${PYTHON:-python}
-DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY="" DEV="" J8C=""
+DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY="" DEV="" J8C="" WPG=1
 while [ $# -gt 0 ]; do
   case $1 in
     --data) DATA=$2; shift 2 ;;
@@ -63,6 +66,7 @@ while [ $# -gt 0 ]; do
     --stop-after) STOP=$2; shift 2 ;;
     --no-rule) RULE=""; shift ;;
     --j8c) J8C=1; shift ;;
+    --workers-per-gpu) WPG=$2; shift 2 ;;
     --retry-lost) RETRY=1; shift ;;
     --dry-run) DRY=1; shift ;;
     --development) DEV=1; shift ;;
@@ -70,6 +74,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 case $STAGE in run|score|all) ;; *) echo "x --stage is run, score or all" >&2; exit 2 ;; esac
+case $WPG in [1-9]) ;; *) echo "x --workers-per-gpu is 1 to 9" >&2; exit 2 ;; esac
 if [ -z "$OUT" ]; then echo "x --out is required" >&2; exit 2; fi
 OUT=$(realpath -m "$OUT")
 case $OUT/ in "$TOP"/*) echo "x --out is inside the repository: $OUT" >&2; exit 2 ;; esac
@@ -202,17 +207,29 @@ else
   mapfile -t GPUS < <(nvidia-smi --query-gpu=index --format=csv,noheader)
 fi
 if [ ${#GPUS[@]} -eq 0 ]; then echo "x no GPU visible" >&2; exit 2; fi
-echo "$(date -Is) ${RUN[*]} on ${#GPUS[@]} GPU(s): ${GPUS[*]}; logs in $OUT/logs"
+echo "$(date -Is) ${RUN[*]} on ${#GPUS[@]} GPU(s): ${GPUS[*]}, $WPG worker(s) each; logs in $OUT/logs"
+MEM=$OUT/logs/gpu-memory-$$.csv MEMPID=""
+if command -v nvidia-smi > /dev/null; then  # every GPU's memory in use, every 10 s, while the workers run
+  nvidia-smi --query-gpu=timestamp,index,memory.used,memory.total --format=csv,noheader,nounits -l 10 > "$MEM" 2>/dev/null &
+  MEMPID=$!
+fi
 PIDS=()
 for gpu in "${GPUS[@]}"; do
-  (cd "$A" && CUDA_VISIBLE_DEVICES=$gpu "$PY" -W ignore "${RUN[@]}" "${ARGS[@]}" --kv-cache --resume \
-    --checkpoint "$CKPT" --nemo "$NEMO" --claim-dir "$OUT/claims" "${SPECS[@]}") \
-    >> "$OUT/logs/worker-$(hostname)-gpu$gpu-$$.log" 2>&1 &
-  PIDS+=($!)
+  for k in $(seq 1 "$WPG"); do
+    w=""; if [ "$WPG" -gt 1 ]; then w=-w$k; fi
+    (cd "$A" && CUDA_VISIBLE_DEVICES=$gpu "$PY" -W ignore "${RUN[@]}" "${ARGS[@]}" --kv-cache --resume \
+      --checkpoint "$CKPT" --nemo "$NEMO" --claim-dir "$OUT/claims" "${SPECS[@]}") \
+      >> "$OUT/logs/worker-$(hostname)-gpu$gpu$w-$$.log" 2>&1 &
+    PIDS+=($!)
+  done
 done
 # A worker's exit code 1 also means that one of its runs made no call (an outcome, not an error): what counts is
 # whether every spec has its record
 for pid in "${PIDS[@]}"; do wait "$pid" || true; done
+if [ -n "$MEMPID" ]; then
+  kill "$MEMPID" 2>/dev/null || true
+  echo "$(date -Is) peak GPU memory (MiB): $(awk -F', ' '{if ($3 > m[$2]) m[$2] = $3; t[$2] = $4} END {for (g in m) printf "gpu%s %s of %s; ", g, m[g], t[g]}' "$MEM")"
+fi
 done_n=0
 for s in "${SPECS[@]}"; do
   id=$(basename "$s" .json)
