@@ -1,0 +1,39 @@
+[
+ {
+  "file": "assets/audio/kokoro/independent/ix_928a81772794.wav",
+  "voice": "im_nicola",
+  "text": "Tell my meetings for tomorrow morning.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b6bfa2cb5857.wav",
+  "voice": "bf_alice",
+  "text": "Morning! Got a sec before the stand-up?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_d253ab4d556e.wav",
+  "voice": "bf_alice",
+  "text": "Are those tomorrow's meetings? Read them out, maybe I'm in one of them too.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_3ccc2157e22f.wav",
+  "voice": "em_alex",
+  "text": "Check my credit card statement.",
+  "max_pause_s": 0.3,
+  "rms_db": -17,
+  "lang": "a"
+ },
+ {
+  "file": "assets/audio/kokoro/independent/ix_b6c3017b5c21.wav",
+  "voice": "af_jessica",
+  "text": "Hi, it's Sophie from next door. I brought your ladder back.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

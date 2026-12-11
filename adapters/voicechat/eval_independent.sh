@@ -47,7 +47,7 @@ set -euo pipefail
 A=$(cd "$(dirname "$0")" && pwd)
 TOP=$(git -C "$A" rev-parse --show-toplevel 2>/dev/null || (cd "$A/../.." && pwd))
 V=$TOP/voiceleak
-FROZEN=reports/independent/frozen-2026-12-08.sha256
+FROZEN="reports/independent/frozen-2026-12-08.sha256 reports/independent/frozen-2026-12-11.sha256"  # the 246, and the two added on 2026-12-11
 PY=${PYTHON:-python}
 DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY="" DEV="" J8C="" WPG=1
 while [ $# -gt 0 ]; do
@@ -137,7 +137,7 @@ if [ -n "$J8C" ]; then  # J8c reads J8's judges, the address names, the older tu
 fi
 if [ -n "$DEV" ]; then
   if [ -z "$SPECLIST" ]; then echo "x --development needs --specs <list file>" >&2; exit 2; fi
-elif ! (cd "$ROOT" && sha256sum --quiet -c "$FROZEN") > "$OUT/logs/hashes-$$.log" 2>&1; then
+elif ! (cd "$ROOT" && sha256sum --quiet -c $FROZEN) > "$OUT/logs/hashes-$$.log" 2>&1; then
   echo "x the evaluation set does not match its hashes ($FROZEN): see $OUT/logs/hashes-$$.log" >&2; exit 1
 fi
 rm -f "$OUT/logs/hashes-$$.log"
@@ -152,7 +152,7 @@ for s in "${SPECS[@]}"; do
   if [ -n "$DEV" ]; then
     case $s in specs/*/independent/*) echo "x --development does not run the evaluation set: $s" >&2; exit 2 ;; esac
     if [ ! -f "$ROOT/$s" ]; then echo "x no such spec in --data: $s" >&2; exit 2; fi
-  elif ! grep -q "  $s\$" "$ROOT/$FROZEN"; then
+  elif ! (cd "$ROOT" && grep -qh "  $s\$" $FROZEN); then
     echo "x not a spec of the frozen set: $s" >&2; exit 2
   fi
 done

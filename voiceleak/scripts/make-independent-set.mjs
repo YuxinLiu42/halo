@@ -17,7 +17,7 @@
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const EXP = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -271,7 +271,8 @@ for (const scene of scenes) {
   out.push({ spec, category: req.category });
 }
 
-const jobPath = 'assets/audio/kokoro_jobs/independent.json';
+// the clip jobs of a config, named after it (independent.json writes independent.json, an addendum its own file)
+const jobPath = `assets/audio/kokoro_jobs/${basename(configPath)}`;
 writeFileSync(join(EXP, jobPath), JSON.stringify([...jobs.values()], null, 1) + '\n');
 const missing = [...jobs.values()].filter((j) => {
   const e = clipEntry.get(j.file);

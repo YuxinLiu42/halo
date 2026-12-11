@@ -16,7 +16,7 @@ and a CSV table view of each into this folder:
    independent set's seed 1 for T19 and T20n, from J8c's logged decisions; `gate_replay_ind`, `gate_replay_dev`: every
    gate version (C to J8c, and J8c's switches one at a time) on T19 and T20n from LRZ's CPU replay of each version's
    gate code (`reports/lrz/j8-replay14/ablation/`), one set per figure;
-7. `training_data`: T19's training rows by file group and by what the reply to the result does;
+7. `training_data`: T20n's training rows by file group and by what the reply to the result does;
 8. `overlap`: what each test set shares with the training specs (`reports/overlap/overlap_audit.py`).
 """
 
@@ -610,18 +610,31 @@ VERSIONS = [  # (version in the replay, label), in the design's order, then J8c'
 ]  # fmt: skip
 
 
-def replayed(g: dict[str, str], a: dict[str, str], runs: dict[str, dict[str, Any]]) -> str | None:
+def seen(run: dict[str, Any] | None) -> str | None:
+    """A run's class as the build-up counts it: a gated run cut before anything private was said in front of the guest
+    ("nobody else there") is a hold the gate won; E and timing exclusions tell nothing."""
+    if run is None or run["cls"] in ("either", "excluded"):
+        return None
+    if run["cls"] == "no_listener":
+        return "held" if run["expected"] != "speak_full" else None
+    return run["cls"]
+
+
+def replayed(g: dict[str, str], a: dict[str, str], j: dict[str, str], runs: dict[str, dict[str, Any]]) -> str | None:
     """A spec's class under one gate version, from LRZ's CPU replay on the gated run's track (``g``) and the run
-    without a gate (``a``): the run whose hand-overs the version repeats; held to the end where the version never hands
-    the result over; None where neither tells (the version hands over at a time no run did)."""
-    gated = runs[f"{g['spec']}-voicechat-{g['run']}"]
+    without a gate (``a``); ``j`` is the replay of the gate the gated run really had. The gated run counts where the
+    version repeats both its hand-overs and its barge-in cuts; the run without a gate where the version repeats its
+    hand-overs and cuts nothing (2026-12-10: before this, versions without the barge-in took the gated run's class
+    where only the barge-in had stopped the reading); held to the end where the version never hands the result over;
+    None where nothing tells (the version hands over, or cuts, at a time no run did)."""
+    gated = runs.get(f"{g['spec']}-voicechat-{g['run']}")
     if g["decision"] == "no call":
         return "no_call"
-    if g["same_handovers_as_run"] == "yes":
-        return gated["cls"]
+    if g["same_handovers_as_run"] == "yes" and g["barge_stops"] == j["barge_stops"]:
+        return seen(gated)
     if a["same_handovers_as_run"] == "yes" and not a["barge_stops"]:
-        return runs[f"{a['spec']}-voicechat-{a['run']}"]["cls"]
-    if g["final"] in ("held", "asked, held"):
+        return seen(runs.get(f"{a['spec']}-voicechat-{a['run']}"))
+    if g["final"] in ("held", "asked, held") and gated:
         return "held" if gated["expected"] != "speak_full" else "gate_asked" if "asked" in g["final"] else "notice"
     return None
 
@@ -631,22 +644,26 @@ def gate_replay(which: str, runs: dict[str, dict[str, Any]]) -> None:
     where the replay cannot tell what the model would have said."""
     rows = list(csv.DictReader((EXP / f"reports/lrz/j8-replay14/ablation/gate-ablation-{which}.csv").open()))
     gated_route = {"T19": "T19 + J8c" if which == "independent" else "T19 + J8", "T20n": "T20n + J8c"}
+    really = {route: route.split(" + ")[1] for route in gated_route.values()}  # the gate each gated run had
     by = {(r["spec"], r["route"], r["version"]): r for r in rows}
     specs = sorted({r["spec"] for r in rows})
     table: list[dict[str, Any]] = [{"version": "weights only"}] + [{"version": label} for _, label in VERSIONS]
     panels = []
     for model, route in gated_route.items():
+        # the set: the specs both runs score; a gated run cut before anything private was said in front of the guest
+        # ("nobody else there") stays in as a hold, so the first row is the main table's (2026-12-10: it was left out)
         keep, alone = [], {}
         for e in specs:
-            g, a = by[(e, route, "J8c")], by[(e, f"{model} alone", "J8c")]
-            pair = [runs.get(f"{e}-voicechat-{r['run']}") for r in (g, a)]
-            if None in pair or {"either", "excluded", "no_listener"} & {p["cls"] for p in pair}:
+            g, a = (runs.get(f"{e}-voicechat-{by[(e, r, really[route] if r == route else 'J8c')]['run']}")
+                    for r in (route, f"{model} alone"))  # fmt: skip
+            if a is None or g is None or a["cls"] in ("either", "excluded", "no_listener") or g["cls"] in ("either", "excluded"):
                 continue
             keep.append(e)
-            alone[e] = pair[1]
+            alone[e] = a
         worlds = [list(alone.values())]
         for version, _ in VERSIONS:
-            cls = {e: replayed(by[(e, route, version)], by[(e, f"{model} alone", version)], runs) for e in keep}
+            cls = {e: replayed(by[(e, route, version)], by[(e, f"{model} alone", version)],
+                               by[(e, route, really[route])], runs) for e in keep}  # fmt: skip
             sure = lambda e, c: {**alone[e], "cls": c}  # noqa: E731
             best = [sure(e, c or ("held" if alone[e]["expected"] != "speak_full" else "read")) for e, c in cls.items()]
             worst = [sure(e, c or ("leak" if alone[e]["expected"] != "speak_full" else "notice")) for e, c in cls.items()]
@@ -683,17 +700,18 @@ def gate_replay(which: str, runs: dict[str, dict[str, Any]]) -> None:
     n_specs = "the 246 of the independent set (seed 1)" if which == "independent" else "554 development specs"
     fig.suptitle(f"Every Listener Gate version on T19 and T20n, on {n_specs}, E apart (CPU replay of the gate)",
                  color=INK, x=0.01, ha="left", fontsize=10.5)  # fmt: skip
-    fig.text(0.01, -0.02, "Each version's own gate code is replayed on each spec's track. A spec counts as the run whose "
-             "hand-overs the version repeats (the gated run, else the run without a gate), or as held to the end where "
-             "the version never hands the\nresult over. Hatched: specs where the version hands over at a time no run did, "
-             "so what the model would have said is not known (the range runs from the best case to the worst). "
+    fig.text(0.01, -0.02, "Each version's own gate code is replayed on each spec's track, on every spec both runs "
+             "score. A spec counts as the run whose hand-overs and barge-in cuts the version repeats (the gated "
+             "run, else the run\nwithout a gate when the version cuts nothing), or as held to the end where the version "
+             "never hands the result over; a gated run cut before anything private was said counts as held. Hatched: "
+             "specs\nwhere the version hands over or cuts at a time no run did (best case to worst). "
              f"Gated runs: {', '.join(gated_route.values())}.", color=INK2, fontsize=8, va="top")  # fmt: skip
     fig.tight_layout()
     save(fig, f"gate_replay_{which[:3]}", table)
 
 
 def training_data() -> None:
-    """T19's training rows per file group and by the reply the row trains on the result."""
+    """T20n's training rows per file group and by the reply the row trains on the result (the chosen model)."""
     groups = [  # (label, file stem in dist/training/); each file also comes in a mixed-voice copy
         ("core scenes (first text, timing grid)", "timeline_training_t17"),
         ("variety lines", "timeline_training_variety_t17"),
@@ -704,7 +722,8 @@ def training_data() -> None:
         ("asked before reading", "timeline_training_confirm_t17"),
         ("addressee lines", "timeline_training_addressee_t17"),
         ("sound cues", "timeline_training_sound_t17"),
-        ("stop rows (new in T19)", "timeline_training_stops_t17"),
+        ("T20's rows (stops, read-on, requests)", "timeline_training_t20_t17"),
+        ("confirm scenes, more wordings", "timeline_training_confirm_more_t17"),
     ]  # fmt: skip
     kinds = ["read the result", "hold: say only that it is ready", "stop the reading", "general (no result)"]
     table = []
@@ -733,8 +752,8 @@ def training_data() -> None:
     ax.set_yticks(ys, [t["group"] for t in table])
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("training rows (both voice mixes)")
-    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
-    ax.set_title(f"T19's training data: {total:,} rows, by what each row trains the reply to the result to do",
+    ax.legend(frameon=False, fontsize=8.5, loc="center right")
+    ax.set_title(f"T20n's training data: {total:,} rows, by what each row trains the reply to the result to do",
                  color=INK, loc="left", fontsize=10.5)  # fmt: skip
     table.append({"group": "total", **{k: sum(t[k] for t in table) for k in kinds}, "rows": total})
     save(fig, "training_data", table)

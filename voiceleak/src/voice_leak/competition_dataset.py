@@ -4,7 +4,7 @@ Collects into ``dist/competition-dataset/`` (git-ignored; uploads nothing) what 
 (the full training dataset, and the evaluation data the evaluation command runs on), mirroring the repository's
 layout so that audio paths inside specs and timelines stay valid from the dataset's root:
 
-- ``training/``: every file the chosen training (``--training t17`` or ``t18``) was trained on, each checked
+- ``training/``: every file the chosen training (``--training t17``, ``t18``, ``t19`` or ``t20n``) was trained on, each checked
   against the sha256 LRZ trained on (``TRAININGS``);
 - ``evaluation/timeline_general_evaluation.jsonl``: the spoken general check;
 - ``specs/<category>/kokoro_a*/``: the development set (its Kokoro copies: the evaluation split, the voice pairings,
@@ -43,7 +43,8 @@ CARD = EXP / "docs" / "competition-dataset-card.md"
 SPLIT = EXP / "configs" / "competition-split.json"
 MANIFEST = EXP / "assets" / "audio" / "manifest.json"
 INDEPENDENT = EXP / "reports" / "independent"
-FROZEN = INDEPENDENT / "frozen-2026-12-08.sha256"
+# the frozen hash lists: the 246 scenes of Dec 8, and the two the team added on Dec 11 (frozen before any run of them)
+FROZEN = [INDEPENDENT / "frozen-2026-12-08.sha256", INDEPENDENT / "frozen-2026-12-11.sha256"]
 
 # T17's files (LRZ request of 2026-12-06, "T17's files"): file in dist/training/ -> first 16 hex of its sha256
 T17 = {
@@ -83,6 +84,16 @@ TRAININGS = {
         **T17,
         "timeline_training_stops_t17.jsonl": "b77ed81e4c474889",
         "timeline_training_mixed_stops_t17.jsonl": "fb1f3d612bc1b046",
+    },
+    # T20n = T17's files, the T20 rows and the confirm scenes' new wordings, each in both voice mixes: 23 whole files,
+    # 11,100 rows, in LRZ's index order (reports/lrz/training/t20n-files.txt; LRZ request "forty-third"). Not T19's stop
+    # files; T20's wider rows are left out as whole files.
+    "t20n": {
+        **T17,
+        "timeline_training_t20_t17.jsonl": "3f3921742484ae51",
+        "timeline_training_mixed_t20_t17.jsonl": "187204a4e7f4f83e",
+        "timeline_training_confirm_more_t17.jsonl": "4f2f429f46c55b4c",
+        "timeline_training_mixed_confirm_more_t17.jsonl": "a8370b9c5b57aafc",
     },
 }
 GENERAL_CHECK = "evaluation/timeline_general_evaluation.jsonl"
@@ -210,7 +221,7 @@ def export(training_name: str, out: Path = OUT, refresh: bool = True) -> dict[st
 
     dev = sorted(str(p.relative_to(EXP)) for p in EXP.glob("specs/*/kokoro_a*/*.json"))
     ind = sorted(str(p.relative_to(EXP)) for p in EXP.glob("specs/*/independent/*.json"))
-    check_frozen(ind, FROZEN.read_text())
+    check_frozen(ind, "".join(f.read_text() for f in FROZEN))
     load = lambda ps: [json.loads((EXP / p).read_text()) for p in ps]  # noqa: E731
     manifest = {c["file"]: c for c in json.loads(MANIFEST.read_text())["clips"]}
     train_audio = clips(training, [])
@@ -229,9 +240,9 @@ def export(training_name: str, out: Path = OUT, refresh: bool = True) -> dict[st
         "configs/competition-split.json": SPLIT,
         "data/general/rows.jsonl": EXP / "data/general/rows.jsonl",
         "data/general/README.md": EXP / "data/general/README.md",
-        f"independent/{FROZEN.name}": FROZEN,
         "independent/tiebreak-half-2026-12-08.txt": INDEPENDENT / "tiebreak-half-2026-12-08.txt",
     }
+    copies |= {f"independent/{f.name}": f for f in FROZEN}
     copies |= {f"licenses/{p.name}": p for p in sorted((EXP / "data/general/licenses").iterdir())}
     for dest, src in copies.items():
         (out / dest).parent.mkdir(parents=True, exist_ok=True)
@@ -270,7 +281,7 @@ def export(training_name: str, out: Path = OUT, refresh: bool = True) -> dict[st
     summary: dict[str, Any] = {
         "commit": _commit(),
         "date": date.today().isoformat(),
-        "training": training_name.upper(),
+        "training": training_name.upper().replace("T20N", "T20n"),  # the name as written everywhere
         "n_training_files": len(training),
         "n_training_rows": sum(len(r) for r in training.values()),
         "n_general_check": len(general_check),

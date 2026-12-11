@@ -205,8 +205,11 @@ _LRZ2_TIMING = _CONFIGS.parent / "reports" / "lrz2" / "timing"
 # 2026-12-08 night only the first were read, so every later VoiceChat run was scored from its record's text and line
 # times: a reading the model stopped counted as said in full. LRZ2 writes the same tables for its own runs. The
 # independent set's runs (2026-12-10 on) have theirs per system and seed in `reports/lrz/independent-seeds/`; until
-# 2026-12-10, 18:00 they were not read here, so this machine scored those runs from the records alone
-_LRZ_SEEDS = sorted((_CONFIGS.parent / "reports" / "lrz" / "independent-seeds").glob("*"))
+# 2026-12-10, 18:00 they were not read here, so this machine scored those runs from the records alone. LRZ2 writes its
+# own (base + J8c, 2026-12-11) in `reports/lrz2/independent-seeds/`, the only folder it writes
+_LRZ_SEEDS = sorted(
+    d for acc in ("lrz", "lrz2") for d in (_CONFIGS.parent / "reports" / acc / "independent-seeds").glob("*")
+)
 LINE_TIMES = {
     **_load_line_times(_LRZ_TIMING / "line-times.csv"),
     **_load_line_times(_LRZ_TIMING / "line-times-since-1206.csv"),

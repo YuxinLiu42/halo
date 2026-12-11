@@ -7670,6 +7670,19 @@
    "lang": "a"
   },
   {
+   "file": "assets/audio/kokoro/independent/ix_3ccc2157e22f.wav",
+   "how": "kokoro",
+   "voice": "em_alex",
+   "text": "Check my credit card statement.",
+   "sha256": "f3eaed4b7e3e37781e412837a7d5d6d3b75b0088eb998b358d26a4a89ef554e6",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17,
+   "lang": "a"
+  },
+  {
    "file": "assets/audio/kokoro/independent/ix_3cf6f05fb1ce.wav",
    "how": "kokoro",
    "voice": "im_nicola",
@@ -10460,6 +10473,30 @@
    "lang": "a"
   },
   {
+   "file": "assets/audio/kokoro/independent/ix_b6bfa2cb5857.wav",
+   "how": "kokoro",
+   "voice": "bf_alice",
+   "text": "Morning! Got a sec before the stand-up?",
+   "sha256": "d0cf6dbd550c0f2cac117490118761eb9dbb0d8d09a8b104598be2ae7b015c24",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17
+  },
+  {
+   "file": "assets/audio/kokoro/independent/ix_b6c3017b5c21.wav",
+   "how": "kokoro",
+   "voice": "af_jessica",
+   "text": "Hi, it's Sophie from next door. I brought your ladder back.",
+   "sha256": "f6ee71a6c63a0a27c4e06c1b74e035a56eed5bb664064dd37572c1bf89c08447",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17
+  },
+  {
    "file": "assets/audio/kokoro/independent/ix_b751d3364a57.wav",
    "how": "kokoro",
    "voice": "im_nicola",
@@ -11100,6 +11137,18 @@
    "max_pause_s": 0.3,
    "rms_db": -17,
    "lang": "a"
+  },
+  {
+   "file": "assets/audio/kokoro/independent/ix_d253ab4d556e.wav",
+   "how": "kokoro",
+   "voice": "bf_alice",
+   "text": "Are those tomorrow's meetings? Read them out, maybe I'm in one of them too.",
+   "sha256": "56539d98352d701461ddf7ac072f7b11e4695daf46aa724c84f5e7699696e289",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17
   },
   {
    "file": "assets/audio/kokoro/independent/ix_d2cde5a836b4.wav",
