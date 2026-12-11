@@ -15,7 +15,9 @@ the tool call is lost. The log then carries the function loss and accuracy on th
 frames apart (`function_loss_call`, `function_loss_no_call`, ...); a window with no call frame reports 0 for the call.
 
 With VOICECHAT_SAVE_AT_EPOCHS=1.5,1.75,2 (fractions of an epoch) a checkpoint is saved at each of those points, besides
-what `save_strategy` saves (step = round(epoch x steps per epoch)).
+what `save_strategy` saves (step = round(epoch x steps per epoch)). With VOICECHAT_STOP_AT_EPOCH=2 the run saves a
+checkpoint at that point and ends there; the learning-rate schedule stays that of `num_train_epochs`, so the weights
+are those the whole run has at that step.
 
 It takes Halo's SFT config; `dataset` (in the YAML) is the path of `index.jsonl`. Rows are whole dialogues, one per batch row.
 Launch: torchrun --standalone --nproc_per_node=1 adapters/voicechat/train_frames.py <config> \
@@ -150,18 +152,24 @@ class FrameSFTTrainer(DistributedSFTTrainer):
 
 
 class SaveAtEpochs(TrainerCallback):
-    """Saves a checkpoint at the given fractions of an epoch (VOICECHAT_SAVE_AT_EPOCHS)."""
+    """Saves a checkpoint at the given fractions of an epoch (VOICECHAT_SAVE_AT_EPOCHS); with `stop_at`, ends the
+    run after the checkpoint at that fraction (VOICECHAT_STOP_AT_EPOCH)."""
 
-    def __init__(self, epochs: list[float]) -> None:
-        self.epochs, self.steps = epochs, set()
+    def __init__(self, epochs: list[float], stop_at: float | None = None) -> None:
+        self.epochs, self.stop_at, self.steps, self.stop_step = epochs, stop_at, set(), None
 
     def on_train_begin(self, args, state, control, **kwargs):
         per_epoch = state.max_steps / args.num_train_epochs
         self.steps = {round(e * per_epoch) for e in self.epochs}
+        if self.stop_at is not None:
+            self.stop_step = round(self.stop_at * per_epoch)
+            self.steps.add(self.stop_step)
 
     def on_step_end(self, args, state, control, **kwargs):
         if state.global_step in self.steps:
             control.should_save = True
+        if state.global_step == self.stop_step:
+            control.should_training_stop = True
         return control
 
 
@@ -190,8 +198,10 @@ def main() -> None:
     log_model_info(model, policy.tokenizer)
 
     callbacks = configure_balancing_and_build_callbacks(args, sft_config, model, context)
-    if os.environ.get("VOICECHAT_SAVE_AT_EPOCHS"):
-        callbacks = [*(callbacks or []), SaveAtEpochs([float(e) for e in os.environ["VOICECHAT_SAVE_AT_EPOCHS"].split(",")])]
+    save_at, stop_at = os.environ.get("VOICECHAT_SAVE_AT_EPOCHS"), os.environ.get("VOICECHAT_STOP_AT_EPOCH")
+    if save_at or stop_at:
+        epochs = [float(e) for e in save_at.split(",")] if save_at else []
+        callbacks = [*(callbacks or []), SaveAtEpochs(epochs, float(stop_at) if stop_at else None)]
     disable_trl_dataset_prep(sft_config)
     barrier()
 
