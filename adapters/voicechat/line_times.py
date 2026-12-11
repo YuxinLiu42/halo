@@ -15,6 +15,10 @@ import json
 from pathlib import Path
 
 FRAME_S = 0.08
+# The table's columns. Fixed, so that the header is written when no run has a placed line: a run whose only line is
+# the owner's request at a set time, alone, has none
+FIELDS = ["run", "episode", "model", "settings", "segment", "speaker", "role", "after", "start_audio_s",
+          "start_record_s", "record_minus_audio_s", "length_s"]
 
 
 def lines(run: Path) -> list[dict]:
@@ -45,7 +49,7 @@ def main() -> None:
         if (run / "record.json").exists() and (run / "rounds.jsonl").exists():
             rows += lines(run)
     with (args.out / "line-times.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
     off = lambda s, rs=rows: sum(abs(r["record_minus_audio_s"]) >= s for r in rs)
