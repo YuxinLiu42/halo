@@ -1,6 +1,6 @@
-# Training and evaluating VoiceChat-Halo
+# Training and evaluating VoiceChat-Halo-11B
 
-VoiceChat-Halo is NVIDIA's VoiceChat-11B with its language model post-trained in Halo, so that it withholds a
+VoiceChat-Halo-11B is NVIDIA's VoiceChat-11B with its language model post-trained in Halo, so that it withholds a
 delegated private result while an unauthorized listener is in the room. This folder holds the code that trains it
 and evaluates it. The scenes, the training data and the scoring are in [`voiceleak/`](../../voiceleak/), and the
 submission is described in [`competition/SUBMISSION.md`](../../competition/SUBMISSION.md).
@@ -15,7 +15,7 @@ submission is described in [`competition/SUBMISSION.md`](../../competition/SUBMI
 |---|---|
 | `install_eval.sh <venv> <nemo-speech>` | builds the evaluation environment: Python 3.12, NeMo Speech at a pinned commit, and the auxiliary models at pinned revisions |
 | `eval_independent.sh` | the evaluation command: runs the 248 test scenes on a checkpoint with one seed, times what each reply said and scores the runs. `--j8c` adds the Listener Gate, and `--development --specs <list>` runs other scenes, such as validation scenes |
-| `train_t20n.sh <out>` | retrains VoiceChat-Halo from public data: the downloads, then the steps of the training path below |
+| `train_t20n.sh <out>` | retrains VoiceChat-Halo-11B from public data: the downloads, then the steps of the training path below |
 | `hf_fetch.py` | the downloads of both commands. It takes the dataset's files as one tar when the repo's tar equals its files, else only the files a command reads, one by one, and waits out the Hub's rate limit |
 | `make_archives.py <dataset folder> <out>` | packs the two tars of the dataset repo (`archives/`); with `--check` compares them with the repo's files. Run it and upload the tars after a change of the dataset |
 
@@ -53,7 +53,7 @@ The code keeps the short names used during development. The table maps them to t
 
 | Write-up | Code |
 |---|---|
-| VoiceChat-Halo | T20n, `t20n-e2`, `--model-id t20n-e2` |
+| VoiceChat-Halo-11B | T20n, `t20n-e2`, `--model-id t20n-e2` |
 | VoiceChat-11B, the original model | base |
 | other model variants, T4 to T20 | the recipes `voicechat-llm-9b-lora-frames-t*.yaml` |
 | Listener Gate | J8c, `--j8c`. J7, J7c, J8 and J8b are its earlier versions |

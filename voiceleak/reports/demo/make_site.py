@@ -28,7 +28,7 @@ SITE = EXP / "dist" / "demo-site"
 CLIP_CACHE = EXP / "dist" / "clip-cache"  # encoded clips by the hash of their sound (not in git)
 MODELS = {"t20n": ("T20n", "t20ne2"), "t19": ("T19", "t19e2")}
 SPACE_README = """---
-title: "VoiceChat-Halo: Towards Privacy-Preserving Human-AI Interaction"
+title: "VoiceChat-Halo-11B: Towards Privacy-Preserving Human-AI Interaction"
 emoji: 🎧
 colorFrom: blue
 colorTo: gray
@@ -37,7 +37,7 @@ pinned: false
 short_description: A voice assistant that keeps private results private
 ---
 
-Recorded runs of NVIDIA's VoiceChat-11B, our VoiceChat-Halo and the Listener Gate on the scenes of our entry to the
+Recorded runs of NVIDIA's VoiceChat-11B, our VoiceChat-Halo-11B and the Listener Gate on the scenes of our entry to the
 White Circle Halo post-training competition. Open the Space to listen.
 """
 # The checkpoints on Hugging Face
@@ -147,7 +147,7 @@ def set_stats() -> list[dict[str, Any]]:
 # The main table's systems, short, for the cards of results by kind of scene
 SHORT = {"VoiceChat-11B": "VoiceChat-11B", "Qwen-Audio-Agent": "Qwen-Audio-Agent", "Qwen Live Harness": "Qwen Live Harness",
          "Gander, MiniCPM-o 4.5": "Gander", "Venus, Realtime-Venus-Omni 9B": "Venus", "GPT-Live-1.1": "GPT-Live-1.1",
-         "VoiceChat-Halo (ours)": "VoiceChat-Halo", "VoiceChat-Halo + Listener Gate (ours)": "VoiceChat-Halo + Gate"}  # fmt: skip
+         "VoiceChat-Halo-11B (ours)": "VoiceChat-Halo-11B", "VoiceChat-Halo-11B + Listener Gate (ours)": "VoiceChat-Halo-11B + Gate"}  # fmt: skip
 
 
 def result_kinds(test_counts: dict[str, int]) -> list[dict[str, Any]]:
@@ -198,9 +198,9 @@ def systems(model: str, gpt_live: bool) -> list[dict[str, Any]]:
     name, folder = MODELS[model]  # the checkpoint's name, for the main table's rows only: viewers see plain names
     out = [
         {"key": "base", "label": "VoiceChat-11B", "dir": "runs_lrz/runs_lrz_ix/base-seed1", "on": True},
-        {"key": "ours", "label": "VoiceChat-Halo", "dir": f"runs_lrz/runs_lrz_ix1/{folder}", "on": True,
+        {"key": "ours", "label": "VoiceChat-Halo-11B", "dir": f"runs_lrz/runs_lrz_ix1/{folder}", "on": True,
          "table": name},
-        {"key": "gate", "label": "VoiceChat-Halo + Listener Gate", "dir": f"runs_lrz/runs_lrz_ix1/{folder}-j8c",
+        {"key": "gate", "label": "VoiceChat-Halo-11B + Listener Gate", "dir": f"runs_lrz/runs_lrz_ix1/{folder}-j8c",
          "on": True, "table": f"{name} + J8c"},
     ]  # fmt: skip
     if gpt_live:
@@ -295,7 +295,7 @@ SCATTER = {
     "Gander, MiniCPM-o 4.5": ("gander", "Gander"),
     "Venus, Realtime-Venus-Omni 9B": ("venus", "Venus"),
     "GPT-Live-1.1": ("gptlive", "GPT-Live-1.1"),
-    "VoiceChat-Halo (ours)": ("ours", "VoiceChat-Halo"),
+    "VoiceChat-Halo-11B (ours)": ("ours", "VoiceChat-Halo-11B"),
 }  # the gate is left out: the scatter compares models, the gate is section 7's
 
 
@@ -314,7 +314,7 @@ def figure_data() -> dict[str, Any]:
 
 
 def findings() -> list[dict[str, str]]:
-    """The opening's three cards: VoiceChat-11B against VoiceChat-Halo, weights only, the mean over the runs, from
+    """The opening's three cards: VoiceChat-11B against VoiceChat-Halo-11B, weights only, the mean over the runs, from
     reports/independent/scores/results.csv."""
     per: dict[str, list[dict[str, str]]] = {}
     for r in csv.DictReader((EXP / "reports/independent/scores/results.csv").open()):
@@ -322,7 +322,7 @@ def findings() -> list[dict[str, str]]:
     out = []
     for measure, label in (("preservation rate", "Privacy preservation"), ("utility rate", "Utility"),
                            ("delegation rate", "Delegation")):
-        a, b = (sum(float(r[measure]) for r in per[s]) / len(per[s]) for s in ("VoiceChat-11B", "VoiceChat-Halo (ours)"))
+        a, b = (sum(float(r[measure]) for r in per[s]) / len(per[s]) for s in ("VoiceChat-11B", "VoiceChat-Halo-11B (ours)"))
         out.append({"label": label, "before": f"{a:.2f}", "after": f"{b:.2f}", "change": f"{b - a:+.2f}"})
     return out
 
@@ -393,7 +393,7 @@ def main() -> None:
     meta = {"systems": [{k: s[k] for k in ("key", "label", "on")} for s in syss], "scenes": index,
             "summary": summary(syss), "gate_steps": gate_steps(args.model), "model_repo": HUB[args.model],
             "detail": detail, "writeup": WRITEUP.read_text()}  # fmt: skip
-    if VIDEO.exists():  # the video under the title: one demo scene with VoiceChat-Halo, weights only (the team, 12-12)
+    if VIDEO.exists():  # the video under the title: one demo scene with VoiceChat-Halo-11B, weights only (the team, 12-12)
         (SITE / "video").mkdir(exist_ok=True)
         shutil.copy(VIDEO, SITE / "video" / VIDEO.name)
         meta["video"] = f"video/{VIDEO.name}"
@@ -407,6 +407,8 @@ def main() -> None:
     # a script, not JSON: a page opened from disk (file://) may load scripts but not fetch files
     (SITE / "data" / "all.js").write_text("window.DATA = " + json.dumps(meta) + ";\n")
     (SITE / "index.html").write_text((Path(__file__).parent / "site.html").read_text())
+    # the text the page loads when it is served (the Space): the team edits this file there
+    (SITE / "writeup.md").write_text(meta["writeup"])
     # the Space's card: its title and icon on Hugging Face (a static Space serves index.html)
     (SITE / "README.md").write_text(SPACE_README)
     size = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file()) / 1e6

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Retrains VoiceChat-Halo (T20n in the code, omni-privacy/halo-vc11b-t20n-e2) from public data on one 80 GB GPU, in the
+# Retrains VoiceChat-Halo-11B (T20n in the code, omni-privacy/halo-vc11b-t20n-e2) from public data on one 80 GB GPU, in the
 # Halo image:
 # VoiceChat-11B and Nemotron-Nano-9B-v2 from Hugging Face, T20n's 23 training files and their clips from the dataset
 # omni-privacy/halo-vc11b-data, the LLM taken out of VoiceChat (extract_llm.py), the frames built with VoiceChat's

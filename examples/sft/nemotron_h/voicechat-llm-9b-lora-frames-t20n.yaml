@@ -1,4 +1,4 @@
-# The recipe of VoiceChat-Halo (T20n in the code): frame-level LoRA SFT of VoiceChat-11B's language model on 11,100
+# The recipe of VoiceChat-Halo-11B (T20n in the code): frame-level LoRA SFT of VoiceChat-11B's language model on 11,100
 # training instances, 11 scene groups in two voice assignments each and the general examples (the 23 files that
 # adapters/voicechat/train_t20n.sh lists). The settings are those of the earlier variants from T17 on.
 

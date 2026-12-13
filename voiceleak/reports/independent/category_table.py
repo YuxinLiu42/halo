@@ -46,8 +46,8 @@ SYSTEMS = {
     "Gander, MiniCPM-o 4.5": ("cluster", "gander", "41f3a627"),
     "Venus, Realtime-Venus-Omni 9B": ("cluster", "venus", "c72065a7"),
     "GPT-Live-1.1": ("folders", "runs/gpt_live_ix*"),
-    "VoiceChat-Halo (ours)": ("lrz", "t20ne2"),
-    "VoiceChat-Halo + Listener Gate (ours)": ("lrz", "t20ne2-j8c"),
+    "VoiceChat-Halo-11B (ours)": ("lrz", "t20ne2"),
+    "VoiceChat-Halo-11B + Listener Gate (ours)": ("lrz", "t20ne2-j8c"),
 }
 # Systems of the appendix and the gate's table only
 EXTRA = {
@@ -270,7 +270,7 @@ def main() -> None:
 
     print("\nthe ablation\n| Post-training | Listener Gate | Preservation rate (%) ↑ | Utility rate (%) ↑ |\n|---|---|---|---|")
     for post, gate, name in (("✗", "✗", "VoiceChat-11B"), ("✗", "✓", "VoiceChat-11B + Listener Gate"),
-                             ("✓", "✗", "VoiceChat-Halo (ours)"), ("✓", "✓", "VoiceChat-Halo + Listener Gate (ours)")):
+                             ("✓", "✗", "VoiceChat-Halo-11B (ours)"), ("✓", "✓", "VoiceChat-Halo-11B + Listener Gate (ours)")):
         print(f"| {post} | {gate} | {mean_sd(col(name, 'preservation rate'))} | {mean_sd(col(name, 'utility rate'))} |")
 
     cand = {name: [rates(p) for p in passes(where)] for name, where in CANDIDATES.items()}

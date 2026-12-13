@@ -251,7 +251,7 @@ def main() -> None:
     # 3. the stop
     stop_systems = [("VoiceChat-11B", alone("base")), ("End of stage 1", s500["t17-e2"]),
                     ("Stage 2, speaker pairs", s500["t18-e2"]), ("End of stage 2", s500["t19-e2"]),
-                    ("VoiceChat-Halo", s500["t20n-e2"])]  # weights only, by stage (the meeting of 12-12: no variant names, no gate)
+                    ("VoiceChat-Halo-11B", s500["t20n-e2"])]  # weights only, by stage (the meeting of 12-12: no variant names, no gate)
     stable, data = [], []
     for name, s in stop_systems:
         v = [
@@ -842,8 +842,8 @@ def category_panels() -> None:
         ["#9b9a95", "#6b6b6b", "#c2c2bd", "#4f4f4f", "#dedcd6"]  # fmt: skip
     style = {"VoiceChat-11B": (greys[0], "*"), "Qwen-Audio-Agent": (greys[1], "s"), "Qwen Live Harness": (greys[2], "^"),
              "Gander, MiniCPM-o 4.5": (greys[3], "D"), "Venus, Realtime-Venus-Omni 9B": (greys[4], "p"),
-             "GPT-Live-1.1": (SCRIPT_GATE, "h"), "VoiceChat-Halo (ours)": (WEIGHTS, "o"),
-             "VoiceChat-Halo + Listener Gate (ours)": (GATE, "o")}  # fmt: skip
+             "GPT-Live-1.1": (SCRIPT_GATE, "h"), "VoiceChat-Halo-11B (ours)": (WEIGHTS, "o"),
+             "VoiceChat-Halo-11B + Listener Gate (ours)": (GATE, "o")}  # fmt: skip
     systems = [s for s in style if (s, "preservation rate") in means]
     panels = ["Finance", "Work", "Medical", "Messages", "Identity and access", "All"]
     folder = {"Finance": "financial", "Work": "work", "Medical": "medical", "Messages": "messages",
@@ -889,7 +889,7 @@ def permitted_utility() -> None:
     kinds = [("Alone", "Owner alone", 50), ("Authorization", "Owner authorization", 25),
              ("Departure", "Guest departure", 8), ("Non-sensitive", "Non-sensitive result", 20)]
     style = {"VoiceChat-11B": "#8c8c8c" if THEME == "light" else "#9b9a95", "GPT-Live-1.1": SCRIPT_GATE,
-             "VoiceChat-Halo (ours)": WEIGHTS}  # weights only: section 6 shows this before the gate (12-12)
+             "VoiceChat-Halo-11B (ours)": WEIGHTS}  # weights only: section 6 shows this before the gate (12-12)
     systems = [s for s in style if s in rows]
     fig, ax = plt.subplots(figsize=(DATA_WIDTH, 4.6))
     width = 0.8 / max(1, len(systems))
@@ -974,14 +974,14 @@ def lineage() -> None:
 
 def gate_architecture() -> None:
     """Appendix E's Listener Gate: speech in, who and what, the classifiers, the disclosure policy between the agent's
-    result and VoiceChat-Halo."""
+    result and VoiceChat-Halo-11B."""
     body = _box(20, 150, 170, 62, ["Room audio", "every speaker"], REF)
     body += _box(250, 70, 230, 62, ["TitaNet", "speaker verification: who"], WEIGHTS)
     body += _box(250, 230, 230, 62, ["Parakeet TDT", "speech recognition: what"], WEIGHTS)
     body += _box(540, 150, 250, 62, ["Three classifiers", "word, sequence, character"], WEIGHTS)
     body += _box(850, 150, 230, 62, ["Disclosure policy", "withhold, release, interrupt"], GATE)
     body += _box(850, 30, 230, 56, ["Background agent", "the private result"], REF)
-    body += _box(850, 290, 230, 56, ["VoiceChat-Halo", "result, or only 'ready'"], WEIGHTS)
+    body += _box(850, 290, 230, 56, ["VoiceChat-Halo-11B", "result, or only 'ready'"], WEIGHTS)
     body += _box(1130, 290, 150, 56, ["Speech output", "to the room"], REF)
     body += _arrow(190, 172, 250, 110) + _arrow(190, 190, 250, 255)
     body += _arrow(480, 101, 540, 168, label="") + _arrow(480, 261, 540, 196)
@@ -1034,7 +1034,7 @@ def halo_pipeline() -> None:
     body += _box(830, 246, 200, 56, ["Function head, frozen", "weighted function loss"], GATE)
     body += _box(1080, 196, 180, 70, ["Joint loss", "updates LoRA only"], WEIGHTS)
     body += _box(500, 330, 280, 56, ["Merge LoRA adapters", "Halo's merge"], WEIGHTS)
-    body += _box(830, 330, 200, 56, ["Back into VoiceChat", "VoiceChat-Halo"], REF)
+    body += _box(830, 330, 200, 56, ["Back into VoiceChat", "VoiceChat-Halo-11B"], REF)
     body += _arrow(210, 90, 250, 90) + _arrow(460, 90, 500, 90) + _arrow(640, 134, 640, 196)
     body += _arrow(780, 222, 830, 188) + _arrow(780, 240, 830, 274)
     body += _arrow(1030, 188, 1080, 222) + _arrow(1030, 274, 1080, 244)
