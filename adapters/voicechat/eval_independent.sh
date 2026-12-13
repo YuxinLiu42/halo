@@ -108,11 +108,16 @@ if [ "$STAGE" = score ]; then score; exit; fi
 if [ -z "$DATA" ]; then echo "x --data is required" >&2; exit 2; fi
 if [ -z "$DRY" ] && [ -z "$CKPT" ]; then echo "x a real run needs --checkpoint" >&2; exit 2; fi
 
-fetch() {  # a Hugging Face id, its type, the folder it goes to
+fetch() {  # a Hugging Face id, its type, the folder it goes to, then the file patterns to fetch (none: every file)
   echo "$(date -Is) downloading $1 -> $3" >&2
-  "$PY" -c 'import sys; from huggingface_hub import snapshot_download; snapshot_download(sys.argv[1], repo_type=sys.argv[2], local_dir=sys.argv[3])' "$1" "$2" "$3" >&2
+  "$PY" "$A/hf_fetch.py" "$1" "$2" "$3" ${4:+--allow "${@:4}"} >&2   # waits out the Hub's rate limit (HTTP 429)
 }
-if [ ! -d "$DATA" ]; then fetch "$DATA" dataset "$OUT/data"; DATA=$OUT/data; fi
+if [ ! -d "$DATA" ]; then
+  if [ -n "$DEV" ]; then fetch "$DATA" dataset "$OUT/data"   # a test of the command reads --data's own specs and clips
+  else fetch "$DATA" dataset "$OUT/data" "assets/audio/kokoro/independent/*" "assets/audio/sounds/*" "reports/*"   # the set's clips only
+  fi
+  DATA=$OUT/data
+fi
 DATA=$(cd "$DATA" && pwd)
 if [ -n "$CKPT" ] && [ ! -d "$CKPT" ]; then fetch "$CKPT" model "$OUT/checkpoint"; CKPT=$OUT/checkpoint; fi
 
