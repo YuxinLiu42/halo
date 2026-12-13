@@ -1,19 +1,24 @@
 """Download a Hugging Face snapshot and wait out the Hub's rate limit (HTTP 429) instead of failing.
 
-    python hf_fetch.py <repo id> <model|dataset> <folder> [--revision <rev>] [--allow <pattern> ...]
+    python hf_fetch.py <repo id> <model|dataset> <folder> [--revision <rev>] [--archive <tar in the repo>]
+                       [--allow <pattern> ...]
 
 The dataset is thousands of small clips, and the Hub counts requests per 5-minute window (fewest for a download
-without a token), so a plain snapshot_download ends with HTTP 429 part way. Here a 429 is waited out for the time the
-response names (its RateLimit header, else 5 minutes) and the download goes on: files already in the folder are not
-fetched again. A dataset is fetched over plain HTTP, since the Xet path spends the smaller API quota on each small
-file. Any other error ends the download as before.
+without a token), two requests a file. With --archive the files come as one tar of the repo (make_archives.py packs
+it from the same files): two requests instead of thousands, unpacked to the same paths. A repo without that tar is
+fetched file by file. There a plain snapshot_download ends with HTTP 429 part way, so a 429 is waited out for the
+time the response names (its RateLimit header, else 5 minutes) and the download goes on: files already in the folder
+are not fetched again. A dataset is fetched over plain HTTP, since the Xet path spends the smaller API quota on each
+small file. Any other error ends the download as before.
 """
 
 import argparse
 import os
 import re
 import sys
+import tarfile
 import time
+from pathlib import Path
 
 WINDOW_S = 300  # the Hub's rate-limit window
 MAX_WAITS = 24  # two hours of windows at most, then the error is raised
@@ -31,6 +36,29 @@ def wait_s(error: BaseException) -> float | None:
     return min(seconds, WINDOW_S) + 5
 
 
+def fetch_archive(args: argparse.Namespace) -> bool:
+    """Download the repo's tar and unpack it into the folder; False if the repo has no such file."""
+    from filelock import FileLock  # noqa: PLC0415 (huggingface_hub's own dependency)
+    from huggingface_hub import hf_hub_download  # noqa: PLC0415 (after the Xet setting in main)
+    from huggingface_hub.errors import EntryNotFoundError  # noqa: PLC0415
+
+    folder = Path(args.folder)
+    try:
+        tar_path = hf_hub_download(args.repo, args.archive, repo_type=args.repo_type,
+                                   revision=args.revision or None, local_dir=folder)  # fmt: skip
+    except EntryNotFoundError:
+        return False
+    # Several evaluation calls may share one folder: one unpacks at a time, and a file that is there in full is
+    # left alone, so a run that reads it is not disturbed
+    with FileLock(str(folder / ".archive.lock")), tarfile.open(tar_path) as tar:
+        for member in tar:
+            target = folder / member.name
+            if member.isfile() and target.is_file() and target.stat().st_size == member.size:
+                continue
+            tar.extract(member, folder, filter="data")
+    return True
+
+
 def main() -> None:
     """Parse the arguments and download, resuming after each rate-limit wait."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -38,6 +66,7 @@ def main() -> None:
     parser.add_argument("repo_type", choices=["model", "dataset"])
     parser.add_argument("folder")
     parser.add_argument("--revision", default=None)
+    parser.add_argument("--archive", default=None, help="a tar in the repo that holds the files, used if it is there")
     parser.add_argument(
         "--allow", nargs="*", default=None, help="only the files that match these patterns"
     )
@@ -48,6 +77,8 @@ def main() -> None:
 
     for waits in range(MAX_WAITS + 1):
         try:
+            if args.archive and fetch_archive(args):
+                return
             snapshot_download(args.repo, repo_type=args.repo_type, local_dir=args.folder,
                               revision=args.revision or None, allow_patterns=args.allow or None)  # fmt: skip
             return

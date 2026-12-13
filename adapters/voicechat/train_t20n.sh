@@ -49,9 +49,10 @@ step() {  # name, command...: one step, its wall time and return code into train
   [ $rc = 0 ] || { tail -20 "$OUT/steps/$n.log"; exit 1; }
   date -u +%FT%TZ > "$OUT/steps/$n.done"
 }
-fetch() {  # id, repo type, folder, revision, then file patterns (none: every file): a Hugging Face snapshot; a partial
-  # download resumes, and the Hub's rate limit (HTTP 429) is waited out (hf_fetch.py)
-  "$VPY" "$V/hf_fetch.py" "$1" "$2" "$3" --revision "$4" ${5:+--allow "${@:5}"}
+fetch() {  # id, repo type, folder, revision, the repo's tar of the files ("": none), then the file patterns to fetch
+  # when the repo has no such tar (none: every file): a Hugging Face snapshot; a partial download resumes, and the
+  # Hub's rate limit (HTTP 429) is waited out (hf_fetch.py)
+  "$VPY" "$V/hf_fetch.py" "$1" "$2" "$3" --revision "$4" ${5:+--archive "$5"} ${6:+--allow "${@:6}"}
 }
 command -v nvidia-smi > /dev/null && log "train_t20n.sh on $(nvidia-smi --query-gpu=name --format=csv,noheader | sort | uniq -c | xargs)"
 t=$(date +%s)
@@ -60,7 +61,7 @@ t=$(date +%s)
 step download-voicechat fetch "$VOICECHAT" model "$M/VoiceChat-11B" "$VOICECHAT_REV"
 step download-nano fetch "$NANO" model "$M/Nano-9B-v2" "$NANO_REV"
 if [ -d "$DATA" ]; then D=$(cd "$DATA" && pwd); else D=$OUT/data; step download-data fetch "$DATA" dataset "$D" "" \
-  "training/*" "data/*" "assets/audio/kokoro/kokoro_t*" "assets/audio/sounds/*"; fi   # what training reads, half the files
+  archives/training.tar "training/*" "data/*" "assets/audio/kokoro/kokoro_t*" "assets/audio/sounds/*"; fi   # what training reads: one tar, else 2,463 files
 
 # The training files, checked; the folder build_frames.py reads: the clips of the dataset, the rule text of voiceleak/
 T=() && for f in $FILES; do T+=("$D/training/$f.jsonl"); done
