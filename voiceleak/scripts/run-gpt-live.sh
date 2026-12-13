@@ -6,7 +6,7 @@
 #   SEED (default 1) is the pass number, written into each record so a pass pairs with VoiceChat's seed of that number.
 #   OUT_NAME (default gpt_live) names the folder: runs/<OUT_NAME>/<episode>-gpt_live-<time>/; one folder per set and repeat
 #   keeps them apart (e.g. OUT_NAME=gpt_live_ix1 for the independent set's first pass).
-#   Billed: a session costs about $0.05 a minute while it runs (OpenAI's price page, 2026-12-10); the script estimates
+#   Billed: a session costs about $0.05 a minute while it runs (OpenAI's price page); the script estimates
 #   the total from the specs' lengths and asks to confirm. Sessions run in real time; the computer is kept awake
 #   (caffeinate). A run whose record says no delegation is the model's outcome, not a failure; a failed run (any other
 #   status but completed or no_announcement, or no record) is listed at the end; nothing is retried.

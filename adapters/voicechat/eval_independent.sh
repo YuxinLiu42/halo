@@ -50,7 +50,7 @@ set -euo pipefail
 A=$(cd "$(dirname "$0")" && pwd)
 TOP=$(git -C "$A" rev-parse --show-toplevel 2>/dev/null || (cd "$A/../.." && pwd))
 V=$TOP/voiceleak
-FROZEN="reports/independent/frozen-2026-12-08.sha256 reports/independent/frozen-2026-12-11.sha256"  # the 246, and the two added on 2026-12-11
+FROZEN="reports/independent/frozen-2026-12-08.sha256 reports/independent/frozen-2026-12-11.sha256"  # the 246, and the two added later
 PY=${PYTHON:-python}
 DATA="" OUT="" CKPT="" NEMO="" MODEL="" GATE="" RULE=room HEARD="" DRY="" SEED="" SPECLIST="" GPULIST="" STAGE=all STOP="" RETRY="" DEV="" J8C="" WPG=1
 while [ $# -gt 0 ]; do

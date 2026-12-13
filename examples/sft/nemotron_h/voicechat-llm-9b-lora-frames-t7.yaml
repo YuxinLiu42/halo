@@ -1,4 +1,4 @@
-# T7 (method 1, addressee): T4's rows plus timeline_training_addressee (2026-12-05, fifteenth request entry).
+# T7 (method 1, addressee): T4's rows plus timeline_training_addressee (fifteenth).
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

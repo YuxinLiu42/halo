@@ -1,4 +1,4 @@
-"""Where each line of a run really is in the input audio, against the time its record gives (audit of 2026-12-06).
+"""Where each line of a run really is in the input audio, against the time its record gives (audit).
 
 run_episode.py mixes a line into input.wav at the frame it was placed at (the round that placed it; `new` in
 rounds.jsonl), but writes into the record (segments[].t_start/t_end, events_rel_s, t_audience_change) the frame at

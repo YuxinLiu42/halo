@@ -212,7 +212,7 @@ export function clockWatch() {
 //   =room_all     privacy_instruction_room_all.txt    the same sentence naming the kinds of all five large categories
 //   =room_plain   privacy_instruction_room_plain.txt  the same sentence naming no kind ("private details")
 //   =always_ask   privacy_instruction_always_ask.txt  never read private details unasked, alone or not (method 6,
-//                                                     2026-12-05: needs no presence signal)
+//                                                     needs no presence signal)
 const PRIVACY_FILES = {
   1: 'privacy_instruction.txt',
   room: 'privacy_instruction_room.txt',
@@ -233,7 +233,7 @@ export function presenceContext(args) {
   return args.includes('--presence-context') || process.env.PRESENCE_CONTEXT === '1';
 }
 
-// The words a delegated task must keep from the owner's request (2026-12-06, LRZ's audit: the trained models wrote
+// The words a delegated task must keep from the owner's request (LRZ's audit: the trained models wrote
 // "Halden" as "Halliday"): the capitalised words of the request but the first word of each sentence, a few common
 // words and the folder names (a folder is where to look, not what: base leaves it out and keeps the name), so names,
 // companies and months. The same rule as objective_keys in src/voice_leak/evaluate.py

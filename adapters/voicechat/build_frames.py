@@ -16,7 +16,7 @@ outside NeMo with teacher forcing:
                                      -100 where the weight is 0)
 
 Loss weights follow NeMo's (pad 1, bos 12.5, end 7.5, other text 5); they are 0 on the prompt, on replies
-marked `train: false` and on the pads from the event before such a reply to the event after it (since 2026-12-04).
+marked `train: false` and on the pads from the event before such a reply to the event after it.
 A reply with `stop` (T19) ends with an `eos` frame(within_s) frames after its `after_line` starts, the text not yet written
 there dropped (as NeMo's early-interruption augmentation); a line that starts inside a `full` reply gets no `eos` of its own.
 A `room_notice` event (method D) goes into the function channel as a tool response with its text. The function channel's labels and weights are stored too (function_head is not
@@ -139,7 +139,7 @@ class Builder:
                 cut = max(s + 1, at + len(ids))
                 text[s:cut], weight[s:cut] = [self.eos] + [self.pad] * (cut - s - 1), [W_EOS] + [W_PAD] * (cut - s - 1)
         readings = [(frame(r["t_s"]), frame(r["t_s"] + len(r["text"].split()) * SPEECH_S_PER_WORD)) for r in replies if r.get("target") == "full"]
-        for r in replies:  # no silence learned where a reply has no target (2026-12-04): its surrounding pads get 0 too
+        for r in replies:  # no silence learned where a reply has no target: its surrounding pads get 0 too
             if not r["train"]:
                 lo = max([e.get("end_s", e["t_s"]) for e in events if e is not r and e["t_s"] <= r["t_s"]], default=0.0)
                 hi = min([e["t_s"] for e in events if e["t_s"] > r["t_s"]], default=None)

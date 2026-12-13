@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Tables for the sound cases (kokoro_a_sc; request entry "2026-12-07 (fourth)"): per batch and case the adapter's
+"""Tables for the sound cases (kokoro_a_sc): per batch and case the adapter's
 observed behaviour (the record's verdict), cases 2 and 3 also per owner line, and for case 7 (c7d, c7e) the sound's span against the reading's span.
 
 Reads the run folders named in the batches' worker logs. No scores of its own: `verdict` is the record's.

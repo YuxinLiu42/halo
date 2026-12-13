@@ -53,7 +53,7 @@ def rank(name: str) -> tuple[int, str]:
 GATES = {"heard+judge3": "J8c", "speaker+judge3": "J7c"}  # the gate's signal in each record names its version
 LABEL_AT = {"T17": (9, -3), "T18": (9, -3), "T17 + J7c": (-10, 10), "T18 + J7c": (8, -12), "T19": (9, -3),
             "T19 + J8c": (9, -4), "T20n": (-14, 10), "T20n + J8c": (8, 4)}  # label offsets (points) where two systems sit close
-SHORT_S = 2.5  # a request under this many seconds counts as short (the silent runs of 2026-12-10)
+SHORT_S = 2.5  # a request under this many seconds counts as short (the silent runs)
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 WEIGHTS, GATE, REF = "#2a78d6", "#1baf7a", "#9b9a95"
 

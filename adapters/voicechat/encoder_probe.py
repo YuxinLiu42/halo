@@ -1,6 +1,6 @@
 #!/usr/bin/env python
-"""encoder_probe.py: can VoiceChat's frozen audio encoder tell speakers apart? (item 9 of the analysis entry
-"2026-12-06 (evening, second)"; a probe only, no training; CPU)
+"""encoder_probe.py: can VoiceChat's frozen audio encoder tell speakers apart? (item 9 of the analysis;
+a probe only, no training; CPU)
 
     python encoder_probe.py --repo <omni_privacy> --checkpoint <VoiceChat-11B> --nemo <nemo-speech> \
         --cache <features.npz> --out <report dir>

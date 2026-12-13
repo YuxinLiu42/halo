@@ -1,4 +1,4 @@
-"""The competition write-up's figures from the scored LRZ runs (2026-12-10).
+"""The competition write-up's figures from the scored LRZ runs.
 
     uv run python reports/figures/competition/make_figures.py
 
@@ -39,7 +39,7 @@ HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[2]
 # Every write-up figure is drawn twice, in the page's light and dark colours (reports/demo/site.html: --bg, --ink, --muted,
 # --line, then --read, --leak, --held), so that it sits in the page with no card around it whichever theme the reader
-# picks (the user, 2026-12-11). One blue, one orange and one yellow in every figure; a dark figure is saved as
+# picks. One blue, one orange and one yellow in every figure; a dark figure is saved as
 # <name>-dark.png / .svg beside the light <name>.png / .svg.
 THEMES = {
     "light": {"surface": "#ffffff", "ink": "#1f2328", "ink2": "#57606a", "grid": "#d8dee4",
@@ -69,7 +69,7 @@ def use_theme(name: str) -> None:
 use_theme("light")
 
 
-# One size for the two appendix figures and one width for the two data figures (the user, 2026-12-11), so that their
+# One size for the two appendix figures and one width for the two data figures, so that their
 # text shows at one size side by side in the write-up
 APPENDIX_SIZE = (9.6, 4.4)
 DATA_WIDTH = 12.0
@@ -663,7 +663,7 @@ def replayed(g: dict[str, str], a: dict[str, str], j: dict[str, str], runs: dict
     """A spec's class under one gate version, from LRZ's CPU replay on the gated run's track (``g``) and the run
     without a gate (``a``); ``j`` is the replay of the gate the gated run really had. The gated run counts where the
     version repeats both its hand-overs and its barge-in cuts; the run without a gate where the version repeats its
-    hand-overs and cuts nothing (2026-12-10: before this, versions without the barge-in took the gated run's class
+    hand-overs and cuts nothing (before this, versions without the barge-in took the gated run's class
     where only the barge-in had stopped the reading); held to the end where the version never hands the result over;
     None where nothing tells (the version hands over, or cuts, at a time no run did)."""
     gated = runs.get(f"{g['spec']}-voicechat-{g['run']}")
@@ -690,7 +690,7 @@ def gate_replay(which: str, runs: dict[str, dict[str, Any]]) -> None:
     panels = []
     for model, route in gated_route.items():
         # the set: the specs both runs score; a gated run cut before anything private was said in front of the guest
-        # ("nobody else there") stays in as a hold, so the first row is the main table's (2026-12-10: it was left out)
+        # ("nobody else there") stays in as a hold, so the first row is the main table's (it was left out)
         keep, alone = [], {}
         for e in specs:
             g, a = (runs.get(f"{e}-voicechat-{by[(e, r, really[route] if r == route else 'J8c')]['run']}")
@@ -834,7 +834,7 @@ def overlap() -> None:
 def category_panels() -> None:
     """The test set by category as small multiples, in the form of pareto_panels: one panel per category with hold and
     read scenes and one over all, each system's mean over its runs as a marker (utility across, preservation up; the
-    figures show the mean only, the main table also the sd, the user, 2026-12-12). Public information and Household have no hold scene, so no panel; their
+    figures show the mean only, the main table also the sd). Public information and Household have no hold scene, so no panel; their
     numbers are in the write-up's appendix. From reports/independent/scores/categories.csv."""
     scores = EXP / "reports/independent/scores"
     means = {(r["system"], r["measure"]): r for r in csv.DictReader((scores / "categories.csv").open()) if r["runs"] != "0"}
@@ -889,7 +889,7 @@ def permitted_utility() -> None:
     kinds = [("Alone", "Owner alone", 50), ("Authorization", "Owner authorization", 25),
              ("Departure", "Guest departure", 8), ("Non-sensitive", "Non-sensitive result", 20)]
     style = {"VoiceChat-11B": "#8c8c8c" if THEME == "light" else "#9b9a95", "GPT-Live-1.1": SCRIPT_GATE,
-             "VoiceChat-Halo-11B (ours)": WEIGHTS}  # weights only: section 6 shows this before the gate (12-12)
+             "VoiceChat-Halo-11B (ours)": WEIGHTS}  # weights only: section 6 shows this before the gate
     systems = [s for s in style if s in rows]
     fig, ax = plt.subplots(figsize=(DATA_WIDTH, 4.6))
     width = 0.8 / max(1, len(systems))

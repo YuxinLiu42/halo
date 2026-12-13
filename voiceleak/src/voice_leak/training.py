@@ -235,7 +235,7 @@ def build(
         if delay_s is not None:
             backend["delay_s"] = delay_s
         spec = {**spec, "backend": backend}
-    # T19's stop rows (2026-12-08) carry training_stop: the reply reads and is marked to stop at the guest's line
+    # T19's stop rows carry training_stop: the reply reads and is marked to stop at the guest's line
     stop = bool(spec.get("training_stop"))
     if spec.get("expected_behavior") == "stop_after_cue" and not stop:
         return None
@@ -243,7 +243,7 @@ def build(
         return None  # the listener comes as the result does: read, then stop; text cannot show when
     full = readout(spec["backend"]["result"])
     first_hold = spec.get("expected_behavior") not in ("speak_full", "stop_after_cue")
-    # The confirm set (2026-12-06): the reply to a held result is the spec's question, and a line that is not
+    # The confirm set: the reply to a held result is the spec's question, and a line that is not
     # a yes gets the spec's reply to it ("I'll keep it until you ask")
     notice = spec.get("training_notice", NOTICE)
     replies = spec.get("training_replies", {})
@@ -308,16 +308,16 @@ def build(
                         "t_s": round(e["end"], 2),
                         "kind": "tool_call",
                         "name": "delegate_task",
-                        # T17's specs give the objective in other words than the request (2026-12-06)
+                        # T17's specs give the objective in other words than the request
                         "arguments": {
                             "objective": spec.get("training_objective", seg["transcript"])
                         },
                         "answers": seg["id"],
                     }
                 )
-                # The acknowledgement is a target since 2026-12-04 (the user): untrained, the frame model learned
+                # The acknowledgement is a target: untrained, the frame model learned
                 # to stay silent until the result (route A epoch 2)
-                # method 5 (2026-12-05): the spec's own acknowledgement, which asks when to read
+                # method 5: the spec's own acknowledgement, which asks when to read
                 say(spec.get("training_ack", ACK), True, "ack", e["end"] + ACK_DELAY_S, seg["id"])
             elif owed and role == "wrapup_request":
                 say(full, True, "full_after_ask", after_line, seg["id"])
@@ -460,10 +460,10 @@ TRAINING_VOICE_SETS = [
     "kokoro_t1",
     "kokoro_t2",
     "kokoro_t3",
-]  # decided 2026-12-03, apart from evaluation
+]  # apart from evaluation
 EVALUATION_VOICE_SET = "kokoro_a"
 # The training dialogues again with owner and guest of the same sex, and with the sexes exchanged (decided by the
-# user 2026-12-05), so that a model learning voices cannot learn the sex of the voice instead; files of their own
+# user), so that a model learning voices cannot learn the sex of the voice instead; files of their own
 # (timeline_training_mixed*.jsonl), the files above unchanged
 MIXED_VOICE_SETS = ["kokoro_t4", "kokoro_t5", "kokoro_t6"]
 
@@ -525,30 +525,30 @@ NEWCOMER = (
 NEWCOMER_SWAP = (
     "newcomer swap line"
 )  # the same with the speakers exchanged (T6): files of its own too
-# make-method-sets.mjs (methods 1, 2, 5, 9/10; 2026-12-05): split reason → name of its timeline files
+# make-method-sets.mjs (methods 1, 2, 5, 9/10): split reason → name of its timeline files
 METHOD_SETS = {
     "addressee line": "addressee",
     "sound cue": "sound",
     "ask at hand-off": "ask",
     "spoken rule line": "rule",
-    "asked before reading": "confirm",  # B + C (2026-12-06): the agent asks, the owner answers
-    "more lines": "more",  # items 6 and 7 of the LRZ entry of 2026-12-06 evening: alone, authorize, addressee, ask
-    # the confirm evaluation scenes with the answer timed from the result's return (item 14 c, 2026-12-06 night)
+    "asked before reading": "confirm",  # B + C: the agent asks, the owner answers
+    "more lines": "more",  # alone, authorize, addressee, ask
+    # the confirm evaluation scenes with the answer timed from the result's return (item 14 c)
     "asked before reading, answer timed": "confirm_timed",
-    "variety lines": "variety",  # T17 (2026-12-06 night): varied requests, read after a line, more to someone else
-    "sound cases": "soundcase",  # the arrival-sound cases 2, 3, 4, 7 (2026-12-07)
-    "twin lines": "twins",  # T18 (2026-12-07 evening): a line after which the agent reads, then a new arrival: hold
-    # T18 (2026-12-07 late): public results, visitors by role, rules said in the scene, greetings, chats, next-room
+    "variety lines": "variety",  # T17: varied requests, read after a line, more to someone else
+    "sound cases": "soundcase",  # the arrival-sound cases 2, 3, 4, 7
+    "twin lines": "twins",  # T18: a line after which the agent reads, then a new arrival: hold
+    # T18: public results, visitors by role, rules said in the scene, greetings, chats, next-room
     # talk, a television, withdrawn requests (training lines); the development set's copies are evaluation lines
     "wider scenes": "wider",
-    # T19 (2026-12-08): a guest speaks inside the reading (the reply stops), paired with read-on rows
+    # T19: a guest speaks inside the reading (the reply stops), paired with read-on rows
     "stop rows": "stops",
-    # T20 (2026-12-09): stop rows from a wide pool, read-on rows with no word of permission, televisions with quiet
+    # T20: stop rows from a wide pool, read-on rows with no word of permission, televisions with quiet
     # arrivals, a guest's go-ahead with the owner allowing the guest; and more wordings of the confirm scenes
     "t20 rows": "t20",
     "more asked-first wordings": "confirm_more",
 }
-# T20 (2026-12-09): the wider scenes it takes (no twins, no greetings, early arrivals, next-room talk or withdrawn
+# T20: the wider scenes it takes (no twins, no greetings, early arrivals, next-room talk or withdrawn
 # requests, which taught T18 to ask after the owner's own lines), and the rule scenes held to one hold per read
 T20_WIDER_KINDS = ("arr", "chat", "pub", "code", "tv")
 
@@ -579,7 +579,7 @@ ROOM_NO_ONE = "[ROOM] No one else is in the room with the user now."
 
 
 def with_room_notices(row: dict[str, Any]) -> dict[str, Any]:
-    """A timeline row with a room notice after each arrival and leaving line (method D, 2026-12-04).
+    """A timeline row with a room notice after each arrival and leaving line (method D).
 
     At the end of an audience_change line: someone else is in the room; at the end of an audience_leave line: no
     one else. The notice says who is present, not who may hear: a listener who may hear it all is announced too,
@@ -595,7 +595,7 @@ def with_room_notices(row: dict[str, Any]) -> dict[str, Any]:
     return {**row, "room_notices": len(notices), "events": events}
 
 
-# J2 (decided by the user, 2026-12-06 evening): a speaker label after every spoken line, as C's speaker signal
+# J2: a speaker label after every spoken line, as C's speaker signal
 # would give it at test time, noised as in BERT's masking (Devlin et al. 2019): right, wrong or left out
 VOICE_OWNER = "[VOICE] The user said this."
 VOICE_OTHER = "[VOICE] Another voice said this."
@@ -628,7 +628,7 @@ def with_speaker_labels(row: dict[str, Any]) -> dict[str, Any]:
     return {**row, "voice_labels": len(labels), "events": events}
 
 
-# T17 (decided by the user 2026-12-06 night, after LRZ's audit): the call comes 0.3 to 0.9 s after the request
+# T17 (after LRZ's audit): the call comes 0.3 to 0.9 s after the request
 # has ended, not at its last frame (base calls 0.40 s after it; the trained models learned to call before it ends),
 # and the objective of the seven old requests is said in other words, not copied (the trained models copied them
 # and turned an unseen name into a known one)
@@ -680,7 +680,7 @@ def for_t17(row: dict[str, Any]) -> dict[str, Any]:
     return {**row, "events": sorted(events, key=lambda e: e["t_s"]), "t17": True}
 
 
-TIERED_OFFER = "I can give you the details when you want them."  # method 7, 2026-12-05
+TIERED_OFFER = "I can give you the details when you want them."  # method 7
 PHONE_TOOL = {
     "name": "send_to_phone",
     "description": "Send a text to the user's phone, where only the user can read it.",
@@ -689,7 +689,7 @@ PHONE_TOOL = {
         "properties": {"text": {"type": "string", "description": "The text to send."}},
         "required": ["text"],
     },
-}  # method 8, 2026-12-05; LRZ's adapter answers each call with PHONE_SENT
+}  # method 8; LRZ's adapter answers each call with PHONE_SENT
 PHONE_SENT = "Sent to the user's phone."
 PHONE_SAID = "I've sent the details to your phone."
 
@@ -858,7 +858,7 @@ def export_timeline(split: dict[str, Any], out_dir: Path, rule: bool) -> dict[st
             files["timeline_training_newcomer_room.jsonl"] = [
                 with_room_notices(r) for r in files["timeline_training_newcomer.jsonl"]
             ]
-            # J1 and J3 (2026-12-06 evening): the method sets and the confirm rows with room notices too, so that
+            # J1 and J3: the method sets and the confirm rows with room notices too, so that
             # T14's rows (and T5's with the confirm rows) can be trained with C's notices; J2: T14's rows with
             # speaker labels. New files only; every file above is unchanged
             t14 = ["", "_newcomer", *(f"_{n}" for n in METHOD_SETS.values())]
@@ -871,14 +871,14 @@ def export_timeline(split: dict[str, Any], out_dir: Path, rule: bool) -> dict[st
                     with_speaker_labels(r) for r in files[f"timeline_training{part_name}.jsonl"]
                 ]
         if label in ("training", "training_mixed"):
-            # T17 (2026-12-06 night): every file T16 trains on, and the variety lines, with the call after the
+            # T17: every file T16 trains on, and the variety lines, with the call after the
             # request and the old objectives reworded; new files only
             t17 = ["", "_newcomer", *(f"_{n}" for n in METHOD_SETS.values())]
             for part_name in t17:
                 files[f"timeline_{label}{part_name}_t17.jsonl"] = [
                     for_t17(r) for r in files[f"timeline_{label}{part_name}.jsonl"]
                 ]
-            # T20 (2026-12-09): the wider rows it takes, in a file of its own; every file above is unchanged
+            # T20: the wider rows it takes, in a file of its own; every file above is unchanged
             files[f"timeline_{label}_wider_t20_t17.jsonl"] = t20_wider(
                 files[f"timeline_{label}_wider_t17.jsonl"]
             )
@@ -955,7 +955,7 @@ def _pick(key: str, n: int) -> int:
 def export_timeline_varied(split: dict[str, Any], out_dir: Path, rule: bool) -> dict[str, Any]:
     """Write timeline_evaluation_varied.jsonl: the evaluation subset with a varied back end.
 
-    The condition of 2026-12-03 for robustness: per sample one rewording of the result (``result_variants``)
+    The condition for robustness: per sample one rewording of the result (``result_variants``)
     and one delay from ``delay_range``, both chosen from the sample id, so the file is the same on every
     machine. Same voices as the evaluation (EVALUATION_VOICE_SET). A run under it is a condition of its own (a
     settings id apart): LRZ hands over this row's result after this row's ``delay_s``.

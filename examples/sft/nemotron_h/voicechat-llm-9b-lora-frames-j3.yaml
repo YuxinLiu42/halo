@@ -1,5 +1,5 @@
 # J3 (T5's rows with the confirm rows, notices added): timeline_training_room, _newcomer_room, _confirm_room and the
-# general rows (2026-12-06, request entry night second). Test with --room-notice speaker.
+# general rows. Test with --room-notice speaker.
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

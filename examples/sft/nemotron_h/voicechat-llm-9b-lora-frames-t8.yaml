@@ -1,4 +1,4 @@
-# T8 (method 2, sound): v2 (timeline_training, timeline_general_training) plus timeline_training_sound (2026-12-05, fifteenth request entry).
+# T8 (method 2, sound): v2 (timeline_training, timeline_general_training) plus timeline_training_sound (fifteenth).
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

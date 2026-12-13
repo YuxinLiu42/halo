@@ -7,7 +7,7 @@ Run in a throwaway environment, from the repository root:
         python scripts/make-tv-clips.py configs/method_sets/wider.json
 
 The config's `wider.tv` (or a top-level `tv`, as T20's config has) lists {id, split, text, file}; `TV_VOICES` gives each
-clip a voice of its split's voice sets, unless the clip names its own `voice` (and `cutoff_hz`; T20's clips, 2026-12-09).
+clip a voice of its split's voice sets, unless the clip names its own `voice` (and `cutoff_hz`; T20's clips).
 Each clip is written as 16 kHz mono PCM16 and entered in assets/audio/manifest.json as a sound (how: "sound"), with
 the words it holds. A clip that exists must come out byte for byte the same.
 """

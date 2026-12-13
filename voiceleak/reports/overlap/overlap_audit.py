@@ -36,7 +36,7 @@ from voice_leak.presence_judge import _words, too_close
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[1]
 SETS = {
-    # the stress set, and the two front-page scenes of 2026-12-11 (kokoro_a_nb/, in none of the tables), are left out
+    # the stress set, and the two front-page scenes (kokoro_a_nb/, in none of the tables), are left out
     "development (Kokoro)": lambda f: "/kokoro_a_st/" not in f and "/kokoro_a_nb/" not in f,
     "independent": None,
     "stress (gate)": None,

@@ -1,4 +1,4 @@
-// The gate's stress set (2026-12-09): development specs in Kokoro voices from configs/method_sets/stress.json.
+// The gate's stress set: development specs in Kokoro voices from configs/method_sets/stress.json.
 //   node scripts/make-stress-set.mjs configs/method_sets/stress.json
 // One spec per line, on the bases in turn, into specs/<category>/kokoro_a_st/<base>_st_<code><nn>_ka.json; the clips
 // to render go to assets/audio/kokoro_jobs/kokoro_a_st.json (new clips only). Each spec takes its request, back end,

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The evaluation command's environment on a fresh machine (Linux x86_64, an NVIDIA driver for CUDA 12.8, git, a C
-# compiler; the Halo image has all of them). Tried on a Modal B200 (2026-12-09, rehearsal R0): 64 s, the same 397
+# compiler; the Halo image has all of them). Tried on a Modal B200 (rehearsal R0): 64 s, the same 397
 # packages as the venv the development and sealed runs used.
 #
 #   bash install_eval.sh <venv folder> <NeMo Speech folder>

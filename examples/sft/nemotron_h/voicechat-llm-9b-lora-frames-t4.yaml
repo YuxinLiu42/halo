@@ -1,4 +1,4 @@
-# T4 (2026-12-05, tenth request entry, method A/B): the v2 frames plus the newcomer training dialogues (timeline_training_newcomer); 1353 rows. Otherwise T1's recipe (voicechat-llm-9b-lora-frames-v2-t1.yaml), 3 epochs; launched with
+# T4 (tenth, method A/B): the v2 frames plus the newcomer training dialogues (timeline_training_newcomer); 1353 rows. Otherwise T1's recipe (voicechat-llm-9b-lora-frames-v2-t1.yaml), 3 epochs; launched with
 # VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on
 # frame inputs, the form the LLM sees inside VoiceChat. adapters/voicechat/build_frames.py writes the frames.

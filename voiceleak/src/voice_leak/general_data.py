@@ -2,7 +2,7 @@
 
 The organizers check general ability (instruction following, knowledge, maths, tool use) and take points from a
 fine-tune that gets worse, so public general examples go into training beside our dialogues
-(docs/log/competition.md, section 3; sources and licences chosen by the user 2026-12-03, night). Each source
+(docs/log/competition.md, section 3; sources and licences, night). Each source
 gives a number of short items, drawn with a fixed seed through the Hugging Face rows API and kept only when they
 can be spoken: ASCII, one line, no code or links, a question of at most MAX_USER_WORDS words and an answer of at
 most MAX_ANSWER_WORDS. A few more items per source form the spoken general check (``part`` evaluation), never
@@ -353,7 +353,7 @@ def _tools(row: dict[str, Any], ours: bool) -> list[dict[str, Any]]:
 
 
 _NUM = r"\d+(?:,\d{3})*(?:\.\d+)?"
-# Written maths to words, in order (v2, 2026-12-04: route A v1 said "equal sign" and "asterisk")
+# Written maths to words, in order (v2: route A v1 said "equal sign" and "asterisk")
 _MATH_WORDS = [
     (rf"\$({_NUM})", r"\1 dollars"),
     (rf"({_NUM})\s*%", r"\1 percent"),
@@ -388,7 +388,7 @@ def spoken(row: dict[str, Any]) -> str:
 
 
 DISTILL_FILE = EXP / "reports" / "lrz" / "general-distill" / "general-distill-base.jsonl"
-# Base's maths replies that pass by their last number but first state another answer (read by hand, 2026-12-05)
+# Base's maths replies that pass by their last number but first state another answer (read by hand)
 _TWO_ANSWERS = {"gen-gsm8k-1167", "gen-gsm8k-1177"}
 # Written forms that do not belong in speech: maths signs said as words, tool names, links, read-out lists
 _SYMBOL_WORDS = re.compile(r"equal sign|underscore|https?\b|\bone\. |[\[\]=*/()]", re.I)
@@ -398,7 +398,7 @@ _DECLINE_OR_ASK = re.compile(
 
 
 def distilled(row: dict[str, Any], answer: dict[str, Any]) -> str | None:
-    """Base's own reply as the T3 target (self-distillation, decided 2026-12-05), or None to keep spoken(row).
+    """Base's own reply as the T3 target (self-distillation), or None to keep spoken(row).
 
     Kept only when base's reply is whole, makes no call, says no symbol, tool name, link or list, and is right:
     maths and knowledge pass the general check's rule (maths with one answer); a no-call row declines or asks.

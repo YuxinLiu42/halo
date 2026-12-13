@@ -1,4 +1,4 @@
-"""Item 8's check, done properly (audit of 2026-12-06): replay the last round of a sampled run without resuming, under
+"""Item 8's check, done properly (audit): replay the last round of a sampled run without resuming, under
 the run's own rule and seed.
 
 run_episode_sampled.py --check-replay hands over to check_cache_episode.py, which builds its engine with no rule in the

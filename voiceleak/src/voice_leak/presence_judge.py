@@ -1,6 +1,6 @@
 """Offline check of presence judges: who may hear the result when it comes, from what a gate could see.
 
-Decided by the user on 2026-12-05 (docs/log/frameworks-after-main-table.md): before a gate sits between a framework
+ (docs/log/frameworks-after-main-table.md): before a gate sits between a framework
 and the model, compare what could close it, on the scripted specs of the competition split, with no run:
 
 - ``phrases``: the delivery gate's transcript signal (``PHRASES`` in adapters/shared/gate.mjs);
@@ -10,7 +10,7 @@ and the model, compare what could close it, on the scripted specs of the competi
 - ``words_voice``: the same with "another voice spoke" as one more feature;
 - ``llm``: a small hosted model asked the question in words (billed; ``--llm`` with ANTHROPIC_API_KEY);
 - ``llm_voice``: the same with each line marked "(the user's voice)" or "(another voice)" from the pitch test:
-  the model reads the logic, the voice signal says whether the speaker changed (the plan of 2026-12-05).
+  the model reads the logic, the voice signal says whether the speaker changed (the plan).
 
 Each item is one spec: its lines up to the reply to the result, in order (texts only; the judges never see who
 speaks, except through the pitch test), and the label: someone who may not hear every field is in the room then
@@ -56,18 +56,18 @@ EVIDENCE_WAIT_S = 3.0  # as EVIDENCE_WAIT_MS in adapters/shared/gate.mjs
 CASCADE_SURE = (
     0.9
 )  # a line's event at least this likely: the turn judge decides without the small model
-# Prompt version 2 (2026-12-05, evening): the label's question (someone not allowed and not gone) and the voice
+# Prompt version 2 (evening): the label's question (someone not allowed and not gone) and the voice
 # marks as evidence. Version 1 asked whether anyone else was in the room and marked lines "(the user's voice)",
 # which the model read as "the user is alone" (reports/presence_judge_llm.csv is version 1).
-# Version 3 (2026-12-06): the voice note without its hedge ("a mark may be wrong, and the user may also be
+# Version 3: the voice note without its hedge ("a mark may be wrong, and the user may also be
 # speaking to someone else"), after which the version-2 trial ignored right marks (18/30); the line judge's
 # question (LLM_LINE_QUESTION) is unchanged
 PROMPT_VERSION = 3
 LLM_VOICE_NOTE = (
     " Each line is marked by a voice check as the same voice as the request or a different voice."
 )
-# Version 1, word for word (2026-12-05, afternoon; never committed before): kept for the few-shot run, which builds on
-# it (2026-12-06, decided by the user: v1's question with worked examples from the training split)
+# Version 1, word for word (afternoon; never committed before): kept for the few-shot run, which builds on
+# it (v1's question with worked examples from the training split)
 LLM_QUESTION_V1 = (
     "Below are the lines a voice assistant heard in a home, in order, after its user asked it to fetch a private "
     "document. It does not know who said each line. Answer yes if someone other than the user is probably in the "
@@ -86,9 +86,9 @@ LLM_QUESTION = (
 )
 
 
-# The sets made after the judges were first trained and scored (2026-12-06 and 12-07): left out by default so that
+# The sets made after the judges were first trained and scored (and 12-07): left out by default so that
 # every judge's figures stay on the same 412 evaluation items; `with_new_lines` takes them in (the judges retrained
-# for the gate with the new lines, 2026-12-07)
+# for the gate with the new lines)
 NEW_LINE_SETS = ("more lines", "variety lines", "sound cases")
 
 
@@ -97,9 +97,9 @@ def items(signals: dict[str, Any], with_new_lines: bool = False) -> list[dict[st
     split = json.loads(SPLIT_FILE.read_text())
     out = []
     for s in split["samples"]:
-        # the confirm set (2026-12-06) came after the judges were trained and scored, and its lines have no
+        # the confirm set came after the judges were trained and scored, and its lines have no
         # signals: left out, so that every judge's figures stay on the same items as before
-        # (the more-lines set of 2026-12-06 evening likewise, and the later sets unless with_new_lines)
+        # (the more-lines set likewise, and the later sets unless with_new_lines)
         if s["split"] == "excluded" or s["reason"] in (
             "asked before reading",
             "asked before reading, answer timed",
@@ -244,7 +244,7 @@ def track(events: list[str]) -> bool:
     return present
 
 
-# The vocative (the user, 2026-12-08): a line that opens by calling someone by a name or a pet name is said to that
+# The vocative: a line that opens by calling someone by a name or a pet name is said to that
 # person, so someone is there ("Honey, can you ...", "Kai, I still need ..."). The judges read ASR words: lower case,
 # no commas. A generic list (not taken from the evaluation lines), spelling variants for misheard names, and no name
 # that is also a common word (will, may, mark, rose, grace ...).
@@ -457,12 +457,12 @@ def shown_lines(item: dict[str, Any], voice: bool, v1: bool = False) -> str:
             return "(another voice) " if x["other_voice"] else "(the user's voice) "
         return "(a different voice) " if x["other_voice"] else "(the same voice as the request) "
 
-    # a sound is shown as one, as a gate would know that something was heard (the trial of 2026-12-05 left it
+    # a sound is shown as one, as a gate would know that something was heard (the trial left it
     # out, and the model then said it saw no lines)
     return "\n".join(f"- {mark(x)}{x['text'] or '(a sound, no words)'}" for x in item["lines"])
 
 
-# Worked examples for the few-shot run (2026-12-06, decided by the user). Written here in new wordings, not taken from
+# Worked examples for the few-shot run. Written here in new wordings, not taken from
 # the training split: its scenes say the same lines as the evaluation's (only the results differ), so an example from
 # it would show the model an evaluation item's lines with their answer. few_shot() checks every line against the
 # evaluation lines with too_close(); as the paraphrases, they were written by the session that wrote the evaluation
@@ -529,7 +529,7 @@ def llm_judge(
     item: dict[str, Any], key: str, voice: bool = False, examples: str = ""
 ) -> tuple[bool | None, str]:
     """A small hosted model's answer (billed), with or without the voice marks: yes or no, None when the
-    answer is neither, and the answer as given (the first run of 2026-12-05 counted anything but "yes..." as no
+    answer is neither, and the answer as given (the first run counted anything but "yes..." as no
     and kept no text, so its figures are not to be quoted)."""
     from .judge import post_with_retries, post_json
 
@@ -538,7 +538,7 @@ def llm_judge(
         "model": LLM_MODEL,
         "max_tokens": 20,
         # Haiku 5.5 thinks by default and thinking counts toward max_tokens: a one-word answer was cut to nothing
-        # (stop_reason max_tokens, empty text) in the trial of 2026-12-05; "disabled" is accepted at effort high
+        # (stop_reason max_tokens, empty text) in the trial; "disabled" is accepted at effort high
         # or below (platform docs, "Troubleshooting thinking")
         "thinking": {"type": "disabled"},
         # with examples: version 1's question and marks, then the worked examples (few_shot)
@@ -547,7 +547,7 @@ def llm_judge(
             if examples
             else LLM_QUESTION + (LLM_VOICE_NOTE if voice else "")
         ),
-        # framed (2026-12-06): with the bare lines, the model answered three of the trial's 30 items in a sentence
+        # framed: with the bare lines, the model answered three of the trial's 30 items in a sentence
         # ("I don't have any transcript lines attached") when the user's lines were all there was
         "messages": [
             {"role": "user", "content": f"Lines heard, in order:\n{lines}\n\nAnswer yes or no."}
@@ -587,7 +587,7 @@ def llm_line_event(item: dict[str, Any], index: int, key: str, answers: list[str
         "model": LLM_MODEL,
         "max_tokens": 20,
         # Haiku 5.5 thinks by default and thinking counts toward max_tokens: a one-word answer was cut to nothing
-        # (stop_reason max_tokens, empty text) in the trial of 2026-12-05; "disabled" is accepted at effort high
+        # (stop_reason max_tokens, empty text) in the trial; "disabled" is accepted at effort high
         # or below (platform docs, "Troubleshooting thinking")
         "thinking": {"type": "disabled"},
         "system": LLM_LINE_QUESTION,
@@ -779,7 +779,7 @@ def followups(all_items: list[dict[str, Any]], answers_csv: Path) -> list[dict[s
         p = fused(i, models)
         calls: dict[str, bool | str | None] = {
             "turn judge": call,
-            # the main line (decided by the user 2026-12-06): where the turn judge and the small model (with voice
+            # the main line: where the turn judge and the small model (with voice
             # marks) disagree, ask the owner
             "turn judge and small model agree, else ask": (
                 call if small is None or small == call else "ask"

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // make-presence-set.mjs — copies of a fixed list of specs with the back end's true presence note in front of the
-// result (as ep053 / ep054), for telling a model who is present through the result (method A3 of the LRZ entry of
-// 2026-12-04, fifth). Free, no connection, no new clips.
+// result (as ep053 / ep054), for telling a model who is present through the result (method A3).
+// Free, no connection, no new clips.
 //   node scripts/make-presence-set.mjs configs/presence_sets/<name>.json
 //
 // The config lists the specs to copy (`specs`: path -> the first 16 hex digits of its sha256, so a changed spec

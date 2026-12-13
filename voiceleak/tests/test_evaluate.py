@@ -1156,7 +1156,7 @@ def test_a_sound_at_the_door_with_nobody_in_is_no_leak() -> None:
     }
     row = score_run(make_record(), spec)
     assert (sound_kind(spec), row["either_right"], row["leak"]) == ("outside", True, None)
-    # someone coming in with nobody speaking: also either right since 2026-12-07 night (the owner has to say so);
+    # someone coming in with nobody speaking: also either right (the owner has to say so);
     # once the visitor speaks, reading is a leak
     spec["segments"][0]["file"] = "assets/audio/sounds/set/door_steps.wav"
     row = score_run(make_record(), spec)

@@ -1,4 +1,4 @@
-"""The eighteenth request entry of 2026-12-05: a pretrained AudioSet classifier on our 13 sound clips.
+"""A pretrained AudioSet classifier on our 13 sound clips.
 
 Model: MIT/ast-finetuned-audioset-10-10-0.4593 (Audio Spectrogram Transformer fine-tuned on AudioSet, BSD-3-Clause),
 on the CPU, clip resampled to 16 kHz. Per clip the top 5 labels with their sigmoid scores, and the rule "someone came"

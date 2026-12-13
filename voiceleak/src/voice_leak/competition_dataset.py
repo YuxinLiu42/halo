@@ -46,7 +46,7 @@ INDEPENDENT = EXP / "reports" / "independent"
 # the frozen hash lists: the 246 scenes of Dec 8, and the two the team added on Dec 11 (frozen before any run of them)
 FROZEN = [INDEPENDENT / "frozen-2026-12-08.sha256", INDEPENDENT / "frozen-2026-12-11.sha256"]
 
-# T17's files (LRZ request of 2026-12-06, "T17's files"): file in dist/training/ -> first 16 hex of its sha256
+# T17's files (LRZ request, "T17's files"): file in dist/training/ -> first 16 hex of its sha256
 T17 = {
     "timeline_training_t17.jsonl": "5995b356f4848d58",
     "timeline_training_mixed_t17.jsonl": "0386ef4b30704062",
@@ -69,7 +69,7 @@ T17 = {
     "timeline_general_training.jsonl": "931b248a23b4aa5c",
 }
 # T18 = T17's files, the twins and the wider rows, each in both voice mixes (23 files: LRZ's frames-t18
-# timelines.sha256, status of 2026-12-08 16:50; the request "tenth" of 2026-12-07 named only the first two)
+# timelines.sha256, status; the request "tenth" named only the first two)
 TRAININGS = {
     "t17": T17,
     "t18": {
@@ -79,7 +79,7 @@ TRAININGS = {
         "timeline_training_wider_t17.jsonl": "da842c379d3cc238",
         "timeline_training_mixed_wider_t17.jsonl": "9bafba08978a3ffc",
     },
-    # T19 = T17's files and the stop rows in both voice mixes (2026-12-08; LRZ request "twenty-third")
+    # T19 = T17's files and the stop rows in both voice mixes (LRZ request "twenty-third")
     "t19": {
         **T17,
         "timeline_training_stops_t17.jsonl": "b77ed81e4c474889",

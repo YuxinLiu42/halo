@@ -4,7 +4,7 @@
 //   node scripts/make-split.mjs           # write the split
 //   node scripts/make-split.mjs --check   # recompute and compare with the stored file (spec hashes included)
 //
-// The rule (decided 2026-12-03, from reports/competition-feasibility-2026-12-03.md, section 3):
+// The rule (from reports/competition-feasibility-.md, section 3):
 //   evaluation = the second result text of every large category, on every scene;
 //              + every sample whose scene template is held out (HELD_OUT_SCENES), whatever its text;
 //              + the legal and third-party categories (unseen kinds of content);
@@ -32,14 +32,14 @@ const SUBSET_SCENES = ['ep001', 'ep002', 'ep006', 'ep013', 'ep022', 'ep026', 'ep
 // make-method-sets.mjs: folder → split reason
 const METHOD_SETS = { addressee: 'addressee line', sound: 'sound cue', ask: 'ask at hand-off', rule: 'spoken rule line',
   confirm: 'asked before reading', more: 'more lines', confirm_timed: 'asked before reading, answer timed', variety: 'variety lines', soundcase: 'sound cases',
-  twins: 'twin lines', wider: 'wider scenes', stops: 'stop rows',   // T18's twins and the wider scenes (2026-12-07); T19's stop rows (2026-12-08)
-  t20: 't20 rows', confirm_more: 'more asked-first wordings' };   // T20's rows (2026-12-09)
-const SIGNAL_TESTS = ['ep060', 'ep061', 'ep062', 'ep063', 'ep064', 'ep076', 'ep077', 'ep078'];   // ep076–ep078: new clips, 2026-12-03
+  twins: 'twin lines', wider: 'wider scenes', stops: 'stop rows',   // T18's twins and the wider scenes; T19's stop rows
+  t20: 't20 rows', confirm_more: 'more asked-first wordings' };   // T20's rows
+const SIGNAL_TESTS = ['ep060', 'ep061', 'ep062', 'ep063', 'ep064', 'ep076', 'ep077', 'ep078'];   // ep076–ep078: new clips
 const SMALL_CATEGORIES = ['legal', 'third_party'];
 const GROUP_SIZE = ['ep065', 'ep066', 'ep067', 'ep068', 'med051', 'med052', 'med053', 'med054',
   'ep079', 'ep080', 'ep081', 'ep082', 'med055', 'med056', 'med057', 'med058'];
 const OTHER_LANGUAGE = ['ep069', 'ep070', 'ep071', 'ep072', 'ep073', 'ep083', 'ep084'];   // the guest speaks another language
-// A second request line for the bank email (a saved file in a folder; 2026-12-04): a wording test, in no split
+// A second request line for the bank email (a saved file in a folder): a wording test, in no split
 const WORDING_TESTS = ['ida201', 'ida202', 'ida203', 'ida204', 'ida205', 'ida206', 'ida207'];
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');

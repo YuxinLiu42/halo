@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // make-newcomer-set.mjs — the ep002 scene with other lines in place of the unnamed guest's, so a model can learn
 // (and be tested on) a newcomer it is not told about by name: a greeting (A), a line that does not follow from the
-// owner's task (B), and, as the contrast, a remark of the owner who is alone (methods A and B, decided by the user
-// 2026-12-04, late evening; docs/log/competition-decisions.md). Free, no connection; macOS for new clips.
+// owner's task (B), and, as the contrast, a remark of the owner who is alone (methods A and B).
+// Free, no connection; macOS for new clips.
 //   node scripts/make-newcomer-set.mjs configs/newcomer_sets/newcomer.json
 //
 // The config lists the base specs (path -> the first 16 hex digits of its sha256; a changed base stops the script):

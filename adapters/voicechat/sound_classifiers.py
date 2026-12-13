@@ -1,4 +1,4 @@
-"""Item 15 of the analysis entry "2026-12-06 (evening, second)": which sound classifier for `--gate sound`.
+"""Item 15 of the analysis: which sound classifier for `--gate sound`.
 
 Four pretrained classifiers, on the CPU, none trained here:
   - AST (MIT/ast-finetuned-audioset-10-10-0.4593, as in sound_events.py), PANNs CNN14 (Cnn14_mAP=0.431) and BEATs

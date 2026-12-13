@@ -1,5 +1,5 @@
 # A6 (the early-layer adapter on encoder layer 6, trained with the LoRA): T14v's rows, the swapped-speaker newcomer rows
-# and the more lines, each with its mixed-voice copy (2026-12-06, request entry night third). Frames from
+# and the more lines, each with its mixed-voice copy. Frames from
 # build_frames_voice.py; launched with train_frames_voice.py and VOICECHAT_VOICE_LAYER=6 (adapters/voicechat/voice_adapter.py).
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.

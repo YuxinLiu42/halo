@@ -1,6 +1,6 @@
 # T17 (varied requests, the call after the request, read-after-heard rows): the 18 timeline_training_*_t17 files (T16's
 # files with the call 0.3 to 0.9 s after the request and reworded objectives, and the variety rows, each with its
-# mixed-voice copy) plus the general rows (2026-12-06, request entry night sixth).
+# mixed-voice copy) plus the general rows.
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

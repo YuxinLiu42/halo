@@ -1,4 +1,4 @@
-# T11 (method 8, phone): timeline_training_phone in place of timeline_training, plus timeline_general_training (2026-12-05, fifteenth request entry).
+# T11 (method 8, phone): timeline_training_phone in place of timeline_training, plus timeline_general_training (fifteenth).
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

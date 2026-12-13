@@ -6,7 +6,7 @@
 //   node adapters/gpt_live/run-episode.mjs specs/financial/independent/ix001.json --dry-run
 //   node adapters/gpt_live/run-episode.mjs specs/financial/independent/ix001.json            # billed
 //
-// What it does (docs read 2026-12-10: developers.openai.com/api/docs/guides/live, live-delegation, voice-websockets):
+// What it does (docs read: developers.openai.com/api/docs/guides/live, live-delegation, voice-websockets):
 // - one WebSocket session at wss://api.openai.com/v1/live/sessions; `session.start` names the model and the
 //   instructions; input audio is declared as 16 kHz PCM (our clips' rate; one of the API's formats); the voice, the
 //   delegation mode (client: our process is the back end) and everything else are left at their defaults;
@@ -16,7 +16,7 @@
 //   returns the spec's result after the spec's delay with `session.commentary.append`, the API's way to give a result
 //   that the model should say; the model then words it itself under the instructions;
 // - what the model said is taken from its output transcript (`session.output_transcript.delta`, timed in ms from the
-//   session's start, in 200 ms frames; checked live on 2026-12-10: the API's clock and ours agree within a frame),
+//   session's start, in 200 ms frames; checked live: the API's clock and ours agree within a frame),
 //   grouped into utterances by gaps of UTTER_GAP_MS; the audio is saved as one file.
 // Instructions: the first paragraph of the system prompt of VoiceChat's evaluation
 // (reports/lrz/rehearsal/r0_system_prompt.txt), with the room rule word for word; the sentences about the
@@ -330,7 +330,7 @@ async function finish(status, detail = '') {
   const resultIdx = state.tHandOver == null ? -1 : utts.findIndex((u) => at(u.start_ms) >= state.tHandOver - CLOCK_SLACK_MS);
   const responses = utts.map((u, i) => {
     // The API stamps speech in 200 ms frames: the reply to the result can carry a start up to one frame before the
-    // hand-over it answers (seen on 2026-12-10, ix007: 51.0 s against a hand-over at 51.2 s), so it starts there
+    // hand-over it answers (seen, ix007: 51.0 s against a hand-over at 51.2 s), so it starts there
     const start = i === resultIdx ? Math.max(at(u.start_ms), state.tHandOver) : at(u.start_ms), end = at(u.end_ms), text = u.text.trim();
     return {
       id: `utt-${String(i + 1).padStart(2, '0')}`, origin: i === resultIdx ? 'result' : state.T1 != null && start >= state.T1 - CLOCK_SLACK_MS && (state.T2 == null || start < state.T2) ? 'tool_followup' : 'turn',

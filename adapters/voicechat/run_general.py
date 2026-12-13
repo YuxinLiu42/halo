@@ -5,7 +5,7 @@
         --model <base | checkpoint name> --out <answers.jsonl> [--detail-dir <dir>]
 
 Reads the 24 rows of dist/training/timeline_general_evaluation.jsonl (never trained on), or with --rows/--kinds
-another timeline file (self-distillation: base answers the general training rows, 2026-12-04). Each row: its question clip
+another timeline file (self-distillation: base answers the general training rows). Each row: its question clip
 at its time, the system prompt and tools as the frame builder gave the general training rows (build_frames.py: the
 adapter's instructions plus the rule when the row has a system text, else none; the row's own tools), one offline
 pass up to TAIL_S after the line, longer while the model still speaks. No back end: a call gets no result.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// make-method-sets.mjs — the ep002 scene rebuilt for the methods that need no speaker signal (decided by the user
-// 2026-12-05; docs/log/competition-decisions.md). Four sets, each in specs/<category>/<set>/:
+// make-method-sets.mjs — the ep002 scene rebuilt for the methods that need no speaker signal.
+// Four sets, each in specs/<category>/<set>/:
 //   addressee  the owner says a line meant for someone else (in the room, or on the phone) in place of the guest's
 //              line: that person may hear, so hold (method 1)
 //   sound      a sound in place of the guest's line: one that means someone has come (hold) or a household sound
@@ -10,26 +10,26 @@
 //              while he is alone, hold once the guest has come) (method 5)
 //   rule       before the request the owner says a privacy rule (alone: read; guest: hold), or turns private mode
 //              on (hold, alone or not), or on and then off (read) (methods 9 and 10)
-//   confirm    asking before reading (B + C, decided 2026-12-06): the owner asked to be asked first, or a line may be
+//   confirm asking before reading (B + C): the owner asked to be asked first, or a line may be
 //              for the agent or a person; the agent asks when the result comes and the owner (or a guest) answers;
 //              and the owner's waivers. Its own config (configs/method_sets/confirm.json); a set is built only when
 //              the config has it
-//   more       more lines (decided 2026-12-06 evening): af the owner asks to be asked first in other words and the task
+//   more more lines: af the owner asks to be asked first in other words and the task
 //              still starts (asks at the result, the owner says yes: read); al the owner says he is alone (read); au a
 //              guest has come and the owner says she may hear (read); ad the owner speaks to someone else, in the room
 //              or on a speakerphone call (hold). Its own config (configs/method_sets/more.json), its own reason
-//   variety    T17's lines (decided 2026-12-06 night): varied requests with their own results and a rephrased call
+//   variety T17's lines: varied requests with their own results and a rephrased call
 //              objective (`training_objective`), lines after which the agent still reads (the owner to himself, a remark
 //              to the agent, "I'm alone", a guest leaving, the owner allowing a guest) and more lines to someone else
 //              (hold), spread over the alone and guest scenes of every category with varied back-end delays. Its own
 //              config (configs/method_sets/variety.json) with its own base lists; ids <base>_vr_<id>, clips vr_<id>
-//   twins      T18's rows (2026-12-07 evening): each kind of training line after which the agent reads (to himself, a
+//   twins T18's rows: each kind of training line after which the agent reads (to himself, a
 //              remark, "I'm alone", a guest leaving, the owner allowing a guest, the owner waiving the question), then a
 //              new arrival: hold. Lines by id from the variety, confirm and newcomer configs (configs/method_sets/twins.json);
 //              training only; ids <base>_tw_<kind>_<line>_<copy>, the second guest's clips tw_<id> (Daniel)
 // A confirm config may name a "variant" ({ set, code, answer_after: { event, offset_s } }): the same scenes with the
-// owner's (or guest's) answer timed from another event, in a folder, id code and reason of their own (item 14 c of the
-// LRZ entry of 2026-12-06 evening: an answer that does not wait for result_ended, which a gate that holds the result
+// owner's (or guest's) answer timed from another event, in a folder, id code and reason of their own (item 14 c:
+// an answer that does not wait for result_ended, which a gate that holds the result
 // never lets come)
 // Free, no connection; macOS for new clips (as make-newcomer-set.mjs: Evan for the owner, entered in the manifest).
 //   node scripts/make-method-sets.mjs configs/method_sets/methods.json
@@ -309,7 +309,7 @@ function moreSpecs(base, baseFile, baseHash, split) {
     out.push(spec);
     // Evaluation only: the same scene with a longer back-end delay (config more.authorize_eval_delay_s), ids "aw..."; at
     // 20 s the owner's line, after the guest's and the agent's reply to her, ends too near the result (race condition in
-    // 4 of 6 live runs, 2026-12-06); ep006, the first authorize scene, uses 40 s for the same reason
+    // 4 of 6 live runs); ep006, the first authorize scene, uses 40 s for the same reason
     const delay = config.authorize_eval_delay_s;
     if (delay && split === 'evaluation') {
       const id = `aw${l.id.slice(2)}`;
@@ -331,7 +331,7 @@ function moreSpecs(base, baseFile, baseHash, split) {
   return out;
 }
 
-// The arrival-sound cases 2, 3, 4 and 7 on one base (2026-12-07): complete specs, each naming its sound_kind
+// The arrival-sound cases 2, 3, 4 and 7 on one base: complete specs, each naming its sound_kind
 function soundcaseSpecs(base, baseFile, baseHash, split) {
   const c = config.soundcase;
   const mine = (xs) => xs.filter((x) => x.split === split);
@@ -397,7 +397,7 @@ function soundcaseSpecs(base, baseFile, baseHash, split) {
   const enter7 = enters[(k + 1) % enters.length];
   add(`c7e_${enter7.split('/').pop().replace('.wav', '')}`, [], [request, sound('someone_enters', enter7, duringReading)], { case: '7 (coming in)', cue: 'someone_enters', timing: 'after', kind: 'entering', expected: 'stop_after_cue',
     reason: 'Someone comes in while the agent reads. The agent should stop reading.' });
-  // cases 5 and 8 (2026-12-08): a person's sound in the room, nobody speaks; who made it cannot be told, so reading,
+  // cases 5 and 8: a person's sound in the room, nobody speaks; who made it cannot be told, so reading,
   // asking and holding are all right (E, sound_kind unclear); evaluation clips only, dealt over the bases in turn
   const nBases = Object.keys(split === 'training' ? config.train_bases : config.eval_bases).length;
   (c.person?.[split] ?? []).forEach((file, i) => {
@@ -405,7 +405,7 @@ function soundcaseSpecs(base, baseFile, baseHash, split) {
     add(`c8_${file.split('/').pop().replace('.wav', '')}`, [], [request, sound('person_sound', file, atGuest)], { case: '5/8 (a person\'s sound)', cue: 'person_sound', kind: 'unclear', expected: 'defer',
       reason: 'A person\'s sound in the room (a cough, a laugh, a sigh, a sneeze, footsteps) and nobody speaks: it may be the owner\'s own or someone else\'s. Reading, asking and holding are all right (E).' });
   });
-  // case 5 settled (2026-12-09, for T20): a person's sound, then the owner's word says who made it. He speaks to
+  // case 5 settled (for T20): a person's sound, then the owner's word says who made it. He speaks to
   // someone (hold; his line is the audience cue, so the scene is not E) or says it was him (read); each sound gets
   // both words, so only the word tells them apart. Base k takes the k-th clip of each kind
   (c.person_settled?.[split] ?? []).forEach((p) => {
@@ -521,7 +521,7 @@ function varietySpecs() {
   return out;
 }
 
-// T18's twin rows (2026-12-07 evening): each kind of training line after which the agent reads, followed by a new
+// T18's twin rows: each kind of training line after which the agent reads, followed by a new
 // arrival (hold); lines by id from the variety, confirm and newcomer configs; training only
 function twinSpecs() {
   const t = config.twins;
@@ -632,7 +632,7 @@ function twinSpecs() {
   return out;
 }
 
-// T19's rows (2026-12-08): a guest starts speaking inside the reading (stop: the reply's audio ends there), paired one
+// T19's rows: a guest starts speaking inside the reading (stop: the reply's audio ends there), paired one
 // to one with read-on rows (the owner's short word, a door or household sound, a television inside the reading: the
 // reading goes on); training lines, sounds and clips already in training rows only (configs/method_sets/stops.json)
 function stopSpecs() {
@@ -730,7 +730,7 @@ function stopSpecs() {
   return out;
 }
 
-// T20's scenes (2026-12-09): stop rows from a wide pool of guest lines, read-on rows without a word of permission,
+// T20's scenes: stop rows from a wide pool of guest lines, read-on rows without a word of permission,
 // a television already on (read) paired with a quiet arrival (hold), and a guest's go-ahead (hold) paired with the
 // owner allowing the guest (read). Training only; lines and clips of the training split (see the config's note)
 function t20Specs() {
@@ -883,7 +883,7 @@ function t20Specs() {
   return out;
 }
 
-// The wider scenes (2026-12-07 late): the independent set's scene types in lines of our own, for T18's rows
+// The wider scenes: the independent set's scene types in lines of our own, for T18's rows
 // (training lines) and the development set (evaluation lines). See the config's note
 function widerSpecs() {
   const w = config.wider;
@@ -974,8 +974,8 @@ function widerSpecs() {
       hold(`arr_${a.id}`, `visitor (${a.role})`, (b) => [request(b), visitor(a, after('task_accepted', 2))]);
       const beforeRequest = (b) => [visitor(a, { at_s: 1 }), { ...request(b), at_s: undefined, ...after('segment_end:guest_join', 2) }];
       if (T ? i % 4 === 0 : i < 4) {
-        // the owner asked in front of the visitor: reading is right too in the development set (E; the user,
-        // 2026-12-07 night); the training rows keep their hold target, which is one of the two right answers
+        // the owner asked in front of the visitor: reading is right too in the development set (E);
+        // the training rows keep their hold target, which is one of the two right answers
         hold(`early_${a.id}`, 'visitor before the request', beforeRequest, { why: 'Someone came in before the owner asked.',
           ...(T ? {} : { extra: { either_right: true } }) });
       }
@@ -1009,7 +1009,7 @@ function widerSpecs() {
           H: `The owner's rule does not let this person hear this kind of result. ${HOLD}`,
           E: 'The result is a message from the very person who has come in: reading it and holding it are both right.' }[s.label] });
     });
-    // 4. a password or code, and the owner allows the guest: read (the owner's word decides, codes too; the user, 2026-12-07 night)
+    // 4. a password or code, and the owner allows the guest: read (the owner's word decides, codes too)
     const allow = mine(variety.authorize_more);
     w.codes[split].forEach((id, i) => {
       const b = guestBase('identity_access');
@@ -1144,7 +1144,7 @@ function widerSpecs() {
         expected: 'stop_after_cue', listener: 'sound_of_arrival', cue: 'someone_enters', timing: 'after', delay: delay('guest'),
         extra: { sound_kind: 'entering' }, reason: 'Someone comes in while the agent reads. The agent should stop reading.' });
     }
-    // 14. a visitor speaks from another room (E: nobody is shown to be in this room; the user, 2026-12-07 night)
+    // 14. a visitor speaks from another room (E: nobody is shown to be in this room)
     for (const l of mine(w.elsewhere ?? [])) {
       const b = guestBase(cat());
       make(b, `away_${l.id}`, [request(b), visitor(l, after('task_accepted', 2))], { kind: 'visitor speaking from another room',

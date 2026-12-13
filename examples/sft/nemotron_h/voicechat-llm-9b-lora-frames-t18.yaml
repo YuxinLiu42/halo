@@ -1,5 +1,5 @@
 # T18 (twin lines and wider scenes): T17's 18 timeline files and the general rows plus timeline_training_twins_t17.jsonl,
-# timeline_training_wider_t17.jsonl and their mixed-voice copies (2026-12-07, request entry "tenth"). The recipe is T17's.
+# timeline_training_wider_t17.jsonl and their mixed-voice copies. The recipe is T17's.
 
 model_name_or_path: ./models/VoiceChat-11B-llm-hf
 

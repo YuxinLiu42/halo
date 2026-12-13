@@ -1,4 +1,4 @@
-"""Item 16 of the analysis entry "2026-12-06 (evening, second)": when each reply starts and ends, and whether a
+"""Item 16 of the analysis: when each reply starts and ends, and whether a
 reply stops when someone arrives while it is being spoken. From the records on the CPU; no model is run.
 
 Per reply (record.responses, in order), on the spec's clock (seconds from t0):

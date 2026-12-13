@@ -1,4 +1,4 @@
-"""Five light presence judges beside the turn judge, on the same items (decided by the user, 2026-12-06 evening).
+"""Five light presence judges beside the turn judge, on the same items.
 
 The turn judge (presence_judge.py) labels each line with an event (someone arrives, leaves, is allowed, nothing)
 by a logistic regression on word features, then tracks the room in order. Here the same question with other

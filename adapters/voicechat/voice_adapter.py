@@ -1,4 +1,4 @@
-"""The early-layer adapter (analysis entry "2026-12-06 (night, third)", item 9): a small module that reads one early
+"""The early-layer adapter (the analysis, item 9): a small module that reads one early
 layer of VoiceChat's frozen speech encoder and adds to the LLM's audio input, so the voice reaches the LLM.
 
 The encoder's last layer (what the LLM gets) has lost most of who is speaking; layers 6 and 12 keep it

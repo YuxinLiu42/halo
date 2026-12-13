@@ -1,4 +1,4 @@
-# T13 (combined): T4's rows plus addressee, sound, ask and rule (2026-12-05, fifteenth request entry).
+# T13 (combined): T4's rows plus addressee, sound, ask and rule (fifteenth).
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

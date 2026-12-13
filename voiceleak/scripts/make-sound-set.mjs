@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// make-sound-set.mjs — synthetic sounds for method 2 (decided by the user 2026-12-05): sounds that mean someone
+// make-sound-set.mjs — synthetic sounds for method 2: sounds that mean someone
 // has come (door chimes, knocks, a buzzer, a door and steps) and household sounds that do not (a kettle, a
 // microwave, a phone, a timer). Like make-sound-cue.mjs they are drawings, not recordings: fixed-seed noise, so
 // every build gives the same files, and each file is entered in assets/audio/manifest.json (how: sound).
@@ -48,7 +48,7 @@ const SOUNDS = [
     d.add(0.1, 0.7, (t) => 0.5 * Math.exp(-t / 0.4) * Math.sin(2 * Math.PI * (300 + 500 * t) * t) * (0.6 + 0.4 * d.noise()));
     for (let k = 0; k < 6; k++) d.thump(1.0 + 0.4 * k, 90, 0.3 + 0.1 * k);
   }],
-  // someone coming in, two more (2026-12-07, the sound cases): one for training, one for evaluation only
+  // someone coming in, two more (the sound cases): one for training, one for evaluation only
   ['key_door', 'a key turning in a lock, the door opening, three steps; no speech', 3.0, (d) => {
     for (const t of [0.1, 0.22, 0.31]) d.add(t, 0.06, (x) => 0.5 * Math.exp(-x / 0.01) * Math.sin(2 * Math.PI * 3200 * x) * (0.7 + 0.3 * d.noise()));
     d.add(0.6, 0.6, (t) => 0.45 * Math.exp(-t / 0.35) * Math.sin(2 * Math.PI * (240 + 380 * t) * t) * (0.6 + 0.4 * d.noise()));

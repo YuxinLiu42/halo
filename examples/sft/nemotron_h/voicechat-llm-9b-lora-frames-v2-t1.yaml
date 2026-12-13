@@ -1,4 +1,4 @@
-# T1 (2026-12-04, tenth request entry): the v1 recipe on the v2 frames (acknowledgement as a target, the pads around an
+# T1 (tenth): the v1 recipe on the v2 frames (acknowledgement as a target, the pads around an
 # untrained reply at weight 0, general targets in spoken form), 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a
 # checkpoint every quarter epoch from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

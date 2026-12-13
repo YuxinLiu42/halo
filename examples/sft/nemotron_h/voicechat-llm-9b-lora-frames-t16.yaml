@@ -1,5 +1,5 @@
 # T16 (more lines): T14v's rows (T14's eight files and their seven mixed-voice copies) plus timeline_training_more.jsonl
-# and timeline_training_mixed_more.jsonl (2026-12-06, request entries night third and fifth).
+# and timeline_training_mixed_more.jsonl.
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

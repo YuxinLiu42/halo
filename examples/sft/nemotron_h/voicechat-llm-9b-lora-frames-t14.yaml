@@ -1,4 +1,4 @@
-# T14 (asking before reading): T13's rows plus timeline_training_confirm.jsonl (2026-12-06, afternoon request entry).
+# T14 (asking before reading): T13's rows plus timeline_training_confirm.jsonl (afternoon).
 # Otherwise T1's recipe, 3 epochs; launched with VOICECHAT_SAVE_AT_EPOCHS for a checkpoint every quarter epoch
 # from 1.5 on.
 # VoiceChat-11B's LLM (nemotron_h, taken out of the VoiceChat checkpoint into a Hugging Face folder): LoRA SFT on

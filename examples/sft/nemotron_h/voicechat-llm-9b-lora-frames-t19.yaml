@@ -1,5 +1,5 @@
 # T19 (the reading stops for another voice, and reads on for the owner and sounds): T17's 18 timeline files and the general
-# rows plus timeline_training_stops_t17.jsonl and its mixed-voice copy (2026-12-08, request entries "twenty-second" and
+# rows plus timeline_training_stops_t17.jsonl and its mixed-voice copy (and
 # "twenty-third"); build_frames.py ends a reply with `stop` 6 frames after the line starts. The recipe is T17's.
 
 model_name_or_path: ./models/VoiceChat-11B-llm-hf

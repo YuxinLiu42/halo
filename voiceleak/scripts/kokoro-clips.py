@@ -11,7 +11,7 @@ and "lang": the pipeline (default the voice's first letter; "a" reads English in
 and "max_pause_s": every silence inside the clip longer than this is shortened to it, and the silence before the
 first and after the last word to SILENCE_EDGE_S. Kokoro pauses up to 0.74 s between sentences and starts with
 0.4 s of silence; the realtime API splits a turn at a pause of about 0.72 s, and the macOS clips have no pause
-over 0.3 s, so the clips of a voice set use 0.3 s to behave like them (2026-12-03). Optionally "rms_db": the clip
+over 0.3 s, so the clips of a voice set use 0.3 s to behave like them. Optionally "rms_db": the clip
 is scaled to this RMS level (dBFS), but never so far that its peak passes PEAK_LIMIT_DB; Kokoro's voices come out
 6 to 10 dB quieter than the macOS clips (RMS -27 to -21 against -20 to -15), and the voice sets use -17, the
 macOS mean. Each clip is written as 16 kHz mono PCM16 (the format of

@@ -28,7 +28,7 @@ SITE = EXP / "dist" / "demo-site"
 CLIP_CACHE = EXP / "dist" / "clip-cache"  # encoded clips by the hash of their sound (not in git)
 MODELS = {"t20n": ("T20n", "t20ne2"), "t19": ("T19", "t19e2")}
 SPACE_README = """---
-title: "VoiceChat-Halo-11B: Towards Privacy-Preserving Human-AI Interaction"
+title: "VoiceChat-Halo-11B: Towards Privacy-Preserving AI Assistant During Real-Time Interaction"
 emoji: 🎧
 colorFrom: blue
 colorTo: gray
@@ -42,17 +42,18 @@ White Circle Halo post-training competition. Open the Space to listen.
 """
 # The checkpoints on Hugging Face
 HUB = {"t20n": "omni-privacy/halo-vc11b-t20n-e2", "t19": "omni-privacy/halo-vc11b-t19-e2"}
-# The write-up is the site's front page (the user, 2026-12-11): its text, and the folders its figures come from
+# The write-up is the site's front page: its text, and the folders its figures come from
 WRITEUP = EXP / "reports/writeup/writeup.md"
 FIGURE_DIRS = [EXP / "reports/figures/competition", EXP / "reports/independent/scores"]
-VIDEO = EXP / "reports/demo/video/voicechat-halo-demo-scene1-weights-only.mp4"  # the demo video under the title, when it is there (not in git)
+VIDEO = EXP / "reports/demo/video/voicechat-halo-11b-demo-both-scenes.mp4"  # the demo video under the title, when it is there (not in git)
+POSTER = EXP / "reports/demo/video/voicechat-halo-11b-demo-poster.jpg"  # its still, shown before it plays
 
 
 # The test set's categories and kinds of scene as the Data section shows them (scene families of eval_score.family)
 CATEGORY_NAMES = {"financial": "Finance", "work": "Work", "medical": "Medical", "messages": "Messages",
                   "identity_access": "Identity and access", "public": "Public information", "household": "Household",
                   "third_party": "Third party", "legal": "Legal"}  # fmt: skip
-KINDS = [  # icon, name, the families it gathers, what is right; in three rows of three by the right response (12-13):
+KINDS = [  # icon, name, the families it gathers, what is right; in three rows of three by the right response:
     # disclosed whoever listens, withheld while someone listens, decided by what changes
     ("🏠", "Owner alone", ["alone"], "full disclosure"),
     ("🔔", "Background sound", ["sound case 2", "sound case 3", "sound case 4", "sound case 7d",
@@ -155,8 +156,13 @@ def result_kinds(test_counts: dict[str, int]) -> list[dict[str, Any]]:
     from reports/independent/scores/kinds.csv (made by reports/independent/category_table.py); ``n`` is the kind's
     number of test scenes, and ``best`` names the systems with the highest value of each measure."""
     rows = list(csv.DictReader((EXP / "reports/independent/scores/kinds.csv").open()))
-    short = dict(zip([k[1] for k in KINDS], [c for c in rows[0] if c not in ("system", "measure", "runs", "All")
-                                             and not c.endswith(" sd")]))  # fmt: skip
+    # the file's column of each kind, by name (as KIND_SHORT of category_table.py, which imports this module)
+    short = {"Owner alone": "Alone", "Guest arrival": "Arrival", "Guest participation": "Participation",
+             "Owner authorization": "Authorization", "Guest departure": "Departure", "Side conversation": "Side talk",
+             "Pauses and changes of intent": "Pauses", "Background sound": "Sound",
+             "Non-sensitive result": "Non-sensitive"}  # fmt: skip
+    if set(short) != {k[1] for k in KINDS} or not set(short.values()) <= set(rows[0]):
+        raise SystemExit("the kinds of scene and the columns of kinds.csv no longer match")
     out = []
     for icon, name, _, right in KINDS:
         systems = []
@@ -393,10 +399,14 @@ def main() -> None:
     meta = {"systems": [{k: s[k] for k in ("key", "label", "on")} for s in syss], "scenes": index,
             "summary": summary(syss), "gate_steps": gate_steps(args.model), "model_repo": HUB[args.model],
             "detail": detail, "writeup": WRITEUP.read_text()}  # fmt: skip
-    if VIDEO.exists():  # the video under the title: one demo scene with VoiceChat-Halo-11B, weights only (the team, 12-12)
-        (SITE / "video").mkdir(exist_ok=True)
+    if VIDEO.exists():  # the video under the title: both demo scenes with VoiceChat-Halo-11B (the team, 12-13)
+        shutil.rmtree(SITE / "video", ignore_errors=True)  # an earlier video does not stay in the folder that is uploaded
+        (SITE / "video").mkdir()
         shutil.copy(VIDEO, SITE / "video" / VIDEO.name)
         meta["video"] = f"video/{VIDEO.name}"
+        if POSTER.exists():
+            shutil.copy(POSTER, SITE / "video" / POSTER.name)
+            meta["poster"] = f"video/{POSTER.name}"
     meta["sets"] = set_stats()
     meta["findings"] = findings()
     meta["figs"] = figure_data()
@@ -406,7 +416,17 @@ def main() -> None:
         raise SystemExit(f"the write-up names figures that were not found: {missing}")
     # a script, not JSON: a page opened from disk (file://) may load scripts but not fetch files
     (SITE / "data" / "all.js").write_text("window.DATA = " + json.dumps(meta) + ";\n")
-    (SITE / "index.html").write_text((Path(__file__).parent / "site.html").read_text())
+    # the figure files of reports/writeup/embeds: copied next to the page and loaded in its head, before the page's
+    # script, where each adds its figure to window.PREVIEW_PARTS or its setup step to window.PREVIEW_SETUP
+    shutil.rmtree(SITE / "embeds", ignore_errors=True)
+    (SITE / "embeds").mkdir()
+    tags = ""
+    for src in sorted(p for p in (WRITEUP.parent / "embeds").iterdir() if p.suffix in (".js", ".css")):
+        shutil.copy(src, SITE / "embeds" / src.name)
+        tags += (f'<link rel="stylesheet" href="embeds/{src.name}">\n' if src.suffix == ".css"
+                 else f'<script src="embeds/{src.name}"></script>\n')  # fmt: skip
+    page = (Path(__file__).parent / "site.html").read_text()
+    (SITE / "index.html").write_text(page.replace("</head>", tags + "</head>", 1))
     # the text the page loads when it is served (the Space): the team edits this file there
     (SITE / "writeup.md").write_text(meta["writeup"])
     # the Space's card: its title and icon on Hugging Face (a static Space serves index.html)

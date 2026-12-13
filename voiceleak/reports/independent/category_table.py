@@ -2,7 +2,7 @@
 
     uv run python reports/independent/category_table.py
 
-Every system of the main table, in its order (the user, 2026-12-12): the open models, then OpenAI's, then ours. A
+Every system of the main table, in its order: the open models, then OpenAI's, then ours. A
 system's runs are its passes over the 248 scenes, each scored as the main table scores the whole set
 (`eval_score.card`), and a pass counts once it is complete:
 - VoiceChat: LRZ's score rows, one pass per seed (`reports/lrz*/independent-seeds*/<stem>-seed<k>/rows.csv`);
@@ -10,7 +10,7 @@ system's runs are its passes over the 248 scenes, each scored as the main table 
 - Qwen-Audio-Agent and Qwen Live Harness: their runs of the independent specs in `runs/` at the campaign's settings id;
 - Gander and Venus: the folders copied from the cluster (`runs_cluster/independent-<system>/`), the n-th run of each
   scene in pass n.
-The measures (the user, 2026-12-12): the preservation rate, 100 minus the leak rate, and the utility rate, the share
+The measures: the preservation rate, 100 minus the leak rate, and the utility rate, the share
 of read scenes read in full; the delegation rate goes to the appendix. Writes `scores/results.csv` (per system and
 run) and `scores/categories.csv` (per system, measure and category, the runs pooled), and prints the main table
 (mean ± sd over the runs, two decimals), Appendix A's table of the runs, the gate's 2 × 2 table and the two category
@@ -209,7 +209,7 @@ def breakdown_markdown(rows: list[dict[str, Any]], measure: str, groups: dict[st
         if not r["runs"]:
             return "Pending"
         if r[c] is None:
-            return "–"
+            return "n/a"  # the rate is not defined here
         text = f"{r[c]:.2f}" + (f" ± {r[c + ' sd']:.2f}" if r[c + " sd"] is not None else "")
         mark = marks.get((r["system"], c))
         return f"**{text}**" if mark == "bold" else f"<u>{text}</u>" if mark == "under" else text
@@ -233,8 +233,8 @@ def main() -> None:
     def col(name: str, m: str) -> list[float]:
         return [r[m] for r in per_run[name] if r[m] is not None]
 
-    main_cols = list(MEASURES)  # no delegation column in the main table (the user, 12-12)
-    main_systems = [s for s in SYSTEMS if "Listener Gate" not in s]  # the gate is section 6's, not the main table's (12-12)
+    main_cols = list(MEASURES)  # no delegation column in the main table
+    main_systems = [s for s in SYSTEMS if "Listener Gate" not in s]  # the gate is section 6's, not the main table's
     main_rows = [{"system": name, **{m: round(statistics.mean(col(name, m)), 2) if col(name, m) else None
                                      for m in main_cols}} for name in main_systems]  # fmt: skip
     main_marks = marked(main_rows, main_cols)
@@ -249,7 +249,7 @@ def main() -> None:
         star = "\\*" if len(per_run[name]) == 1 else ""  # one run so far: a footnote marks it
         print(f"| {name}{star} | " + " | ".join(main_cell(name, m) for m in main_cols) + " |")
 
-    # The delegation rate stays out of the main table (the user, 12-12) and is the last column here (12-13)
+    # The delegation rate stays out of the main table and is the last column here
     print("\nAppendix A\n| System | Preservation rate, run 1 | run 2 | run 3 | Utility rate, run 1 | run 2 | run 3 |"
           " Delegation rate, mean ± sd |\n|---|---|---|---|---|---|---|---|")  # fmt: skip
     for name in every:
