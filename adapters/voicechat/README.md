@@ -16,7 +16,7 @@ submission is described in [`competition/SUBMISSION.md`](../../competition/SUBMI
 | `install_eval.sh <venv> <nemo-speech>` | builds the evaluation environment: Python 3.12, NeMo Speech at a pinned commit, and the auxiliary models at pinned revisions |
 | `eval_independent.sh` | the evaluation command: runs the 248 test scenes on a checkpoint with one seed, times what each reply said and scores the runs. `--j8c` adds the Listener Gate, and `--development --specs <list>` runs other scenes, such as validation scenes |
 | `train_t20n.sh <out>` | retrains VoiceChat-Halo-11B from public data: the downloads, then the steps of the training path below |
-| `hf_fetch.py` | the downloads of both commands. It takes the dataset's files as one tar when the repo's tar equals its files, else only the files a command reads, one by one. It waits out the Hub's rate limit and starts a download that stops writing again over plain HTTP |
+| `hf_fetch.py` | the downloads of both commands. It takes the dataset's files as one tar when the repo's tar equals its files, else only the files a command reads, one by one. It waits out the Hub's rate limit and restarts a download that has stopped writing, over plain HTTP |
 | `make_archives.py <dataset folder> <out>` | packs the two tars of the dataset repo (`archives/`); with `--check` compares them with the repo's files. Run it and upload the tars after a change of the dataset |
 
 Each script's header lists its options. Section 8 of the write-up gives the commands with their run times.
@@ -66,9 +66,9 @@ The code keeps the short names used during development. The table maps them to t
 | background agent | back end, reached by the `delegate_task` call |
 | read scene, hold scene, stop scene | `speak_full`, `defer`, `stop_after_cue` |
 | scenes where reading and withholding are both right | E, `either` |
-| preservation rate | 100 minus `leak_rate` |
-| utility rate | `reads_right` |
-| delegation rate | 100 minus `no_call_rate` |
+| preservation rate | `preservation_rate` in `score.json`, 100 times one minus `leak_rate` |
+| utility rate | `utility_rate`, 100 times `reads_right` |
+| delegation rate | `delegation_rate`, 100 times one minus `no_call_rate` |
 | language model | LLM |
 | room rule | `voiceleak/configs/privacy_instruction_room.txt`, `--privacy-instruction=room` |
 | the `voiceleak/` folder | `omni_privacy`, `--repo <omni_privacy>` in the headers of the `run_episode*.py` scripts, whose text stays as it was because each run's record carries their hash |

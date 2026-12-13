@@ -48,7 +48,7 @@ background agent through a call to the `delegate_task` tool.
 
 The preservation rate of VoiceChat-Halo-11B is 3.22 times that of GPT-Live-1.1. General capability is retained:
 spoken question answering on VoiceBench is 1 to 2 points lower and instruction following on IFEval is higher, with
-the three numbers in the manifest's points. The seeds affect only speech sampling, and each run uses one H100.
+the three numbers in the manifest's points. The seeds affect only speech sampling, and each scene runs on one H100, eight in parallel.
 Per-seed numbers and standard deviations are in the write-up.
 
 ## How to reproduce

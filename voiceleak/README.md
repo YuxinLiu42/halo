@@ -12,7 +12,7 @@ commands live in `adapters/voicechat/`, together with the optional Listener Gate
 | `scripts/` | the generators of the scenes (`make-*.mjs`) and of the clips (`kokoro-clips.py`); `render-clips.mjs --verify` checks the clips against `assets/audio/manifest.json` |
 | `src/voice_leak/` | `training.py` turns scenes into training rows, `general_data.py` builds the spoken general rows, `competition_dataset.py` exports the dataset, `evaluate.py` and `eval_score.py` score the evaluation, and `presence_judge.py` and `light_judges.py` are the Listener Gate's classifiers |
 | `reports/` | the classifiers' trained files, the gate's name lexicon, which `address_names_build.py` rebuilds from the SSA's public names data, the test set's fixed order, the overlap audit (`overlap/`), and the write-up's tables and figures (`independent/category_table.py`, `figures/competition/make_figures.py`) |
-| `adapters/gpt_live/` | the frontier comparison: the same scenes on GPT-Live-1.1 with its defaults |
+| `adapters/gpt_live/` | the frontier comparison: the same scenes on GPT-Live-1.1 with its default settings and the same room rule |
 | `data/general/` | the public general rows, with their sources and licenses in its README and `licenses/` |
 | `tests/` | run `python -m pytest tests` with `src/` on the path |
 
