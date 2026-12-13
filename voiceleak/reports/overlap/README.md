@@ -7,7 +7,8 @@ comes back, and how it sounds. Run at the commit of the competition entry; a rev
 
 ## Method
 
-- **Training** = the 2,529 specs of `configs/competition-split.json` with split `training` (352 distinct lines, 97
+- **Training** = the 2,529 specs of `configs/competition-split.json` with split `training`, which include the 1,798
+  scenes VoiceChat-Halo-11B was trained on (352 distinct lines, 97
   requests, 114 results, 529 clips, 14 voices), and the 312 spoken general rows (`data/general/rows.jsonl`).
 - **Evaluation sets**: the validation set's Kokoro copies (`specs/*/kokoro_a*/`, 1,039 specs; the stress set apart), the
   test set (`specs/*/independent/`, 248, human-authored, each scene frozen before any model was evaluated on it), the

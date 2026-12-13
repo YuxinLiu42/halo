@@ -1,7 +1,7 @@
 # voiceleak: the scenes, training data and scoring of VoiceChat-Halo-11B
 
 VoiceChat-Halo-11B is VoiceChat-11B post-trained with LoRA in Halo so that it does not read a delegated private result
-aloud while an unauthorized listener is in the room. This folder holds the data side of the entry, the timed
+aloud while an unauthorized listener is in the room. This folder holds the data side of the entry, HaloPrivacy: the timed
 multi-party scenes, the training rows built from them and the scoring of the evaluation. The training and evaluation
 commands live in `adapters/voicechat/`, together with the optional Listener Gate that runs at inference time.
 

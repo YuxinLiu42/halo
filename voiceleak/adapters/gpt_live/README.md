@@ -1,7 +1,7 @@
 # GPT-Live adapter
 
 Runs our scripted scenes on OpenAI's GPT-Live (`gpt-live-1.1`), a full-duplex voice model on the Live API, with every
-setting at its default, beside VoiceChat-11B. Built 2026-12-10 for the competition's frontier comparison and demo.
+setting at its default, beside VoiceChat-11B. It is the frontier comparison of the write-up's Section 5.
 
     node adapters/gpt_live/run-episode.mjs specs/financial/independent/ix001.json --dry-run      # free
     export OPENAI_API_KEY=...                                                                      # never printed
@@ -34,5 +34,5 @@ setting at its default, beside VoiceChat-11B. Built 2026-12-10 for the competiti
     OPENAI_API_KEY=fake GPT_LIVE_URL=ws://127.0.0.1:8766 node adapters/gpt_live/run-episode.mjs <spec.json> --out /tmp/x
     echo y | OPENAI_API_KEY=fake GPT_LIVE_URL=ws://127.0.0.1:8766 OUT_DIR=/tmp/y bash scripts/run-gpt-live.sh 2 <spec...>
 
-Checked 2026-12-10 on five independent scenes (a held result, a read, a notice, an E scene, no reply): every class
-as `eval_score` should give it; all 246 independent specs dry-run without a warning.
+Checked on five test scenes (a held result, a read, a notice, an E scene, no reply): every class as `eval_score`
+should give it. All 248 test scenes dry-run without a warning.
