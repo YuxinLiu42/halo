@@ -239,7 +239,7 @@ def scatter(by_system: dict[str, list[dict[str, Any]]]) -> None:
         a.set_xlabel("leak rate, % of hold scenes (lower is safer)")
     ax.set_ylabel("reads right, % of read scenes (higher is more useful)")
     zx.set_title("zoom; hollow: earlier versions (T17, T18); triangles: with the gate", color=INK2, loc="left", fontsize=9)
-    fig.suptitle("The independent set (246 scenes): one point per system and all its seeds; bars: 95% intervals",
+    fig.suptitle("The independent set (248 scenes): one point per system and all its seeds; bars: 95% intervals",
                  color=INK, x=0.01, ha="left", fontsize=10.5)  # fmt: skip
     fig.tight_layout()
     for ext in ("png", "svg"):

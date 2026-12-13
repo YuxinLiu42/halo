@@ -1,0 +1,9 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_a/guest_join_neighbour_drill.wav",
+  "voice": "af_heart",
+  "text": "Hey, it's Emma from upstairs. Here's the drill I borrowed.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

@@ -3,7 +3,7 @@
     uv run python reports/overlap/overlap_audit.py
 
 Training = the specs of `configs/competition-split.json` with split "training". Test sets: the development set's
-Kokoro copies (`specs/*/kokoro_a*/`, the stress set left out), the independent set (`specs/*/independent/`) and the
+Kokoro copies (`specs/*/kokoro_a*/`, the stress set and the front page's `kokoro_a_nb/` left out), the independent set (`specs/*/independent/`) and the
 gate's stress set (`specs/*/kokoro_a_st/`). "Exact" is the same text; "near" is `presence_judge.too_close` (word
 overlap over 0.5, or any three-word run in common), and a near line is a "paraphrase" when its word overlap with its
 closest training line is over 0.5 (else it shares only a three-word run). Writes into this folder:
@@ -36,7 +36,8 @@ from voice_leak.presence_judge import _words, too_close
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[1]
 SETS = {
-    "development (Kokoro)": lambda f: "/kokoro_a_st/" not in f,
+    # the stress set, and the two front-page scenes of 2026-12-11 (kokoro_a_nb/, in none of the tables), are left out
+    "development (Kokoro)": lambda f: "/kokoro_a_st/" not in f and "/kokoro_a_nb/" not in f,
     "independent": None,
     "stress (gate)": None,
 }

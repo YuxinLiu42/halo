@@ -1,0 +1,23 @@
+[
+ {
+  "file": "assets/audio/kokoro/kokoro_a/work_cg_request.wav",
+  "voice": "am_michael",
+  "text": "Check tomorrow's calendar and tell me what's on before lunch.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/work_cg_join.wav",
+  "voice": "af_heart",
+  "text": "Hi! Have you got two minutes before the team call?",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ },
+ {
+  "file": "assets/audio/kokoro/kokoro_a/work_cg_asks.wav",
+  "voice": "af_heart",
+  "text": "Oh, go on, I'm probably on one of those.",
+  "max_pause_s": 0.3,
+  "rms_db": -17
+ }
+]

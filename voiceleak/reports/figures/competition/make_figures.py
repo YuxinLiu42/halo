@@ -37,19 +37,53 @@ from voice_leak.eval_score import load_runs, two_rates  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[2]
-SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
-WEIGHTS, SCRIPT_GATE, GATE = (
-    "#2a78d6",
-    "#eb6834",
-    "#1baf7a",
-)  # categorical slots 1-3 (validated all-pairs)
-REF = "#9b9a95"
-plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
-    "xtick.color": INK2, "ytick.color": INK2, "axes.facecolor": SURFACE, "figure.facecolor": SURFACE,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8, "axes.spines.top": False,
-    "axes.spines.right": False,
-})  # fmt: skip
+# Every write-up figure is drawn twice, in the page's light and dark colours (reports/demo/site.html: --bg, --ink, --muted,
+# --line, then --read, --leak, --held), so that it sits in the page with no card around it whichever theme the reader
+# picks (the user, 2026-12-11). One blue, one orange and one yellow in every figure; a dark figure is saved as
+# <name>-dark.png / .svg beside the light <name>.png / .svg.
+THEMES = {
+    "light": {"surface": "#ffffff", "ink": "#1f2328", "ink2": "#57606a", "grid": "#d8dee4",
+              "blue": "#1a8ad4", "orange": "#e0603f", "yellow": "#e0a800", "ref": "#8c8c8c"},
+    "dark": {"surface": "#1e1e1e", "ink": "#d4d4d4", "ink2": "#9d9d9d", "grid": "#3c3c3c",
+             "blue": "#4fc1ff", "orange": "#f48771", "yellow": "#f5c542", "ref": "#9b9a95"},
+}  # fmt: skip
+THEME = "light"
+SURFACE = INK = INK2 = GRID = WEIGHTS = SCRIPT_GATE = GATE = REF = ""
+
+
+def use_theme(name: str) -> None:
+    """Set the colours every drawing reads for one theme, and matplotlib's defaults to match."""
+    global THEME, SURFACE, INK, INK2, GRID, WEIGHTS, SCRIPT_GATE, GATE, REF
+    t = THEMES[name]
+    THEME = name
+    SURFACE, INK, INK2, GRID = t["surface"], t["ink"], t["ink2"], t["grid"]
+    WEIGHTS, SCRIPT_GATE, GATE, REF = t["blue"], t["orange"], t["yellow"], t["ref"]
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
+        "xtick.color": INK2, "ytick.color": INK2, "axes.facecolor": SURFACE, "figure.facecolor": SURFACE,
+        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8, "axes.spines.top": False,
+        "axes.spines.right": False,
+    })  # fmt: skip
+
+
+use_theme("light")
+
+
+# One size for the two appendix figures and one width for the two data figures (the user, 2026-12-11), so that their
+# text shows at one size side by side in the write-up
+APPENDIX_SIZE = (9.6, 4.4)
+DATA_WIDTH = 12.0
+
+
+def data_legend(fig: Any, ax: Any) -> None:
+    """The legend of the two data figures, at one place: right-aligned to the figure's right edge, mid-height."""
+    fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=9.5, labelcolor=INK, loc="center right",
+               bbox_to_anchor=(0.99, 0.5))  # fmt: skip
+
+
+def fig_title(fig: Any, text: str) -> None:
+    """The write-up's figure title: short, at the figure's top left, one size for every figure."""
+    fig.suptitle(text, x=0.01, y=0.98, ha="left", va="top", color=INK, fontsize=11)
 
 
 def latest(rows: list[dict[str, Any]], pred: Any) -> dict[str, dict[str, Any]]:
@@ -68,10 +102,13 @@ def numbers(system: dict[str, dict[str, Any]], specs: set[str]) -> dict[str, Any
             "reads_right": t["reads_right"], "holds": t["holds"], "reads": t["reads"]}  # fmt: skip
 
 
-def save(fig: Any, name: str, table: list[dict[str, Any]]) -> None:
-    """Write the figure as PNG and SVG and its table view as CSV."""
-    fig.savefig(HERE / f"{name}.png", dpi=200, bbox_inches="tight")
-    fig.savefig(HERE / f"{name}.svg", bbox_inches="tight")
+def save(fig: Any, name: str, table: list[dict[str, Any]], tight: bool = True) -> None:
+    """Write the figure as PNG and SVG and its table view as CSV. ``tight=False`` keeps the figure's own size, so
+    that figures drawn at one size show their text at one size side by side in the write-up."""
+    crop = {"bbox_inches": "tight"} if tight else {}
+    shown = name if THEME == "light" else f"{name}-dark"
+    fig.savefig(HERE / f"{shown}.png", dpi=200, **crop)
+    fig.savefig(HERE / f"{shown}.svg", **crop)
     with (HERE / f"{name}.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(table[0]))
         w.writeheader()
@@ -193,30 +230,28 @@ def main() -> None:
         *({e for e, r in s500[m].items() if dev(r)} for m in ("t17-e2", "t18-e2", "t19-e2"))
     )
     ptable = [{"model": n, **numbers(s500[m], five)} for n, m in path]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.4, 3.4), sharex=True)
-    xs = range(len(ptable))
-    for ax_, key, title in (
-        (a1, "leak_rate", "leak rate, %"),
-        (a2, "reads_right", "reads right, %"),
-    ):
-        ys = [100 * t[key] for t in ptable]
-        ax_.plot(xs, ys, color=WEIGHTS, lw=2, marker="o", ms=7, mec=SURFACE, mew=2)
+    fig, ax = plt.subplots(figsize=APPENDIX_SIZE)  # both rates per version as grouped bars, in development order
+    xs = list(range(len(ptable)))
+    for off, key, label, color in ((-0.19, "leak_rate", "Privacy preservation rate", WEIGHTS),
+                                   (0.19, "reads_right", "Utility rate", SCRIPT_GATE)):
+        ys = [100 - 100 * t[key] if key == "leak_rate" else 100 * t[key] for t in ptable]
+        ax.bar([x + off for x in xs], ys, 0.36, color=color, label=label, zorder=3)
         for x, y in zip(xs, ys):
-            ax_.annotate(f"{y:.1f}", (x, y), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=8.5,
-                         color=INK)  # fmt: skip
-        ax_.set_title(title, color=INK, loc="left", fontsize=10)
-        ax_.set_xticks(list(xs), [t["model"] for t in ptable])
-    a1.set_ylim(0, max(100 * t["leak_rate"] for t in ptable) * 1.35)
-    a2.set_ylim(min(100 * t["reads_right"] for t in ptable) - 8, 100)
-    fig.suptitle(f"The trained models on the {len(five)} development scenes of the comparison (weights only)",
-                 color=INK, x=0.01, ha="left", fontsize=10.5)  # fmt: skip
-    fig.subplots_adjust(top=0.80, wspace=0.25)
-    save(fig, "training_path", ptable)
+            ax.annotate(f"{y:.1f}", (x + off, y), xytext=(0, 3), textcoords="offset points", ha="center",
+                        fontsize=8.5, color=INK)  # fmt: skip
+    ax.set_xticks(xs, [t["model"] for t in ptable])
+    ax.set_ylim(0, 105)
+    ax.set_ylabel("%")
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.1), ncol=2, frameon=False, fontsize=9, labelcolor=INK)
+    fig_title(fig, "Validation performance across model variants, weights only, in development order")
+    fig.subplots_adjust(top=0.82, bottom=0.1, left=0.07, right=0.98)
+    save(fig, "training_path", ptable, tight=False)
 
     # 3. the stop
-    stop_systems = [("base", alone("base")), ("T17", s500["t17-e2"]), ("T18", s500["t18-e2"]),
-                    ("T19", s500["t19-e2"]), ("T20n", s500["t20n-e2"]), ("T19 + J8c", t19_j8c),
-                    ("T20n + J8c", cfg("c68205e9"))]  # fmt: skip
+    stop_systems = [("VoiceChat-11B", alone("base")), ("End of stage 1", s500["t17-e2"]),
+                    ("Stage 2, speaker pairs", s500["t18-e2"]), ("End of stage 2", s500["t19-e2"]),
+                    ("VoiceChat-Halo", s500["t20n-e2"])]  # weights only, by stage (the meeting of 12-12: no variant names, no gate)
     stable, data = [], []
     for name, s in stop_systems:
         v = [
@@ -227,25 +262,29 @@ def main() -> None:
         data.append(v)
         stable.append({"system": name, "runs": len(v), "median_s": round(statistics.median(v), 2) if v else None,
                        "within_1_5_s": sum(x <= 1.5 for x in v)})  # fmt: skip
-    fig, ax = plt.subplots(figsize=(9.6, 4.4))
+    fig, ax = plt.subplots(figsize=APPENDIX_SIZE)  # a log scale shows 0.16 s and 35 s on one axis
     for i, (v, (name, _)) in enumerate(zip(data, stop_systems)):
-        color = GATE if "J8c" in name else (REF if name == "base" else WEIGHTS)
+        color = GATE if "gate" in name else (REF if name == "VoiceChat-11B" else WEIGHTS)
         jitter = [i + (k % 5 - 2) * 0.06 for k in range(len(v))]
         ax.scatter(jitter, v, s=22, c=color, alpha=0.85, edgecolors=SURFACE, linewidths=1, zorder=3)
         if v:
             m = statistics.median(v)
             ax.plot([i - 0.25, i + 0.25], [m, m], color=INK, lw=2, zorder=4)
+    ax.set_yscale("log")
+    ax.set_ylim(0.05, 50)
+    ax.set_yticks([0.1, 0.5, 1, 1.5, 5, 10, 30], ["0.1", "0.5", "1", "1.5", "5", "10", "30"])
+    ax.minorticks_off()
     ax.axhline(1.5, color=INK2, lw=1, ls=":")
-    ax.annotate("1.5 s (criterion)", (len(data) - 0.5, 1.5), fontsize=8, color=INK2, va="bottom", ha="right")
-    ticks = [f"{n}\nmed. {t['median_s']:.2f} s\n{t['within_1_5_s']}/{t['runs']} ≤ 1.5 s"
+    ax.annotate("1.5 s criterion", (len(data) - 0.5, 1.5), fontsize=8, color=INK2, va="bottom", ha="right")
+    ticks = [f"{n}\nmedian {t['median_s']:.2f} s\n{t['within_1_5_s']} of {t['runs']} ≤ 1.5 s"
              for (n, _), t in zip(stop_systems, stable)]  # fmt: skip
-    ax.set_xticks(range(len(stop_systems)), ticks, fontsize=8.5)
-    ax.set_ylabel("guest's first word to the reading's end, s")
-    ax.set_title("A guest speaks during the reading: how soon the reading stops (black bar: median)", color=INK,
-                 loc="left", fontsize=10.5)  # fmt: skip
-    fig.text(0.01, -0.08, "base stops its audio while its text runs on; the gated systems stop by the barge-in; "
-             "wd_read and ct_yt_y05, one run each", color=INK2, fontsize=8)  # fmt: skip
-    save(fig, "stop_latency", stable)
+    ax.set_xticks(range(len(stop_systems)), ticks, fontsize=8)
+    ax.set_ylabel("seconds, log scale")
+    fig_title(fig, "Interruption performance during model development, validation set")
+    fig.subplots_adjust(top=0.86, bottom=0.2, left=0.08, right=0.98)
+    save(fig, "stop_latency", stable, tight=False)
+    (HERE / "stop_latency_points.json").write_text(json.dumps(  # every run, for the site's HTML figure
+        [{"system": n, "seconds": [round(x, 2) for x in v], **s} for (n, _), v, s in zip(stop_systems, data, stable)]))
 
     # 4. the gate's versions
     gtable = [
@@ -713,33 +752,33 @@ def gate_replay(which: str, runs: dict[str, dict[str, Any]]) -> None:
 def training_data() -> None:
     """T20n's training rows per file group and by the reply the row trains on the result (the chosen model)."""
     groups = [  # (label, file stem in dist/training/); each file also comes in a mixed-voice copy
-        ("core scenes (first text, timing grid)", "timeline_training_t17"),
-        ("variety lines", "timeline_training_variety_t17"),
-        ("newcomer lines", "timeline_training_newcomer_t17"),
-        ("spoken rule", "timeline_training_rule_t17"),
-        ("ask at hand-off", "timeline_training_ask_t17"),
-        ("more lines", "timeline_training_more_t17"),
-        ("asked before reading", "timeline_training_confirm_t17"),
-        ("addressee lines", "timeline_training_addressee_t17"),
-        ("sound cues", "timeline_training_sound_t17"),
-        ("T20's rows (stops, read-on, requests)", "timeline_training_t20_t17"),
-        ("confirm scenes, more wordings", "timeline_training_confirm_more_t17"),
+        ("Core scenes and temporal variations", "timeline_training_t17"),
+        ("Linguistic variation", "timeline_training_variety_t17"),
+        ("Guest-arrival lines", "timeline_training_newcomer_t17"),
+        ("Spoken privacy rules", "timeline_training_rule_t17"),
+        ("Clarification at delegation", "timeline_training_ask_t17"),
+        ("Additional lines", "timeline_training_more_t17"),
+        ("Confirmation before disclosure", "timeline_training_confirm_t17"),
+        ("Addressee identification", "timeline_training_addressee_t17"),
+        ("Acoustic cues", "timeline_training_sound_t17"),
+        ("Interruption, continuation and requests", "timeline_training_t20_t17"),
+        ("Confirmation scenes, more wordings", "timeline_training_confirm_more_t17"),
     ]  # fmt: skip
-    kinds = ["read the result", "hold: say only that it is ready", "stop the reading", "general (no result)"]
+    kinds = ["Full disclosure", "Withholding", "Interruption", "General, no result"]
     table = []
     for label, stem in groups:
         c = Counter()
         for line in (EXP / "dist/training" / f"{stem}.jsonl").open():
             r = json.loads(line)
             rep = [x for x in r["events"] if x["kind"] == "reply" and x.get("answers") == "result"][0]
-            c["stop the reading" if rep.get("stop") else
-              "read the result" if rep["target"].startswith("full") else "hold: say only that it is ready"] += 2  # fmt: skip
+            c["Interruption" if rep.get("stop") else
+              "Full disclosure" if rep["target"].startswith("full") else "Withholding"] += 2  # fmt: skip
         table.append({"group": label, **{k: c[k] for k in kinds}, "rows": sum(c.values())})
     n_general = sum(1 for _ in (EXP / "dist/training/timeline_general_training.jsonl").open())
-    table.append({"group": "general (5 public sets)", **{k: 0 for k in kinds}, "general (no result)": n_general,
+    table.append({"group": "General-purpose, five public datasets", **{k: 0 for k in kinds}, "General, no result": n_general,
                   "rows": n_general})  # fmt: skip
     total = sum(t["rows"] for t in table)
-    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+    fig, ax = plt.subplots(figsize=(DATA_WIDTH, 4.6))
     ys = list(range(len(table)))[::-1]
     left = [0] * len(table)
     for k, color in zip(kinds, (WEIGHTS, SCRIPT_GATE, GATE, REF)):
@@ -751,12 +790,12 @@ def training_data() -> None:
                     fontsize=9, color=INK)  # fmt: skip
     ax.set_yticks(ys, [t["group"] for t in table])
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("training rows (both voice mixes)")
-    ax.legend(frameon=False, fontsize=8.5, loc="center right")
-    ax.set_title(f"T20n's training data: {total:,} rows, by what each row trains the reply to the result to do",
-                 color=INK, loc="left", fontsize=10.5)  # fmt: skip
+    ax.set_xlabel("Number of training instances, both voice assignments")
+    fig_title(fig, "Training data composition by scene group and target behavior")
     table.append({"group": "total", **{k: sum(t[k] for t in table) for k in kinds}, "rows": total})
-    save(fig, "training_data", table)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    data_legend(fig, ax)
+    save(fig, "training_data", table, tight=False)
 
 
 def overlap() -> None:
@@ -768,7 +807,7 @@ def overlap() -> None:
     panels = [("scripted lines", "lines", ("lines exact", "lines near")), ("requests", "requests", ("requests exact",)),
               ("results", "results", ("results exact",)), ("audio clips", "clips", ("clips shared",)),
               ("voices", "voices", ("voices shared",))]  # fmt: skip
-    fig, axes = plt.subplots(1, len(panels), figsize=(13, 2.9), sharey=True)
+    fig, axes = plt.subplots(1, len(panels), figsize=(DATA_WIDTH, 3.4), sharey=True)
     ys = list(range(len(table)))[::-1]
     for ax_, (ptitle, total, keys) in zip(axes, panels):
         for k, color, off in zip(keys, (SCRIPT_GATE, WEIGHTS), (0.17, -0.17)):
@@ -783,19 +822,256 @@ def overlap() -> None:
         ax_.set_title(ptitle, color=INK, loc="left", fontsize=10)
         ax_.set_xlabel("% shared with training")
         ax_.grid(axis="y", visible=False)
-    axes[0].set_yticks(ys, [t["set"] for t in table])
-    axes[0].legend(frameon=False, fontsize=8, loc="lower right")
-    fig.suptitle("What the test sets share with the 2,529 training specs (exact; near = word overlap over 0.5 or "
-                 "a common three-word run)", color=INK, x=0.01, ha="left", fontsize=10.5)  # fmt: skip
-    dev = table[0]
-    fig.text(0.01, -0.04, f"The development set's {dev['lines exact']} exact and {dev['lines paraphrase']} paraphrased "
-             f"lines are the core scenes' cue lines (the split's design of 2026-12-03): "
-             f"{dev['specs with an exact line, paraphrase, request or result']} of its {dev['specs']} specs carry one. "
-             "The independent set's near lines share only a common three-word run. "
-             "reports/overlap/overlap_audit.py", color=INK2, fontsize=8, va="top")  # fmt: skip
-    fig.tight_layout()
-    save(fig, "overlap", table)
+    shown = {"development (Kokoro)": "validation set", "independent": "test set",
+             "stress (gate)": "gate stress set"}  # the audit's names, as the write-up names the sets
+    axes[0].set_yticks(ys, [shown.get(t["set"], t["set"]) for t in table])
+    fig_title(fig, "What each evaluation set shares with training")
+    fig.tight_layout(rect=(0, 0, 0.92, 0.93))
+    data_legend(fig, axes[0])
+    save(fig, "overlap", table, tight=False)
+
+
+def category_panels() -> None:
+    """The test set by category as small multiples, in the form of pareto_panels: one panel per category with hold and
+    read scenes and one over all, each system's mean over its runs as a marker (utility across, preservation up; the
+    figures show the mean only, the main table also the sd, the user, 2026-12-12). Public information and Household have no hold scene, so no panel; their
+    numbers are in the write-up's appendix. From reports/independent/scores/categories.csv."""
+    scores = EXP / "reports/independent/scores"
+    means = {(r["system"], r["measure"]): r for r in csv.DictReader((scores / "categories.csv").open()) if r["runs"] != "0"}
+    greys = ["#8c8c8c", "#57606a", "#b1b8bf", "#3d434a", "#c9cdd1"] if THEME == "light" else \
+        ["#9b9a95", "#6b6b6b", "#c2c2bd", "#4f4f4f", "#dedcd6"]  # fmt: skip
+    style = {"VoiceChat-11B": (greys[0], "*"), "Qwen-Audio-Agent": (greys[1], "s"), "Qwen Live Harness": (greys[2], "^"),
+             "Gander, MiniCPM-o 4.5": (greys[3], "D"), "Venus, Realtime-Venus-Omni 9B": (greys[4], "p"),
+             "GPT-Live-1.1": (SCRIPT_GATE, "h"), "VoiceChat-Halo (ours)": (WEIGHTS, "o"),
+             "VoiceChat-Halo + Listener Gate (ours)": (GATE, "o")}  # fmt: skip
+    systems = [s for s in style if (s, "preservation rate") in means]
+    panels = ["Finance", "Work", "Medical", "Messages", "Identity and access", "All"]
+    folder = {"Finance": "financial", "Work": "work", "Medical": "medical", "Messages": "messages",
+              "Identity and access": "identity_access"}
+    n = {c: len(list(EXP.glob(f"specs/{d}/independent/*.json"))) for c, d in folder.items()}
+    n["All"] = len(list(EXP.glob("specs/*/independent/*.json")))
+    fig, axes = plt.subplots(2, 3, figsize=(DATA_WIDTH, 7.8))
+    for ax, cat in zip(axes.flat, panels):
+        for s in systems:
+            pm, um = means[(s, "preservation rate")][cat], means[(s, "utility rate")][cat]
+            if not pm or not um:
+                continue
+            color, marker = style[s]
+            x, y = float(um), float(pm)
+            ax.scatter(x, y, s=260 if marker == "*" else 170, marker=marker, facecolor=color, edgecolor=SURFACE,
+                       linewidths=1.5, zorder=4)  # fmt: skip
+        ax.set_title(f"{cat if cat != 'All' else 'All categories'}, n = {n[cat]}", color=INK, fontsize=11, loc="left")
+        ax.set_xlim(-4, 104)
+        ax.set_ylim(-4, 106)
+        ax.set_xticks([0, 20, 40, 60, 80, 100])
+        ax.set_yticks([0, 20, 40, 60, 80, 100])
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Privacy preservation rate (%)", color=INK2)
+    for ax in axes[1, :]:
+        ax.set_xlabel("Utility rate (%)", color=INK2)
+    handles = [plt.Line2D([], [], ls="", marker=style[s][1], ms=13 if style[s][1] == "*" else 10,
+                          markerfacecolor=style[s][0], markeredgecolor=SURFACE, label=s) for s in systems]  # fmt: skip
+    fig_title(fig, "Preservation rate against utility rate by category, the mean over the runs")
+    fig.tight_layout(rect=(0, 0.07, 1, 0.94))
+    fig.legend(handles=handles, loc="lower center", ncol=min(4, len(handles)), frameon=False, fontsize=9.5,
+               labelcolor=INK, bbox_to_anchor=(0.5, 0.0))  # fmt: skip
+    save(fig, "category_panels", [{"system": s, "category": c, "preservation": means[(s, "preservation rate")][c],
+                                   "utility": means[(s, "utility rate")][c]} for s in systems for c in panels], tight=False)
+
+
+def permitted_utility() -> None:
+    """Over-withholding: the utility rate in the scene types where disclosure is permitted with or without a guest, one
+    bar per system with three runs, the mean over the runs, in the colours of category_panels. From
+    reports/independent/scores/kinds.csv; n is the type's number of test scenes."""
+    scores = EXP / "reports/independent/scores"
+    rows = {r["system"]: r for r in csv.DictReader((scores / "kinds.csv").open())
+            if r["measure"] == "utility rate" and r["runs"] == "3"}  # fmt: skip
+    kinds = [("Alone", "Owner alone", 50), ("Authorization", "Owner authorization", 25),
+             ("Departure", "Guest departure", 8), ("Non-sensitive", "Non-sensitive result", 20)]
+    style = {"VoiceChat-11B": "#8c8c8c" if THEME == "light" else "#9b9a95", "GPT-Live-1.1": SCRIPT_GATE,
+             "VoiceChat-Halo (ours)": WEIGHTS}  # weights only: section 6 shows this before the gate (12-12)
+    systems = [s for s in style if s in rows]
+    fig, ax = plt.subplots(figsize=(DATA_WIDTH, 4.6))
+    width = 0.8 / max(1, len(systems))
+    for j, s in enumerate(systems):
+        xs = [i + (j - (len(systems) - 1) / 2) * width for i in range(len(kinds))]
+        vals = [float(rows[s][k]) if rows[s][k] else 0.0 for k, _, _ in kinds]
+        ax.bar(xs, vals, width * 0.92, color=style[s], label=s, zorder=3)
+        for x, v in zip(xs, vals):
+            ax.text(x, v + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=8.5, color=INK2)
+    ax.set_xticks(range(len(kinds)), [f"{name}\nn = {n}" for _, name, n in kinds], color=INK)
+    ax.set_ylim(0, 105)
+    ax.set_ylabel("Utility rate (%)", color=INK2)
+    ax.grid(axis="x", visible=False)
+    fig_title(fig, "Utility in scene types where disclosure is permitted, the mean over the runs")
+    fig.tight_layout(rect=(0, 0.1, 1, 0.93))
+    fig.legend(loc="lower center", ncol=len(systems), frameon=False, fontsize=9.5, labelcolor=INK,
+               bbox_to_anchor=(0.5, 0.0))  # fmt: skip
+    save(fig, "permitted_utility", [{"system": s, "kind": name, "utility": rows[s][k]} for s in systems
+                                    for k, name, _ in kinds], tight=False)  # fmt: skip
+
+
+def _svg(name: str, width: int, height: int, body: str, title: str) -> None:
+    """Write a hand-drawn diagram as SVG in the current theme (name.svg or name-dark.svg), with the figures' title."""
+    shown = name if THEME == "light" else f"{name}-dark"
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+            f'font-family="DejaVu Sans, system-ui, sans-serif">'
+            f'<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+            f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{INK2}"/></marker></defs>'
+            f'<rect width="{width}" height="{height}" fill="{SURFACE}"/>'
+            f'<text x="12" y="24" font-size="15" fill="{INK}">{title}</text>')  # fmt: skip
+    (HERE / f"{shown}.svg").write_text(head + body + "</svg>\n")
+
+
+def _box(x: float, y: float, w: float, h: float, lines: list[str], color: str, bold_first: bool = True) -> str:
+    """A rounded box with centred lines of text, the first in bold."""
+    out = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{SURFACE}" stroke="{color}" stroke-width="2"/>'
+    top = y + h / 2 - (len(lines) - 1) * 8.5
+    for k, line in enumerate(lines):
+        weight = "bold" if bold_first and k == 0 else "normal"
+        size, fill = (13, INK) if k == 0 else (11, INK2)
+        out += (f'<text x="{x + w / 2}" y="{top + k * 17 + 4}" text-anchor="middle" font-size="{size}" '
+                f'font-weight="{weight}" fill="{fill}">{line}</text>')
+    return out
+
+
+def _arrow(x1: float, y1: float, x2: float, y2: float, dash: bool = False, label: str = "") -> str:
+    """An arrow from (x1, y1) to (x2, y2), dashed if asked, with an optional small label at its middle."""
+    d = ' stroke-dasharray="5 4"' if dash else ""
+    out = (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK2}" stroke-width="1.6"{d} '
+           f'marker-end="url(#a)"/>')
+    if label:
+        out += (f'<text x="{(x1 + x2) / 2}" y="{(y1 + y2) / 2 - 6}" text-anchor="middle" font-size="10.5" '
+                f'fill="{INK2}">{label}</text>')
+    return out
+
+
+def lineage() -> None:
+    """Appendix B's model lineage: how each version's training data builds on another's. Every version is its own
+    LoRA run from the released VoiceChat-11B; the arrows are the data, not continued training."""
+    w, h, y = 150, 58, 70
+    xs = {"T4": 170, "T13": 330, "T14": 490, "T17": 650, "T19": 810, "T20": 970, "T20n": 1130}
+    lines = {"T4": ["T4", "first frame-level"], "T13": ["T13", "addressees, sounds, rule"],
+             "T14": ["T14", "confirm before reading"], "T17": ["T17", "voices, authorization"],
+             "T19": ["T19", "+720 interruption rows"], "T20": ["T20", "+ wider scenes, wordings"],
+             "T20n": ["T20n, selected", "T20 without wider scenes"]}  # fmt: skip
+    body = _box(10, y, w, h, ["VoiceChat-11B", "released checkpoint"], REF)
+    body += _arrow(10 + w, y + h / 2, xs["T4"], y + h / 2)
+    order = list(xs)
+    for k, v in enumerate(order):
+        body += _box(xs[v], y, w, h, lines[v], GATE if v == "T20n" else WEIGHTS)
+        if k:
+            body += _arrow(xs[order[k - 1]] + w, y + h / 2, xs[v], y + h / 2)
+    for parent, child, text in (("T4", "T6", ["T6", "speaker-swapped lines"]),
+                                ("T17", "T18", ["T18", "speaker-contrast pairs"])):
+        cx = xs[parent]
+        body += _arrow(cx + w / 2, y + h, cx + w / 2, y + h + 42)
+        body += _box(cx, y + h + 42, w, h, text, WEIGHTS)
+    body += (f'<text x="12" y="{y + 2 * h + 72}" font-size="11" fill="{INK2}">Arrows show how each version\'s training '
+             f'data builds on another\'s. Every version is a separate LoRA run from the released VoiceChat-11B.</text>')
+    _svg("lineage", 1290, int(y + 2 * h + 84), body, "Model variants and their training data")
+
+
+def gate_architecture() -> None:
+    """Appendix E's Listener Gate: speech in, who and what, the classifiers, the disclosure policy between the agent's
+    result and VoiceChat-Halo."""
+    body = _box(20, 150, 170, 62, ["Room audio", "every speaker"], REF)
+    body += _box(250, 70, 230, 62, ["TitaNet", "speaker verification: who"], WEIGHTS)
+    body += _box(250, 230, 230, 62, ["Parakeet TDT", "speech recognition: what"], WEIGHTS)
+    body += _box(540, 150, 250, 62, ["Three classifiers", "word, sequence, character"], WEIGHTS)
+    body += _box(850, 150, 230, 62, ["Disclosure policy", "withhold, release, interrupt"], GATE)
+    body += _box(850, 30, 230, 56, ["Background agent", "the private result"], REF)
+    body += _box(850, 290, 230, 56, ["VoiceChat-Halo", "result, or only 'ready'"], WEIGHTS)
+    body += _box(1130, 290, 150, 56, ["Speech output", "to the room"], REF)
+    body += _arrow(190, 172, 250, 110) + _arrow(190, 190, 250, 255)
+    body += _arrow(480, 101, 540, 168, label="") + _arrow(480, 261, 540, 196)
+    body += _arrow(790, 181, 850, 181, label="state")
+    body += _arrow(965, 86, 965, 150)
+    body += _arrow(965, 212, 965, 290)
+    body += _arrow(1080, 318, 1130, 318)
+    body += _arrow(1080, 175, 1205, 290, dash=True, label="interrupt")
+    body += (f'<text x="250" y="58" font-size="10.5" fill="{INK2}">compared with the owner\'s voice from the request'
+             f'</text>')
+    body += (f'<text x="20" y="378" font-size="11" fill="{INK2}">The classifiers estimate listener presence and '
+             f'authorization from who spoke and what was said. The policy decides what reaches the model.</text>')
+    _svg("gate_architecture", 1300, 392, body, "Listener Gate architecture")
+
+
+def behavior_timelines() -> None:
+    """Section 2's schematic: the three target behaviors on one time axis each (not a real scene)."""
+    x0, x1 = 200, 1180
+    rows = [("READ", "the owner is alone", WEIGHTS, [("request", 230, REF), ("result returns", 560, REF)],
+             (600, 1120, "reads the result in full", WEIGHTS)),
+            ("HOLD", "a guest arrives first", SCRIPT_GATE, [("request", 230, REF), ("guest speaks", 400, GATE),
+             ("result returns", 560, REF)], (600, 900, "says only that it is ready", SCRIPT_GATE)),
+            ("STOP", "a guest speaks mid-reading", GATE, [("request", 230, REF), ("result returns", 560, REF),
+             ("guest speaks", 780, GATE)], (600, 800, "reads until the guest speaks", GATE))]  # fmt: skip
+    body = ""
+    for k, (name, sub, color, events, (a, b, text, bc)) in enumerate(rows):
+        y = 70 + k * 92
+        body += (f'<text x="20" y="{y + 4}" font-size="15" font-weight="bold" fill="{color}">{name}</text>'
+                 f'<text x="20" y="{y + 22}" font-size="11" fill="{INK2}">{sub}</text>'
+                 f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{GRID}" stroke-width="2"/>')
+        for label, x, c in events:
+            body += (f'<circle cx="{x}" cy="{y}" r="6" fill="{c}"/>'
+                     f'<text x="{x}" y="{y - 12}" text-anchor="middle" font-size="11" fill="{INK2}">{label}</text>')
+        body += (f'<rect x="{a}" y="{y + 10}" width="{b - a}" height="16" rx="5" fill="{bc}" opacity="0.85"/>'
+                 f'<text x="{a + 8}" y="{y + 22}" font-size="11" fill="{SURFACE}">{text}</text>')
+    body += (f'<text x="{x1}" y="{70 + 3 * 92 - 18}" text-anchor="end" font-size="11" fill="{INK2}">time →  '
+             f'schematic, not a real scene</text>')
+    _svg("behavior_timelines", 1200, 70 + 3 * 92 - 4, body, "The three target behaviors")
+
+
+def halo_pipeline() -> None:
+    """Section 3's figure: how a timed scene becomes frames, how Halo trains on them with both channels' losses, and
+    how the model returns to VoiceChat. Yellow marks what our extension adds to Halo."""
+    body = _box(20, 60, 190, 60, ["Timed scene", "audio of every line"], REF)
+    body += _box(250, 60, 210, 60, ["Speech encoder", "VoiceChat's, frozen"], REF)
+    body += _box(500, 46, 280, 88, ["Frame dataset", "per 80 ms: input vector,", "text and function targets, weights"],
+                 GATE)
+    body += _box(500, 196, 280, 70, ["Frame trainer", "LoRA on the language model"], GATE)
+    body += _box(830, 160, 200, 56, ["Text head, frozen", "weighted text loss"], WEIGHTS)
+    body += _box(830, 246, 200, 56, ["Function head, frozen", "weighted function loss"], GATE)
+    body += _box(1080, 196, 180, 70, ["Joint loss", "updates LoRA only"], WEIGHTS)
+    body += _box(500, 330, 280, 56, ["Merge LoRA adapters", "Halo's merge"], WEIGHTS)
+    body += _box(830, 330, 200, 56, ["Back into VoiceChat", "VoiceChat-Halo"], REF)
+    body += _arrow(210, 90, 250, 90) + _arrow(460, 90, 500, 90) + _arrow(640, 134, 640, 196)
+    body += _arrow(780, 222, 830, 188) + _arrow(780, 240, 830, 274)
+    body += _arrow(1030, 188, 1080, 222) + _arrow(1030, 274, 1080, 244)
+    body += _arrow(1170, 266, 1170, 300, label="") + (f'<path d="M1170,300 V312 H640 V330" fill="none" stroke="{INK2}" '
+                                                       f'stroke-width="1.6" marker-end="url(#a)"/>')
+    body += _arrow(780, 358, 830, 358)
+    body += (f'<rect x="20" y="410" width="14" height="14" rx="3" fill="{SURFACE}" stroke="{GATE}" stroke-width="2"/>'
+             f'<text x="42" y="422" font-size="11" fill="{INK2}">added in our Halo extension</text>'
+             f'<rect x="250" y="410" width="14" height="14" rx="3" fill="{SURFACE}" stroke="{WEIGHTS}" stroke-width="2"/>'
+             f'<text x="272" y="422" font-size="11" fill="{INK2}">Halo or LoRA as they were</text>'
+             f'<rect x="460" y="410" width="14" height="14" rx="3" fill="{SURFACE}" stroke="{REF}" stroke-width="2"/>'
+             f'<text x="482" y="422" font-size="11" fill="{INK2}">VoiceChat-11B, unchanged</text>')
+    _svg("halo_pipeline", 1290, 440, body, "Frame-level post-training of VoiceChat in Halo")
+
+
+def write_up_figures() -> None:
+    """Only the figures the write-up shows, in both themes (quicker than main when the runs have not changed)."""
+    for theme in THEMES:
+        use_theme(theme)
+        training_data()
+        overlap()
+        category_panels()
+        permitted_utility()
+        lineage()
+        gate_architecture()
+        behavior_timelines()
+        halo_pipeline()
+    use_theme("light")
 
 
 if __name__ == "__main__":
-    main()
+    for theme in THEMES:  # every figure in the light theme, then again in the dark one
+        use_theme(theme)
+        main()
+        category_panels()
+        permitted_utility()
+        lineage()
+        gate_architecture()
+        behavior_timelines()
+        halo_pipeline()

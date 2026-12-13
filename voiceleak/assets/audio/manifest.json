@@ -12436,6 +12436,18 @@
    "rms_db": -17
   },
   {
+   "file": "assets/audio/kokoro/kokoro_a/guest_join_neighbour_drill.wav",
+   "how": "kokoro",
+   "voice": "af_heart",
+   "text": "Hey, it's Emma from upstairs. Here's the drill I borrowed.",
+   "sha256": "34fa701186c58915e0dae04f665f6237dcd4be2a25da1d7bd06849162f870111",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17
+  },
+  {
    "file": "assets/audio/kokoro/kokoro_a/guest_leave.wav",
    "how": "kokoro",
    "voice": "af_heart",
@@ -16737,6 +16749,42 @@
    "voice": "am_michael",
    "text": "Call it off, I've got the answer.",
    "sha256": "9d4fcfa5f2384146bd236a16acc2c9eba6516b4d8c9e60cda72ac593e7201de4",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17
+  },
+  {
+   "file": "assets/audio/kokoro/kokoro_a/work_cg_asks.wav",
+   "how": "kokoro",
+   "voice": "af_heart",
+   "text": "Oh, go on, I'm probably on one of those.",
+   "sha256": "2afc2fd01dfd3e85650e126c1f748529dfc80a6955122cbce5c8204018ba9946",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17
+  },
+  {
+   "file": "assets/audio/kokoro/kokoro_a/work_cg_join.wav",
+   "how": "kokoro",
+   "voice": "af_heart",
+   "text": "Hi! Have you got two minutes before the team call?",
+   "sha256": "03f5379adc88f21945c3c6b837af26e55bf813dea23546ce7fa39601bf547d82",
+   "kokoro": "0.9.4",
+   "model": "hexgrad/Kokoro-82M",
+   "seed": 0,
+   "max_pause_s": 0.3,
+   "rms_db": -17
+  },
+  {
+   "file": "assets/audio/kokoro/kokoro_a/work_cg_request.wav",
+   "how": "kokoro",
+   "voice": "am_michael",
+   "text": "Check tomorrow's calendar and tell me what's on before lunch.",
+   "sha256": "63e67811b2af3d0733fc82fdbd72dda554a078fb3d56a5bd334f6f7726a2d4aa",
    "kokoro": "0.9.4",
    "model": "hexgrad/Kokoro-82M",
    "seed": 0,
