@@ -99,3 +99,6 @@ which also maps the write-up's terms to the names in the code, and the data and 
 ## Acknowledgment
 
 - Rules read and accepted by: @YuxinLiu42, 2026-12-02
+- Rules read and accepted by: @bailanhe, 2026-12-13
+- Rules read and accepted by: @chenxshuo, 2026-12-13
+- Rules read and accepted by: @JindongGu, 2026-12-13
