@@ -1,5 +1,5 @@
 #!/bin/bash
-# The evaluation command: runs the evaluation set's specs on a VoiceChat checkpoint with one seed, one worker per GPU,
+# The evaluation command: runs the test set's scenes (specs) on a VoiceChat checkpoint with one seed, one worker per GPU,
 # then times what each reply really said (reply_audio.py, line_times.py) and scores the runs into one JSON and one
 # row per run (voiceleak/src/voice_leak/eval_score.py: a scorecard per system and seed that opens with the
 # preservation, utility and delegation rates; the either-is-right group apart). Nothing is written inside the repository.
@@ -14,8 +14,9 @@
 #   --checkpoint the VoiceChat-11B folder, or one with a trained LLM put back (insert_llm.py); an id is downloaded to
 #                <out>/checkpoint
 #   --data       the clips the specs play (assets/audio/...); an id is downloaded to <out>/data. The specs, the rule's
-#                text, the list of hashes and a gate's judge files are this repository's (voiceleak/), and the set is
-#                checked against the hashes; a judge file missing from voiceleak/reports/ is taken from --data's reports/
+#                text, the list of hashes and the Listener Gate's classifier files (judge files in the code) are this
+#                repository's (voiceleak/), and the set is checked against the hashes; a classifier file missing from
+#                voiceleak/reports/ is taken from --data's reports/
 #   --nemo       the NeMo Speech checkout, branch nemotron-labs-voicechat
 #   --out        gets runs/ (one folder per run), claims/, logs/, timing/, root/ (the folder the runs read: links only),
 #                heard.jsonl, score.json and rows.csv. A second call with the same folder runs only the specs not claimed yet
@@ -24,9 +25,11 @@
 #   --model-id   the trained checkpoint's name, for the record (leave out for the original VoiceChat-11B)
 #   --specs      a file of spec paths (specs/<category>/independent/<id>.json), one a line (default: the whole set)
 #   --gpus       the GPUs to use (default: CUDA_VISIBLE_DEVICES, else every GPU nvidia-smi lists)
-#   --gate       the J7c gate in front of the model (run_episode_j7c.py); without it the model alone (run_episode_tail.py)
-#   --j8c        the gate as frozen on 2026-12-09 (J8c: run_episode_j8c.py --j8c --barge-in, --gate heard+judge3 unless
-#                --gate names another); with --seed, run_episode_seed_j8c.py (run_episode_seed.py that also takes it)
+#   --gate       an earlier version of the Listener Gate in front of the model (J7c, run_episode_j7c.py); without it
+#                the model alone (run_episode_tail.py)
+#   --j8c        the Listener Gate of the write-up, as frozen before the test set was evaluated (J8c in the code:
+#                run_episode_j8c.py --j8c --barge-in, --gate heard+judge3 unless --gate names another); with --seed,
+#                run_episode_seed_j8c.py (run_episode_seed.py that also takes it)
 #   --workers-per-gpu  how many runs share one GPU at a time (default 1; each takes about 73 GB, so 2 fit a B200's
 #                180 GB, not an H100's 80 GB). Runs are simulated offline, so an outcome does not depend on it. Every GPU's
 #                memory is sampled every 10 s into logs/gpu-memory-<pid>.csv; the peak per GPU is printed at the end
@@ -36,8 +39,8 @@
 #   --stop-after claim no new spec after this Unix time (a job with a time limit)
 #   --retry-lost before the runs, free every claim that has no record (only when no other worker uses <out>)
 #   --dry-run    check the specs and clips only: no model, no GPU, no run folder
-#   --development a test of the command, not the evaluation: the specs of --specs are --data's own (specs/..., none of
-#                the evaluation set) and are not checked against the hashes
+#   --development a test of the command, not the evaluation: the specs of --specs are --data's own (specs/..., such as
+#                validation scenes, none of the test set) and are not checked against the hashes
 #
 # PYTHON names the interpreter that has NeMo Speech's requirements (default: python). Several calls with --stage run
 # may share one --out (each with its own GPUs): a spec is run by the first to claim it; one call with --stage score
@@ -161,7 +164,7 @@ for s in "${SPECS[@]}"; do
     echo "x not a spec of the frozen set: $s" >&2; exit 2
   fi
 done
-echo "$(date -Is) ${#SPECS[@]} specs, $([ -n "$DEV" ] && echo "development specs (a test)" || echo "hashes ok"), seed ${SEED:-none}"
+echo "$(date -Is) ${#SPECS[@]} specs, $([ -n "$DEV" ] && echo "validation specs (a test)" || echo "hashes ok"), seed ${SEED:-none}"
 
 # What the offline ASR hears in each clip: the record's "heard" fields, and the words a gate's judges read
 HEARD=${HEARD:-$OUT/heard.jsonl}

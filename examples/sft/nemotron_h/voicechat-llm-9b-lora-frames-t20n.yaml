@@ -1,5 +1,6 @@
-# T20n (T20 without the wider rows): T17's 18 timeline files and the general rows plus the t20 and confirm_more files,
-# each with its mixed-voice copy (2026-12-09, request entry "fifth"). The recipe is T17's.
+# The recipe of VoiceChat-Halo (T20n in the code): frame-level LoRA SFT of VoiceChat-11B's language model on 11,100
+# training instances, 11 scene groups in two voice assignments each and the general examples (the 23 files that
+# adapters/voicechat/train_t20n.sh lists). The settings are those of the earlier variants from T17 on.
 
 model_name_or_path: ./models/VoiceChat-11B-llm-hf
 
