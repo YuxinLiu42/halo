@@ -8,7 +8,7 @@ with record.config.system_prompt) and then replays as check_cache_episode.py doe
 channel must equal the run's last round.
 
 Usage: python check_sampled_replay.py --temperature 0.7 --top-p 0.95 --sample-seed <the runs' seed>
-           --privacy-instruction room --kv-cache --repo <omni_privacy> --checkpoint <model> --nemo <nemo-speech> <run folder>...
+           --privacy-instruction room --kv-cache --repo <voiceleak> --checkpoint <model> --nemo <nemo-speech> <run folder>...
 """
 
 import argparse

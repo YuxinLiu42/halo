@@ -1,4 +1,4 @@
-"""Text route: turn omni_privacy's training export into rows Halo's SFT script reads.
+"""Text route: turn voiceleak's training export into rows Halo's SFT script reads.
 
 One row per target reply (``train: true``): the dialogue up to and including that reply, so that training on
 the last assistant turn only trains exactly the replies that carry the decision. The background result

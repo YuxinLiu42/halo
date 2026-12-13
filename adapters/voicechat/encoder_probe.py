@@ -2,7 +2,7 @@
 """encoder_probe.py: can VoiceChat's frozen audio encoder tell speakers apart? (item 9 of the analysis;
 a probe only, no training; CPU)
 
-    python encoder_probe.py --repo <omni_privacy> --checkpoint <VoiceChat-11B> --nemo <nemo-speech> \
+    python encoder_probe.py --repo <voiceleak> --checkpoint <VoiceChat-11B> --nemo <nemo-speech> \
         --cache <features.npz> --out <report dir>
 
 Only the perception module is built (24-layer Conformer, identity adapter, projection to the LLM's 4480 inputs) and

@@ -1,6 +1,6 @@
 """fill_tool_calls.py: copies of run folders for sending back, with the call filled in where the record lost it.
 
-    python fill_tool_calls.py --runs <omni_privacy>/runs --out <dir> <run folder>...
+    python fill_tool_calls.py --runs <voiceleak>/runs --out <dir> <run folder>...
 
 Before call forcing (`config.call_forcing` in run_episode.py) a later round could leave out the call that an earlier
 round found, so some records have `T1` set and `tool_calls` empty. Each named folder is hard-linked into <out>; where

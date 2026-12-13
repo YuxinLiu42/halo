@@ -19,7 +19,7 @@ window with no arrival sound in it), so "caught" is an upper bound: the threshol
 counted on. (A threshold fitted on the 13 clips of test 1 is of no use: the taggers score the knocks near 0, the
 best clip threshold comes out near 0.001, and every window of speech is above it.)
 
-Usage: python sound_classifiers.py --repo <omni_privacy> --models <dir with ckpt/, beats/, site/, class_labels_indices.csv> --out <report dir>
+Usage: python sound_classifiers.py --repo <voiceleak> --models <dir with ckpt/, beats/, site/, class_labels_indices.csv> --out <report dir>
        [--summary-only]   (the three tables again from the scores already in clips.csv and streams.csv; no model is run)
 """
 

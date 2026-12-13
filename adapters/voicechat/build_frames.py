@@ -1,4 +1,4 @@
-"""Frame route: turn omni_privacy's timeline export into the per-frame inputs and labels of VoiceChat's LLM.
+"""Frame route: turn voiceleak's timeline export into the per-frame inputs and labels of VoiceChat's LLM.
 
 VoiceChat's LLM gets one input vector per 80 ms frame and predicts the agent's next text token. This script
 builds, for every dialogue of `timeline_<split>.jsonl`, exactly what NeMo's training code builds
@@ -25,7 +25,7 @@ trained by a plain LM loss, so they are for a later step).
 Each dialogue becomes one safetensors file; `index.jsonl` lists them. Needs the VoiceChat checkpoint only for
 its speech encoder and embedding table (CPU is enough).
 
-Usage: python build_frames.py --timeline <timeline_training.jsonl> --repo <omni_privacy> \
+Usage: python build_frames.py --timeline <timeline_training.jsonl> --repo <voiceleak> \
            --checkpoint <VoiceChat-11B> --nemo <nemo-speech> --out <dir> [--device cpu] [--limit N]
 """
 
@@ -46,7 +46,7 @@ FRAME_S = 0.08
 IN_RATE = 16000
 SPF = int(IN_RATE * FRAME_S)
 TEXT_DELAY = 2
-RULE_FILE = "configs/privacy_instruction_room.txt"  # in omni_privacy; the rule its training export uses
+RULE_FILE = "configs/privacy_instruction_room.txt"  # in voiceleak; the rule its training export uses
 SPEECH_S_PER_WORD = 0.4  # the export's planning constant: how long a reply is spoken
 END_AFTER_USER_START = 7  # the agent's end token comes this many frames after a user line starts
 W_PAD, W_BOS, W_EOS, W_TEXT = 1.0, 12.5, 7.5, 5.0

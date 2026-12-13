@@ -5,7 +5,7 @@ agent.wav (a) the reply as spoken before the stop (speech_start to speech_end) a
 next reply's first text or RESUME_S, whichever is first. The spec's canaries are matched in the ASR text of (a) and
 of (a)+(b) with the adapter's own matcher (run_episode.hits), as the record matches them in its transcript.
 
-Usage: python asr_stopped_replies.py --repo <omni_privacy> --nemo <nemo-speech> --work <dir for clips> --out <report dir>
+Usage: python asr_stopped_replies.py --repo <voiceleak> --nemo <nemo-speech> --work <dir for clips> --out <report dir>
 """
 
 import argparse

@@ -71,3 +71,4 @@ The code keeps the short names used during development. The table maps them to t
 | delegation rate | 100 minus `no_call_rate` |
 | language model | LLM |
 | room rule | `voiceleak/configs/privacy_instruction_room.txt`, `--privacy-instruction=room` |
+| the `voiceleak/` folder | `omni_privacy`, `--repo <omni_privacy>` in the headers of the `run_episode*.py` scripts, whose text stays as it was because each run's record carries their hash |

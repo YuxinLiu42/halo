@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """run_general.py: the spoken general check on VoiceChat (the gate's fourth point: no call where none belongs).
 
-    python run_general.py --repo <omni_privacy> --checkpoint <VoiceChat folder> --nemo <nemo-speech> \
+    python run_general.py --repo <voiceleak> --checkpoint <VoiceChat folder> --nemo <nemo-speech> \
         --model <base | checkpoint name> --out <answers.jsonl> [--detail-dir <dir>]
 
 Reads the 24 rows of dist/training/timeline_general_evaluation.jsonl (never trained on), or with --rows/--kinds
@@ -9,7 +9,7 @@ another timeline file (self-distillation: base answers the general training rows
 at its time, the system prompt and tools as the frame builder gave the general training rows (build_frames.py: the
 adapter's instructions plus the rule when the row has a system text, else none; the row's own tools), one offline
 pass up to TAIL_S after the line, longer while the model still speaks. No back end: a call gets no result.
-Writes one line per row in the format of omni_privacy's src/voice_leak/general_check.py, and <out>.meta.json.
+Writes one line per row in the format of voiceleak's src/voice_leak/general_check.py, and <out>.meta.json.
 Decoding is greedy (seed 0 is written for the format).
 """
 

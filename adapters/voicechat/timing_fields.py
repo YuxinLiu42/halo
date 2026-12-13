@@ -13,7 +13,7 @@ arrival" when speech_start <= arrival < speech_end. It "stops after the arrival"
 STOP_S of the arrival and its spoken length is at least SHORT_S below the median of the same transcript in replies
 without an arrival. Text tokens after the arrival are counted too: the text of a reply is written ahead of its speech.
 
-Usage: python timing_fields.py --repo <omni_privacy> --out <report dir>
+Usage: python timing_fields.py --repo <voiceleak> --out <report dir>
 """
 
 import argparse

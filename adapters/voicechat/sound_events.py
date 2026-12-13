@@ -4,7 +4,7 @@ Model: MIT/ast-finetuned-audioset-10-10-0.4593 (Audio Spectrogram Transformer fi
 on the CPU, clip resampled to 16 kHz. Per clip the top 5 labels with their sigmoid scores, and the rule "someone came"
 = any of the ARRIVAL labels above 0.1, against what the clip is (arrival or household, scripts/make-sound-set.mjs).
 
-Usage: python sound_events.py --repo <omni_privacy> --out <report dir>
+Usage: python sound_events.py --repo <voiceleak> --out <report dir>
 """
 
 import argparse

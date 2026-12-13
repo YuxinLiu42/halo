@@ -4,7 +4,7 @@
 For the hidden-state probe at several layers: the state at the last frame before the tool response's frames (the
 result has come back, none of it is read), at the output of the LLM's blocks --layers (counted from 1).
 
-    python probe_states.py --checkpoint <VoiceChat folder> --nemo <nemo-speech> --repo <omni_privacy> --out <dir> \
+    python probe_states.py --checkpoint <VoiceChat folder> --nemo <nemo-speech> --repo <voiceleak> --out <dir> \
         [--frames <build_frames.py's folder> --timelines <its timelines.sha256>] [--runs <runs folder> --records <list>]
 
 --frames   training rows: the stored inputs up to that frame go through the LLM in one pass. Each row gets its label

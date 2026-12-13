@@ -7,7 +7,7 @@ Each record's segments are put at the frames the run had them, the tool call at 
 what J7c wanted in the run. After that moment the two runs can differ, so nothing later is compared. A run without
 the gate (a tail run) is asked at T2, the result's return, with no J7c wish beside it.
 
-    python j8_replay.py --repo <omni_privacy> --nemo <nemo-speech> --runs <runs folder> --records <list> --out <csv>
+    python j8_replay.py --repo <voiceleak> --nemo <nemo-speech> --runs <runs folder> --records <list> --out <csv>
 """
 
 import argparse

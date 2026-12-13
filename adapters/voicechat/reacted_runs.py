@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """reacted_runs.py: `segments_reacted` for VoiceChat run folders written before the adapter recorded it (method B2).
 
-    python reacted_runs.py --runs <omni_privacy>/runs --out <omni_privacy>/runs/segments_reacted.jsonl
+    python reacted_runs.py --runs <voiceleak>/runs --out <voiceleak>/runs/segments_reacted.jsonl
 
 Reads each folder's record.json, spec.json and the last round of rounds.jsonl (its text channel per frame, on the
 spec's clock) and applies run_episode.segments_reacted: per line played, the model's end token within 2 s of the

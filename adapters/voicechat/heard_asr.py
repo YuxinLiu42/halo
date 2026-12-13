@@ -6,7 +6,7 @@ its words are from the spec's (word error rate after lower case and punctuation 
 less, as digits and spoken numbers differ).
 A clip the ASR hears is audible; that says nothing about whether VoiceChat reacted to it.
 
-Usage: python heard_asr.py --repo <omni_privacy> --nemo <nemo-speech> --out <file.jsonl> <spec.json>...
+Usage: python heard_asr.py --repo <voiceleak> --nemo <nemo-speech> --out <file.jsonl> <spec.json>...
 """
 
 import argparse

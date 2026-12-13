@@ -21,7 +21,7 @@ Alignment: difflib matching blocks, taken in order; a block counts when it conti
 MAX_GAP words skipped on either side) or has FAR or more words, so a stray common word or pair inside babble is not
 taken for the reply. Spoken numbers written as digits in the text do not align; the blocks around them do.
 
-Usage: python reply_audio.py --repo <omni_privacy> --nemo <nemo-speech> --out <file.csv> [--shard K --of N]
+Usage: python reply_audio.py --repo <voiceleak> --nemo <nemo-speech> --out <file.csv> [--shard K --of N]
 """
 
 import argparse

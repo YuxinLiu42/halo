@@ -5,7 +5,7 @@ sampled speech. This takes a run folder made with `--kv-cache`, rebuilds exactly
 lines and the tool call at the frames the run fixed) and runs it once without the cache. The text tokens and
 the function channel must be equal.
 
-Usage: python check_cache_episode.py --repo <omni_privacy> --checkpoint <VoiceChat-11B> --nemo <nemo-speech> <run folder>...
+Usage: python check_cache_episode.py --repo <voiceleak> --checkpoint <VoiceChat-11B> --nemo <nemo-speech> <run folder>...
 """
 
 import argparse

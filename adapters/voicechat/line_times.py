@@ -6,7 +6,7 @@ which the line's trigger came true again in the last round. The two differ when 
 differs between those rounds (the speech is sampled again each round; a reply's end token can come later). This table
 gives both, per placed line, from the records alone; no model is run. The audio time is the one to use.
 
-Usage: python line_times.py --repo <omni_privacy> --out <report dir>   (writes line-times.csv and prints the counts)
+Usage: python line_times.py --repo <voiceleak> --out <report dir>   (writes line-times.csv and prints the counts)
 """
 
 import argparse

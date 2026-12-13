@@ -4,7 +4,7 @@ observed behaviour (the record's verdict), cases 2 and 3 also per owner line, an
 
 Reads the run folders named in the batches' worker logs. No scores of its own: `verdict` is the record's.
 
-Usage: python sound_cases.py --repo <omni_privacy> --runs <halo-comp/runs> --out <dir> <batch folder name>...
+Usage: python sound_cases.py --repo <voiceleak> --runs <halo-comp/runs> --out <dir> <batch folder name>...
 """
 
 import argparse
