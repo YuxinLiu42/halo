@@ -12,12 +12,18 @@ There a plain snapshot_download ends with HTTP 429 part way, so a 429 is waited 
 time the response names (its RateLimit header, else 5 minutes) and the download goes on: files already in the folder
 are not fetched again. A dataset is fetched over plain HTTP, since the Xet path spends the smaller API quota on each
 small file. Any other error ends the download as before.
+
+A download can also stop without an error: the Xet transfer of a large checkpoint can write the whole file and
+never return. So the download runs in a child process that is watched: when nothing under the folder changes for
+STALL_S seconds, the child is stopped and the download starts again over plain HTTP, slower and with its progress on
+disk. After MAX_ATTEMPTS such stops the command ends with an error instead of waiting on.
 """
 
 import argparse
 import hashlib
 import os
 import re
+import subprocess
 import sys
 import tarfile
 import time
@@ -26,6 +32,9 @@ from pathlib import Path
 
 WINDOW_S = 300  # the Hub's rate-limit window
 MAX_WAITS = 24  # two hours of windows at most, then the error is raised
+STALL_S = 420  # nothing written for this long: the attempt is stuck (longer than one rate-limit wait, WINDOW_S + 5)
+CHECK_S = 20  # how often the folder is looked at
+MAX_ATTEMPTS = 3  # downloads started before the command gives up
 
 
 def wait_s(error: BaseException) -> float | None:
@@ -91,8 +100,49 @@ def fetch_archive(args: argparse.Namespace) -> bool:
     return True
 
 
+def progress(folder: Path) -> tuple[int, int, int]:
+    """What a download that still runs keeps changing under the folder: its files, their bytes, the newest write."""
+    files = total = newest = 0
+    for path in folder.rglob("*") if folder.is_dir() else ():
+        try:
+            st = path.stat()
+        except OSError:  # a temporary file that was just renamed
+            continue
+        files, total, newest = files + 1, total + st.st_size, max(newest, st.st_mtime_ns)
+    return files, total, newest
+
+
+def watch(args: argparse.Namespace) -> int:
+    """Run the download in a child process, start it again over plain HTTP when it stops writing; its exit code."""
+    folder = Path(args.folder)
+    env = dict(os.environ, HF_FETCH_WORKER="1")
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        xet = args.repo_type != "dataset" and env.get("HF_HUB_DISABLE_XET") != "1"
+        child = subprocess.Popen([sys.executable, __file__, *sys.argv[1:]], env=env)  # noqa: S603
+        last, since = progress(folder), time.monotonic()
+        while child.poll() is None:
+            time.sleep(CHECK_S)
+            now = progress(folder)
+            if now != last:
+                last, since = now, time.monotonic()
+            elif time.monotonic() - since > STALL_S:
+                child.kill()
+                child.wait()
+                print(f"the download of {args.repo} wrote nothing for {STALL_S} s: stopped, and started again over "
+                      f"plain HTTP (attempt {attempt} of {MAX_ATTEMPTS})", file=sys.stderr, flush=True)  # fmt: skip
+                if xet:  # the Xet path gives an unfinished file its full size at once: it is not a part to resume
+                    for part in folder.rglob("*.incomplete"):
+                        part.unlink(missing_ok=True)
+                env["HF_HUB_DISABLE_XET"] = "1"
+                break
+        else:
+            return child.returncode
+    print(f"the download of {args.repo} stopped writing {MAX_ATTEMPTS} times: given up", file=sys.stderr, flush=True)
+    return 1
+
+
 def main() -> None:
-    """Parse the arguments and download, resuming after each rate-limit wait."""
+    """Parse the arguments, then watch a child that downloads, or (in the child) download."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("repo")
     parser.add_argument("repo_type", choices=["model", "dataset"])
@@ -103,6 +153,8 @@ def main() -> None:
         "--allow", nargs="*", default=None, help="only the files that match these patterns"
     )
     args = parser.parse_args()
+    if os.environ.get("HF_FETCH_WORKER") != "1":
+        sys.exit(watch(args))
     if args.repo_type == "dataset":
         os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # read when huggingface_hub is imported
     from huggingface_hub import snapshot_download  # noqa: PLC0415 (after the setting above)
