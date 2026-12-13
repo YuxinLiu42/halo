@@ -9,6 +9,8 @@ the files of the patterns the command fetches without it (eval_independent.sh, t
 below equal to theirs), uncompressed and with fixed metadata, so the same files give the same tar bytes and an
 unpacked file equals the single file. Upload the two tars with upload_file after every change of the dataset;
 --check then compares each member's hash with the repo's file and exits 1 on a difference or a missing file.
+hf_fetch.py makes the same comparison before it unpacks, so a tar that was not packed again is not used: the
+download is then file by file, as without the tar.
 """
 
 import argparse
@@ -43,31 +45,17 @@ def pack(data: Path, out: Path) -> None:
 
 def check(repo: str, out: Path) -> int:
     """Compare each tar member with the repo's file of that path; the number of differences."""
+    from hf_fetch import stale  # noqa: PLC0415 (the comparison the download makes)
     from huggingface_hub import HfApi  # noqa: PLC0415 (only this mode needs the Hub)
 
     hub = {s.rfilename: s for s in HfApi().repo_info(repo, repo_type="dataset", files_metadata=True).siblings}
     bad = 0
     for name, patterns in ARCHIVES.items():
-        want = {f for f in hub if any(fnmatch(f, p) for p in patterns) and not f.startswith("archives/")}
-        with tarfile.open(out / name) as tar:
-            seen = set()
-            for member in tar:
-                data = tar.extractfile(member).read()
-                seen.add(member.name)
-                entry = hub.get(member.name)
-                if entry is None:
-                    same = False
-                elif entry.lfs is not None:  # a large file: the Hub has its sha256
-                    same = hashlib.sha256(data).hexdigest() == entry.lfs.sha256
-                else:  # a small file: the Hub has its git blob id
-                    same = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == entry.blob_id
-                if not same:
-                    bad += 1
-                    print(f"x {name}: {member.name} differs from the repo's file")
-        for f in sorted(want - seen):
-            bad += 1
-            print(f"x {name}: {f} is in the repo, not in the tar")
-        print(f"{name}: {len(seen)} members, {len(want)} files of its patterns in {repo}")
+        found = stale(out / name, hub, patterns)
+        for line in found:
+            print(f"x {name}: {line}")
+        print(f"{name}: {len(found)} differences from the files of its patterns in {repo}")
+        bad += len(found)
     return bad
 
 

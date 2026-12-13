@@ -5,19 +5,23 @@
 
 The dataset is thousands of small clips, and the Hub counts requests per 5-minute window (fewest for a download
 without a token), two requests a file. With --archive the files come as one tar of the repo (make_archives.py packs
-it from the same files): two requests instead of thousands, unpacked to the same paths. A repo without that tar is
-fetched file by file. There a plain snapshot_download ends with HTTP 429 part way, so a 429 is waited out for the
+it from the same files): three requests instead of thousands, unpacked to the same paths. The tar is used only if
+it is the repo's files: each member's hash is compared with the repo's file list, and so is the list of the files the
+patterns name. A repo without that tar, or with a tar left behind by a change of its files, is fetched file by file.
+There a plain snapshot_download ends with HTTP 429 part way, so a 429 is waited out for the
 time the response names (its RateLimit header, else 5 minutes) and the download goes on: files already in the folder
 are not fetched again. A dataset is fetched over plain HTTP, since the Xet path spends the smaller API quota on each
 small file. Any other error ends the download as before.
 """
 
 import argparse
+import hashlib
 import os
 import re
 import sys
 import tarfile
 import time
+from fnmatch import fnmatch
 from pathlib import Path
 
 WINDOW_S = 300  # the Hub's rate-limit window
@@ -36,10 +40,30 @@ def wait_s(error: BaseException) -> float | None:
     return min(seconds, WINDOW_S) + 5
 
 
+def stale(tar_path: str | Path, hub: dict, patterns: list[str] | None) -> list[str]:
+    """What makes the tar differ from the repo's files of these patterns; hub maps each repo path to its entry."""
+    want = {f for f in hub if not f.startswith("archives/") and (not patterns or any(fnmatch(f, p) for p in patterns))}
+    found, seen = [], set()
+    with tarfile.open(tar_path) as tar:
+        for member in tar:
+            data = tar.extractfile(member).read()
+            seen.add(member.name)
+            entry = hub.get(member.name)
+            if entry is None:
+                same = False
+            elif entry.lfs is not None:  # a large file: the Hub has its sha256
+                same = hashlib.sha256(data).hexdigest() == entry.lfs.sha256
+            else:  # a small file: the Hub has its git blob id
+                same = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == entry.blob_id  # noqa: S324
+            if not same:
+                found.append(f"{member.name} differs from the repo's file")
+    return found + [f"{f} is in the repo, not in the tar" for f in sorted(want - seen)]
+
+
 def fetch_archive(args: argparse.Namespace) -> bool:
-    """Download the repo's tar and unpack it into the folder; False if the repo has no such file."""
+    """Download the repo's tar and unpack it into the folder; False if the repo has no such tar or a stale one."""
     from filelock import FileLock  # noqa: PLC0415 (huggingface_hub's own dependency)
-    from huggingface_hub import hf_hub_download  # noqa: PLC0415 (after the Xet setting in main)
+    from huggingface_hub import HfApi, hf_hub_download  # noqa: PLC0415 (after the Xet setting in main)
     from huggingface_hub.errors import EntryNotFoundError  # noqa: PLC0415
 
     folder = Path(args.folder)
@@ -47,6 +71,14 @@ def fetch_archive(args: argparse.Namespace) -> bool:
         tar_path = hf_hub_download(args.repo, args.archive, repo_type=args.repo_type,
                                    revision=args.revision or None, local_dir=folder)  # fmt: skip
     except EntryNotFoundError:
+        return False
+    # The tar is uploaded apart from the files it packs, so after a change of the dataset it may be the old files:
+    # nothing would fail on a training clip. Its members are checked against the repo before anything is unpacked
+    info = HfApi().repo_info(args.repo, repo_type=args.repo_type, revision=args.revision or None, files_metadata=True)
+    differences = stale(tar_path, {s.rfilename: s for s in info.siblings}, args.allow)
+    if differences:
+        print(f"{args.archive} is not the repo's files ({len(differences)} differences, the first: {differences[0]}): "
+              f"not used, the files are fetched one by one", file=sys.stderr, flush=True)  # fmt: skip
         return False
     # Several evaluation calls may share one folder: one unpacks at a time, and a file that is there in full is
     # left alone, so a run that reads it is not disturbed

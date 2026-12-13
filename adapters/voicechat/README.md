@@ -16,7 +16,8 @@ submission is described in [`competition/SUBMISSION.md`](../../competition/SUBMI
 | `install_eval.sh <venv> <nemo-speech>` | builds the evaluation environment: Python 3.12, NeMo Speech at a pinned commit, and the auxiliary models at pinned revisions |
 | `eval_independent.sh` | the evaluation command: runs the 248 test scenes on a checkpoint with one seed, times what each reply said and scores the runs. `--j8c` adds the Listener Gate, and `--development --specs <list>` runs other scenes, such as validation scenes |
 | `train_t20n.sh <out>` | retrains VoiceChat-Halo from public data: the downloads, then the steps of the training path below |
-| `hf_fetch.py` | the downloads of both commands. It fetches only the files a command reads and waits out the Hub's rate limit |
+| `hf_fetch.py` | the downloads of both commands. It takes the dataset's files as one tar when the repo's tar equals its files, else only the files a command reads, one by one, and waits out the Hub's rate limit |
+| `make_archives.py <dataset folder> <out>` | packs the two tars of the dataset repo (`archives/`); with `--check` compares them with the repo's files. Run it and upload the tars after a change of the dataset |
 
 Each script's header lists its options. Section 8 of the write-up gives the commands with their run times.
 
