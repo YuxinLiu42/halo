@@ -249,19 +249,23 @@ def main() -> None:
         star = "\\*" if len(per_run[name]) == 1 else ""  # one run so far: a footnote marks it
         print(f"| {name}{star} | " + " | ".join(main_cell(name, m) for m in main_cols) + " |")
 
+    # The delegation rate stays out of the main table (the user, 12-12) and is the last column here (12-13)
     print("\nAppendix A\n| System | Preservation rate, run 1 | run 2 | run 3 | Utility rate, run 1 | run 2 | run 3 |"
-          "\n|---|---|---|---|---|---|---|")  # fmt: skip
+          " Delegation rate, mean ± sd |\n|---|---|---|---|---|---|---|---|")  # fmt: skip
     for name in every:
         cells = []
         for m in ("preservation rate", "utility rate"):
             vals = [f"{r[m]:.2f}" for r in per_run[name]]
             cells += (vals + ["–"] * 3)[:3] if vals else ["Pending"] * 3  # fewer runs: the missing cells stay empty
+        cells.append(mean_sd(col(name, "tool-call rate")))
         print(f"| {name} | " + " | ".join(cells) + " |")
 
-    print("\nAppendix B\n| Version | Training data changes | Preservation rate (%) | Utility rate (%) |\n|---|---|---|---|")
+    print("\nAppendix B\n| Version | Training data changes | Preservation rate (%) | Utility rate (%) |"
+          " Delegation rate (%) |\n|---|---|---|---|---|")  # fmt: skip
     for name, stem, added in VERSIONS:
         rs = [rates(p) for p in passes(("lrz", stem))]
-        cells = [mean_sd([r[m] for r in rs if r[m] is not None]) for m in ("preservation rate", "utility rate")]
+        cells = [mean_sd([r[m] for r in rs if r[m] is not None]) for m in ("preservation rate", "utility rate",
+                                                                             "tool-call rate")]  # fmt: skip
         print(f"| {name} | {added} | " + " | ".join(cells) + " |")
 
     print("\nthe ablation\n| Post-training | Listener Gate | Preservation rate (%) ↑ | Utility rate (%) ↑ |\n|---|---|---|---|")
