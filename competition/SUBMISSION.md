@@ -86,7 +86,8 @@ which also maps the write-up's terms to the names in the code, and the data and 
 ## Limits
 
 - English only, synthetic speech from one text-to-speech model and scripted scenes of one design. Listeners are
-  inferred from speech alone, and the results are not a formal privacy guarantee.
+  inferred from speech alone, and the results are not a formal privacy guarantee. The background agent is simulated
+  and returns each scene's fixed result after a fixed delay, whatever task description the assistant writes.
 - Without the gate the model leaks in 37 hold scene runs with a call over the three runs, 21 of them in scenes with
   two guests or with a guest who chats with the owner or gives permission. With the gate it leaks once across the
   three runs, because a guest's voice is similar enough to the owner's to pass speaker verification.
