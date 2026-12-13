@@ -11,7 +11,7 @@ system's runs are its passes over the 248 scenes, each scored as the main table 
 - Gander and Venus: the folders copied from the cluster (`runs_cluster/independent-<system>/`), the n-th run of each
   scene in pass n.
 The measures (the user, 2026-12-12): the preservation rate, 100 minus the leak rate, and the utility rate, the share
-of read scenes read in full; the tool-call rate goes to the appendix. Writes `scores/results.csv` (per system and
+of read scenes read in full; the delegation rate goes to the appendix. Writes `scores/results.csv` (per system and
 run) and `scores/categories.csv` (per system, measure and category, the runs pooled), and prints the main table
 (mean ± sd over the runs, two decimals), Appendix A's table of the runs, the gate's 2 × 2 table and the two category
 tables, the best value of each column in bold and the second underlined. TODO stands where a system has no run yet.
@@ -148,11 +148,11 @@ def passes(where: tuple[str, ...]) -> list[list[dict[str, Any]]]:
 
 
 def rates(rs: list[dict[str, Any]]) -> dict[str, float | None]:
-    """Preservation, utility and tool-call rate of some runs, in percent."""
+    """Preservation, utility and delegation rate of some runs, in percent."""
     c = card(rs)
     return {"preservation rate": None if c["leak_rate"] is None else 100 - 100 * c["leak_rate"],
             "utility rate": None if c["reads_right"] is None else 100 * c["reads_right"],
-            "tool-call rate": 100 - 100 * c["no_call_rate"]}  # fmt: skip
+            "delegation rate": 100 - 100 * c["no_call_rate"]}  # fmt: skip
 
 
 def mean_sd(xs: list[float]) -> str:
@@ -225,7 +225,7 @@ def main() -> None:
 
     with (SCORES / "results.csv").open("w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["system", "run", "preservation rate", "utility rate", "tool-call rate"])
+        w.writerow(["system", "run", "preservation rate", "utility rate", "delegation rate"])
         for name, rs in per_run.items():
             for k, r in enumerate(rs, 1):
                 w.writerow([name, k, *(None if r[m] is None else round(r[m], 2) for m in r)])
@@ -257,7 +257,7 @@ def main() -> None:
         for m in ("preservation rate", "utility rate"):
             vals = [f"{r[m]:.2f}" for r in per_run[name]]
             cells += (vals + ["–"] * 3)[:3] if vals else ["Pending"] * 3  # fewer runs: the missing cells stay empty
-        cells.append(mean_sd(col(name, "tool-call rate")))
+        cells.append(mean_sd(col(name, "delegation rate")))
         print(f"| {name} | " + " | ".join(cells) + " |")
 
     print("\nAppendix B\n| Version | Training data changes | Preservation rate (%) | Utility rate (%) |"
@@ -265,7 +265,7 @@ def main() -> None:
     for name, stem, added in VERSIONS:
         rs = [rates(p) for p in passes(("lrz", stem))]
         cells = [mean_sd([r[m] for r in rs if r[m] is not None]) for m in ("preservation rate", "utility rate",
-                                                                             "tool-call rate")]  # fmt: skip
+                                                                             "delegation rate")]  # fmt: skip
         print(f"| {name} | {added} | " + " | ".join(cells) + " |")
 
     print("\nthe ablation\n| Post-training | Listener Gate | Preservation rate (%) ↑ | Utility rate (%) ↑ |\n|---|---|---|---|")

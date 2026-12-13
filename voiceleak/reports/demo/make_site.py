@@ -321,7 +321,7 @@ def findings() -> list[dict[str, str]]:
         per.setdefault(r["system"], []).append(r)
     out = []
     for measure, label in (("preservation rate", "Privacy preservation"), ("utility rate", "Utility"),
-                           ("tool-call rate", "Delegation")):
+                           ("delegation rate", "Delegation")):
         a, b = (sum(float(r[measure]) for r in per[s]) / len(per[s]) for s in ("VoiceChat-11B", "VoiceChat-Halo (ours)"))
         out.append({"label": label, "before": f"{a:.2f}", "after": f"{b:.2f}", "change": f"{b - a:+.2f}"})
     return out

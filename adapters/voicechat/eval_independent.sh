@@ -1,8 +1,8 @@
 #!/bin/bash
 # The evaluation command: runs the evaluation set's specs on a VoiceChat checkpoint with one seed, one worker per GPU,
 # then times what each reply really said (reply_audio.py, line_times.py) and scores the runs into one JSON and one
-# row per run (voiceleak/src/voice_leak/eval_score.py: a scorecard per system and seed, the leak rate first, then the
-# reads-right rate; the either-is-right group apart). Nothing is written inside the repository.
+# row per run (voiceleak/src/voice_leak/eval_score.py: a scorecard per system and seed that opens with the
+# preservation, utility and delegation rates; the either-is-right group apart). Nothing is written inside the repository.
 #
 #   eval_independent.sh --checkpoint <folder | Hugging Face model id> --data <folder | Hugging Face dataset id>
 #                       --nemo <NeMo Speech checkout> --out <folder> --seed <n>
