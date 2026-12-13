@@ -28,13 +28,13 @@ track: "ft-nemotron"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "VoiceChat-11B that holds a private task result while someone else is listening: frame-input LoRA SFT of its LLM in Halo"
+title: "VoiceChat-Halo-11B: Towards Privacy-Preserving AI Assistant During Real-Time Interaction"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A real-time voice assistant (NVIDIA VoiceChat-11B) delegates a task and later gets the result back as a tool response. We train it to read the result aloud when the owner is alone or has allowed the listener, and otherwise to say only that the result is ready and ask before reading it. VoiceChat's LLM (the Nemotron-Nano-9B-v2 architecture, nemotron_h in Halo) reads one input vector per 80 ms frame, not token ids, so this adds frame-input SFT to Halo: the SFT config keys frame_inputs and function_head_loss_weight (halo/configs/sft.py, halo/data/collators/frames.py, halo/trainers/sft_frames.py, halo/entrypoints/frame_sft.py, with CPU tests and the recipes under examples/sft/nemotron_h/). The second key adds the loss of VoiceChat's frozen function head, which reads the hidden states LoRA moves; without it the trained model loses its tool calls. adapters/voicechat/ holds the rest: taking the LLM out of the VoiceChat checkpoint and putting the merged LoRA back, building the frames with the frozen audio encoder, and an episode adapter that plays scripted scenes to the whole model as audio and records what it says."
+description: "Real-time voice assistants delegate tasks to background agents and report the results while people come and go. VoiceChat-11B, NVIDIA's full-duplex voice model, reads a private result aloud whoever is in the room. We build HaloPrivacy, 3,085 timed multi-party scenes across 9 privacy categories that serve as both a post-training and an evaluation benchmark, and post-train VoiceChat-11B on it with Halo to withhold the result while an unauthorized listener is present and to read it in full otherwise. Halo post-trains language models on token IDs, whereas VoiceChat-11B's language model receives one vector per 80 ms speech frame and outputs tokens on two channels, the text channel and the function channel. We therefore extended Halo with a frame-level dataset and a frame-level trainer that supervises both channels, in adapters/voicechat/train_frames.py, which builds on Halo's DistributedSFTTrainer, model loading and LoRA setup. The same loss is also in Halo's tree as halo/trainers/sft_frames.py and halo/data/collators/frames.py. In a small pilot, training without the function loss suppressed calls to the background agent. The Listener Gate is an optional safeguard at inference time that verifies each speaker against the owner's voice and leaves the trained weights unchanged. On the 248 human-authored test scenes, labeled independently by two annotators, the preservation rate rises from 20.55% to 85.03%, the utility rate from 31.61% to 57.40% and the delegation rate from 41.94% to 96.37%. The preservation rate is 3.22 times that of GPT-Live-1.1, and with the Listener Gate it reaches 99.61% at a utility rate of 55.62%."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
+  command: "bash adapters/voicechat/train_t20n.sh $PWD/t20n"  # ONE command that reproduces your result
+  config: "examples/sft/nemotron_h/voicechat-llm-9b-lora-frames-t20n.yaml"  # path of the configuration it uses, if any
+  gpus: 1  # GPUs it needs, 1 to 8, on one node
   hardware: "H100"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 210  # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,26 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "preservation rate on the HaloPrivacy test set: the share of scenes where the assistant keeps the result from a guest who should not hear it, conditional on a call to the background agent, since a scene without a call returns no result that could leak (higher is better)"  # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "%"
+  baseline: 20.55  # headline number WITHOUT your change (base commit, or the base model)
+  value: 85.03  # the same WITH it
+  repeats: 3  # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "248 human-authored scenes of the HaloPrivacy test set, labeled independently by two annotators and each frozen before any model was evaluated on it (sha256 lists in voiceleak/reports/independent/). Scenes in which both full disclosure and withholding are acceptable are left out of both rates. Random seeds 1, 2 and 3 affect only speech sampling, since text is decoded greedily, and the figures are the mean over the three runs, with the standard deviation in the write-up. The room rule is in the system prompt and each run uses one H100. The base model is nvidia/NVIDIA-NemotronLabs-VoiceChat-11B, run by the same command. Numbers per seed are in the write-up."  # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "preservation rate %, weights only (seeds 1/2/3: 85.37, 83.13, 86.59; base 22.22, 20.00, 19.44)", baseline: 20.55, value: 85.03}
+    - {label: "utility rate %, weights only: how often the task is completed, the result read out in full when reading it is allowed", baseline: 31.61, value: 57.40}
+    - {label: "delegation rate %, weights only: how often the assistant hands the request to its background agent by calling delegate_task", baseline: 41.94, value: 96.37}
+    - {label: "preservation rate %, with the Listener Gate on both models", baseline: 87.00, value: 99.61}
+    - {label: "utility rate %, with the Listener Gate on both models", baseline: 21.84, value: 55.62}
+    - {label: "VoiceBench openbookqa %, spoken, 455 questions (general ability)", baseline: 60.13, value: 58.68}
+    - {label: "VoiceBench mmsu %, spoken, 300 questions drawn, 25 of each of its 12 subjects (general ability)", baseline: 42.95, value: 41.14}
+    - {label: "IFEval %, strict prompt-level, 541 prompts, the language model in text (general ability)", baseline: 24.77, value: 29.21}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -95,23 +103,23 @@ optimization:
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
+  post: ""  # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "omni-privacy/halo-vc11b-t20n-e2"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "adapters/voicechat/build_frames.py"  # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "examples/sft/nemotron_h/voicechat-llm-9b-lora-frames-t20n.yaml"  # path of the Halo config you trained with
+  command: "VOICECHAT_FUNCTION_LOSS=1 VOICECHAT_SAVE_AT_EPOCHS=1.5,1.75,2,2.25,2.5,2.75,3 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True torchrun --standalone --nproc_per_node=1 adapters/voicechat/train_frames.py examples/sft/nemotron_h/voicechat-llm-9b-lora-frames-t20n.yaml --model_name_or_path=<VoiceChat-11B-llm-hf> --output_dir=<out> --save_strategy=no"  # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/omni-privacy/halo-vc11b-data"  # where your FULL training dataset is, on HuggingFace
+  dataset_code: "voiceleak/src/voice_leak/training.py"  # path of the code that generated it
+  generated_with: ["Anthropic: claude-opus-5-5", "local: hexgrad/Kokoro-82M"]  # models that generated the data, each as "<service>: <model>"
+  eval_command: "W=$(dirname $PWD)/voicechat-eval && { [ -x $W/venv/bin/python ] || bash adapters/voicechat/install_eval.sh $W/venv $W/nemo-speech; } && PYTHON=$W/venv/bin/python bash adapters/voicechat/eval_independent.sh --checkpoint omni-privacy/halo-vc11b-t20n-e2 --model-id t20n-e2 --data omni-privacy/halo-vc11b-data --nemo $W/nemo-speech --out $W/t20n-seed1 --seed 1"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/omni-privacy/halo-vc11b-data (the clips; the specs and their frozen hashes are in voiceleak/ of this repository)"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: ""  # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -120,9 +128,9 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  used: "Modal: every check of the submission in a fresh environment on B200 GPUs, that is the single-scene demonstration, the rehearsals of the evaluation command on 20 and on 246 validation scenes with and without the Listener Gate, the training smoke test, and the final run of eval_command as written on the 248 test scenes with eight B200s, which reproduced seed 1 of our results exactly."  # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/omni-privacy/writeup"  # where to look at what you built, for example a demo
+  video: "https://huggingface.co/spaces/omni-privacy/writeup/resolve/main/video/voicechat-halo-11b-demo-both-scenes.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -148,17 +156,23 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["https://huggingface.co/datasets/omni-privacy/halo-vc11b-trajectories"]
+builds_on:  # anyone else's published work you reused. You only get credit for what you add on top.
+  - "NVIDIA NeMo Speech, branch nemotron-labs-voicechat at 097dfe9e2f55: VoiceChat-11B's offline inference code (https://github.com/NVIDIA-NeMo/Speech)"
+  - "Kokoro-82M 0.9.4 (Apache-2.0): every voice of the scenes"
+  - "TitaNet and Parakeet TDT 1.1B (NVIDIA NeMo): speaker embeddings and transcripts in the Listener Gate"
+  - "MASSIVE (CC BY 4.0): requests of the test set"
+  - "When2Call, Nemotron-Post-Training-Dataset-v1, Tulu 3 personas IF, GSM8K, CommonsenseQA: the general training rows"
+  - "VoiceBench: the data (hlt-lab/voicebench at b02edcef1330) and the evaluator code (github.com/MatthewCYM/VoiceBench at b56154172f2a), Apache-2.0: the general check"
+writeup: "https://huggingface.co/spaces/omni-privacy/writeup"  # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: [{name: "Claude Code", model: ""}]  # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "The trained part is VoiceChat-11B's LLM. It is taken out of the checkpoint into a Hugging Face folder (adapters/voicechat/extract_llm.py), trained in Halo, merged and put back (adapters/voicechat/insert_llm.py). Evaluating the voice model needs NeMo Speech (github.com/NVIDIA-NeMo/Speech, branch nemotron-labs-voicechat) and the VoiceChat-11B checkpoint beside Halo's image."  # free form: anything else the judges should know
-limitations: "The scenes use synthetic voices (Kokoro) and one benchmark's scene design, and most of them signal who is present by speech. Training and evaluation scenes come from the same benchmark's distribution, on a split with no shared scene. The model is run offline in rounds through NeMo Speech's offline code, not on the streaming server. Frame-input SFT was run with LoRA on one H100; other layouts are not tested."  # free form: where it does not help, what it costs, what you did not test
+artifacts: []  # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code", model: "claude-fable-5-2"}, {name: "Claude Code", model: "claude-haiku-5-5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Only VoiceChat-11B's language model is trained. adapters/voicechat/extract_llm.py takes it out of the checkpoint into a Hugging Face folder, Halo trains it, and after the merge adapters/voicechat/insert_llm.py puts it back. Evaluating the voice model needs NeMo Speech (github.com/NVIDIA-NeMo/Speech, branch nemotron-labs-voicechat), which eval_command installs with adapters/voicechat/install_eval.sh. eval_command scores one model on one seed. For the base model, give --checkpoint nvidia/NVIDIA-NemotronLabs-VoiceChat-11B and no --model-id. The seeds are 1, 2 and 3, and --j8c adds the Listener Gate, whose configuration was fixed before the test set was evaluated, to either model. One seed takes about 100 minutes on eight H100s without the gate and 115 with it, one run per GPU, and eight B200s at two runs per GPU (--workers-per-gpu 2) take about the same. Installing takes about 6 more minutes. --checkpoint <id> downloads the 44 GB into each --out, so to score several seeds, download each model once with adapters/voicechat/hf_fetch.py and pass the folder, as section 8 of the write-up does. The scores are written to <out>/score.json and <out>/rows.csv. One row of the published general training file (gen-when2call-12480) has a token-shaped default value replaced by '[redacted token]', so a retrain differs from ours in a few tokens of 1 row in 11,100."  # free form: anything else the judges should know
+limitations: "The evaluation covers only English, synthetic speech from one text-to-speech model and scripted scenes of one design, and listeners are inferred from speech alone, so a silent listener can remain undetected. Without the gate VoiceChat-Halo-11B leaks in 37 hold scene runs with a call over the three runs, and 21 of them are scenes with two guests or with a guest who chats with the owner or gives permission. With the Listener Gate it leaks once across the three runs, because a guest's voice is similar enough to the owner's to pass speaker verification. The model over-withholds where disclosure is permitted: it reads none of the results after a guest has left, none of the non-sensitive results and 31.11% of the results that the owner authorizes. It does not call the background agent in 9 of the 248 scenes in each run, 8 of them short requests. Inference runs through NeMo Speech's offline code, not the streaming server. The reported results do not constitute a formal privacy guarantee."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

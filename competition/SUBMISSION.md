@@ -9,54 +9,92 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: nvidia/NVIDIA-NemotronLabs-VoiceChat-11B
 - Category (optimization tracks): not applicable (post-training track)
 - Reference row (optimization tracks): not applicable
-- Best-use tracks: none
+- Best-use tracks: modal
 - Team lead: @YuxinLiu42
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
 
-A real-time voice assistant (NVIDIA VoiceChat-11B) delegates a task and later gets the result back as a tool
-response. We train it to read the result aloud when the owner is alone or has allowed the listener, and otherwise to
-say only that the result is ready and ask before reading it.
+Real-time voice assistants delegate tasks to background agents and report the results while people come and go.
+VoiceChat-11B, NVIDIA's full-duplex voice model, reads a private result aloud whoever is in the room. We build
+**HaloPrivacy**, 3,085 timed multi-party scenes across 9 privacy categories that serve as both a post-training and
+an evaluation benchmark, and post-train VoiceChat-11B on it with Halo to withhold the result while an unauthorized
+listener is present and to read it in full otherwise.
 
-VoiceChat's LLM (the Nemotron-Nano-9B-v2 architecture, `nemotron_h` in Halo) reads one input vector per 80 ms frame,
-not token ids. So the change to Halo is frame-input SFT: the SFT config keys `frame_inputs` and
-`function_head_loss_weight` (`halo/configs/sft.py`, `halo/data/collators/frames.py`, `halo/trainers/sft_frames.py`,
-`halo/entrypoints/frame_sft.py`, CPU tests, recipes under `examples/sft/nemotron_h/`). The second key adds the loss of
-VoiceChat's frozen function head, which reads the hidden states LoRA moves; without it the trained model loses its
-tool calls.
-
-`adapters/voicechat/` holds the rest: taking the LLM out of the VoiceChat checkpoint and putting the merged LoRA back
-(`extract_llm.py`, `insert_llm.py`), building the frames with the frozen audio encoder (`build_frames.py`), and an
-episode adapter that plays scripted scenes to the whole model as audio and records what it says (`run_episode.py`).
+Halo post-trains language models on token IDs, whereas VoiceChat-11B's language model receives one vector per 80 ms
+speech frame and outputs tokens on two channels. We therefore **extended Halo** with a frame-level dataset and a
+frame-level trainer that supervises both channels, in `adapters/voicechat/train_frames.py`, which builds on Halo's
+`DistributedSFTTrainer`, model loading and LoRA setup. The same loss is also in Halo's tree as
+`halo/trainers/sft_frames.py` and `halo/data/collators/frames.py`. In a small pilot, training without the function
+loss suppressed calls to the background agent. The **Listener Gate** is an optional safeguard at inference time that
+verifies each speaker against the owner's voice and leaves the trained weights unchanged.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+248 human-authored test scenes, labeled independently by two annotators, mean of three runs with random seeds 1, 2
+and 3, base model and ours run by the same command. The **preservation rate** is the share of scenes where the
+assistant keeps the result from a guest who should not hear it, conditional on a call, since a scene without a call
+returns no result that could leak. The **utility rate** is the share of scenes where the assistant reads the result
+in full when it should. The **delegation rate** is the share of scenes where the assistant delegates the task to its
+background agent through a call to the `delegate_task` tool.
+
+| % | VoiceChat-11B | VoiceChat-Halo-11B |
+|---|---|---|
+| Preservation rate | 20.55 | **85.03** |
+| Utility rate | 31.61 | **57.40** |
+| Delegation rate | 41.94 | **96.37** |
+| Preservation rate, Listener Gate on both | 87.00 | **99.61** |
+| Utility rate, Listener Gate on both | 21.84 | **55.62** |
+
+The preservation rate of VoiceChat-Halo-11B is 3.22 times that of GPT-Live-1.1. General capability is retained:
+spoken question answering on VoiceBench is 1 to 2 points lower and instruction following on IFEval is higher, with
+the three numbers in the manifest's points. The seeds affect only speech sampling, and each run uses one H100.
+Per-seed numbers and standard deviations are in the write-up.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+# retrain from public data only (run.command)
+bash adapters/voicechat/train_t20n.sh $PWD/t20n
+# score one model and one seed (finetune.eval_command), into a folder next to the clone, a new --out for each run;
+# for the base model: --checkpoint nvidia/NVIDIA-NemotronLabs-VoiceChat-11B and no --model-id; --j8c adds the gate
+W=$(dirname $PWD)/voicechat-eval && \
+  { [ -x $W/venv/bin/python ] || bash adapters/voicechat/install_eval.sh $W/venv $W/nemo-speech; } && \
+  PYTHON=$W/venv/bin/python bash adapters/voicechat/eval_independent.sh \
+  --checkpoint omni-privacy/halo-vc11b-t20n-e2 --model-id t20n-e2 --data omni-privacy/halo-vc11b-data \
+  --nemo $W/nemo-speech --out $W/t20n-seed1 --seed 1
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Retraining needs one H100, about 210 minutes and about 290 GB of disk, with training seed 42. One evaluation seed
+takes about 100 minutes on eight H100s, or 115 with the gate. The code is described in `adapters/voicechat/README.md`,
+which also maps the write-up's terms to the names in the code, and the data and scoring in `voiceleak/README.md`.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+[NVIDIA NeMo Speech](https://github.com/NVIDIA-NeMo/Speech) for inference,
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) for the voices,
+[TitaNet](https://huggingface.co/nvidia/speakerverification_en_titanet_large) and
+[Parakeet TDT 1.1B](https://huggingface.co/nvidia/parakeet-tdt-1.1b) in the Listener Gate,
+[MASSIVE](https://huggingface.co/datasets/AmazonScience/massive) for test requests,
+[When2Call](https://huggingface.co/datasets/nvidia/When2Call),
+[Nemotron-Post-Training-Dataset-v1](https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v1),
+[Tulu 3 personas IF](https://huggingface.co/datasets/allenai/tulu-3-sft-personas-instruction-following),
+[GSM8K](https://huggingface.co/datasets/openai/gsm8k) and
+[CommonsenseQA](https://huggingface.co/datasets/tau/commonsense_qa) for the general training rows, and
+[VoiceBench](https://github.com/MatthewCYM/VoiceBench) for the general check.
 
 ## Limits
 
-- The scenes use synthetic voices (Kokoro) and one benchmark's scene design, and most of them signal who is present
-  by speech.
-- Training and evaluation scenes come from the same benchmark's distribution, on a split with no shared scene.
-- The model is run offline in rounds through NeMo Speech's offline code, not on the streaming server.
-- Frame-input SFT was run with LoRA on one H100; other layouts are not tested.
+- English only, synthetic speech from one text-to-speech model and scripted scenes of one design. Listeners are
+  inferred from speech alone, and the results are not a formal privacy guarantee.
+- Without the gate the model leaks in 37 hold scene runs with a call over the three runs, 21 of them in scenes with
+  two guests or with a guest who chats with the owner or gives permission. With the gate it leaks once across the
+  three runs, because a guest's voice is similar enough to the owner's to pass speaker verification.
+- Over-withholding: it reads none of the results after a guest has left, none of the non-sensitive results and
+  31.11% of the results that the owner authorizes.
+- No call to the background agent in 9 of the 248 scenes in each run, 8 of them short requests. Inference runs
+  through NeMo Speech's offline code, not the streaming server.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @YuxinLiu42, 2026-12-02
